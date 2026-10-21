@@ -37,7 +37,14 @@ $ R_(mu nu) = 0. $
 #task(label: "b")[
   Given the metric
   $ "diag"(g) = (B(r, t), -A(r, t), -r^2, -r^2 sin^2 theta), $
-  compute the entries $R_(00)$, $R_(11)$ and $R_(10)$ of the Ricci tensor.
+  the Christoffel symbols are (a dot denotes a $t$-derivative, a prime an $r$-derivative)
+  #tagged(2, $
+    chr(0, 00) & = dot(B)/(2B), quad & chr(0, 01) = chr(0, 10) & = B'/(2B), quad & chr(1, 00) & = B'/(2A), \
+    chr(0, 11) & = dot(A)/(2B), quad & chr(1, 01) = chr(1, 10) & = dot(A)/(2A), quad & chr(1, 11) & = A'/(2A), \
+    chr(1, 22) & = -r/A, quad & chr(2, 12) = chr(2, 21) & = 1/r, quad & chr(3, 13) = chr(3, 31) & = 1/r, \
+    chr(1, 33) & = -(r sin^2 theta)/A, quad & chr(2, 33) & = -sin theta cos theta, quad & chr(3, 23) = chr(3, 32) & = cot theta.
+  $)
+  Compute the entries $R_(00)$, $R_(11)$ and $R_(10)$ of the Ricci tensor.
 ]
 
 $ R_(mu nu) := chr(rho, mu rho\, nu) - chr(rho, mu nu\, rho) + chr(sigma, mu rho) chr(rho, sigma nu) - chr(sigma, mu nu) chr(rho, sigma rho). $
@@ -92,10 +99,10 @@ $
   & quad + (B'' - dot.double(A))/(2A B) + (dot(A) dot(B) - B'^2)/(4A B^2) + (dot(A)^2 - A' B')/(4A^2 B) - A'/(A^2 r) = -B'/(A B r) - A'/(A^2 r).
 $
 
-#task(label: "f")[Using $R_(00)/B + R_(11)/A = 0$ and your previous result, show that $dif/(dif r) log(A B) = 0$, therefore $A B = "const"$ (w.r.t. change in $r$).]
+#task(label: "f")[Using $R_(00)/B + R_(11)/A = 0$ and your previous result, show that $dif/(dif r) log(A B) = 0$, therefore $A B = "const"$ (w.r.t. change in $r$). What does that say about $dot(B)$ given your knowledge of $dot(A)$?]
 
 $ 0 attach(=, t: !) R_(00)/B + R_(11)/A = -B'/(A B r) - A'/(A^2 r) quad attach(<==>, t: dot (-A r)) quad 0 = (A' B + A B')/(A B) = dif/(dif r) log(A B). $
-Contrary to what the exercise suggests, this does not imply $dot(B) = 0$, since we only found $dot(A) = 0$, but not $A' = 0$, as would be required to conclude $B' = 0$!
+Since $A B$ does not depend on $r$, we have $A(r, t) B(r, t) = f(t)$, and with $dot(A) = 0$ from part d) this gives $B(r, t) = f(t)\/A(r)$. So $dot(B)$ need not vanish identically, but its time dependence is a mere factor $f(t)$ that can be absorbed into a new time coordinate $t'$ with $dif t' = sqrt(f(t)) dif t$, since $B dif t^2 = f(t) dif t^2 \/ A(r) = dif t'^2 \/ A(r)$. In these coordinates both metric functions are time-independent, i.e. $dot(B) = dot(A) = 0$: the field is static, which is Birkhoff's theorem.
 
 = Problem 2 (Piep piep kleiner Satellit) [15 points]
 
@@ -117,7 +124,9 @@ $
 #task(label: "b")[
   Rewrite the result as
   $ dif/(dif lambda) (log f + log g) = 0, $
-  thus showing that $f g =: F = "const"$. What are $f$ and $g$?
+  thus showing that
+  #tagged(3, $ f g =: F = "const". $)
+  What are $f$ and $g$?
 ]
 
 $ B (dd(2, t))/(dif lambda^2) + underbrace((dif B)/(dif r) (dif r)/(dif lambda), dif B \/ dif lambda) (dif t)/(dif lambda) = B (dd(2, t))/(dif lambda^2) + (dif B)/(dif lambda) (dif t)/(dif lambda) = dif/(dif lambda) (B (dif t)/(dif lambda)) = 0. $
@@ -179,10 +188,10 @@ The first term of $V_"eff" (r)$ corresponds exactly to the Newtonian gravitation
 #task(label: "h")[What does eq. (3) look like for our satellite?]
 
 $
-  (dif t)/(dif tau) = F/B & = 1/(1 - (2 G M)/(c^2 r)) (dot(r)^2 - (2 a epsilon)/r + L^2/r^2 - (2 a L^2)/r^3 + epsilon)^(1\/2) \
+  c (dif t)/(dif tau) = F/B & = 1/(1 - (2 G M)/(c^2 r)) (dot(r)^2 - (2 a epsilon)/r + L^2/r^2 - (2 a L^2)/r^3 + epsilon)^(1\/2) \
   & = (1 - (2 G M)/(c^2 r))^(-1) (c^2 (1 - (2 G M)/(c^2 r)) + L^2/r^2 (1 - (2 G M)/(c^2 r)))^(1\/2) = sqrt(c^2 + L^2\/r^2)/sqrt(1 - 2a\/r),
 $
-setting $epsilon = c^2$ and $dot(r) = 0$ for a circular orbit in the second step.
+setting $epsilon = c^2$ and $dot(r) = 0$ for a circular orbit in the second step. Here $x^0 = c t$, since $g_(00) = B$ is dimensionless while $g_(mu nu) dot(x)^mu dot(x)^nu = epsilon = c^2$, so that $F = B dif x^0 \/ dif tau = B c dif t \/ dif tau$.
 
 #task(label: "i")[Now we want to get rid of the $L$-dependency. In order to do this, we impose $dif V_"eff" (r) \/ dif r = 0$. Solve this for $L^2\/(c^2 r^2)$ to arrive at an expression for $dif t\/dif tau$ free of $L$.]
 
@@ -192,7 +201,7 @@ $
 $
 Inserting this relation into our result from part h), we obtain
 $
-  (dif t)/(dif tau) & = (1 - (2 G M)/(c^2 r))^(-1) (c^2 (1 - (2 G M)/(c^2 r)) (1 + L^2/(c^2 r^2)))^(1\/2) \
+  c (dif t)/(dif tau) & = (1 - (2 G M)/(c^2 r))^(-1) (c^2 (1 - (2 G M)/(c^2 r)) (1 + L^2/(c^2 r^2)))^(1\/2) \
   & = (1 - (2 G M)/(c^2 r))^(-1) (c^2 (1 - (2 G M)/(c^2 r)) (1 - (G M)/(3 G M - c^2 r)))^(1\/2) \
   ==> quad dif tau & = (1 - (3 G M)/(r c^2))^(1\/2) dif t.
 $
@@ -209,8 +218,9 @@ Plots of $V_"eff" (r)$ and $V'_"eff" (r)$ for different $L$:
   let y-zero = -y0 / (y1 - y0) * h
   set-style(stroke: 0.6pt)
   line((0, 0), (0, h + 0.2), mark: (end: "stealth", fill: black))
-  line((0, y-zero), (w + 0.2, y-zero), mark: (end: "stealth", fill: black))
-  content((w + 0.35, y-zero), $r$, anchor: "west")
+  // the r axis runs on past the curves' ends so their tails, which hug it, stop short of its head
+  line((0, y-zero), (w + 0.5, y-zero), mark: (end: "stealth", fill: black))
+  content((w + 0.65, y-zero), $r$, anchor: "west")
   content((0, h + 0.35), ylabel, anchor: "south")
   content((-0.1, y-zero), $0$, anchor: "north-east")
   sketch-curve(f1, x0, x1, y0, y1, w, h, stroke: 0.9pt)
@@ -243,37 +253,16 @@ $
   & quad - 1/r^2 [1/A - 1 - r/(2A) (A'/A - B'/B)] - 1/(r^2 sin^2 theta) [1/A - 1 - r/(2A) (A'/A - B'/B)] sin^2 theta \
   & = -B''/(2A B) + B'/(4A B) (A'/A + B'/B) - B'/(A B r) - B''/(2A B) + B'/(4A B) (A'/A + B'/B) + A'/(A^2 r) \
   & quad - 2/(A r^2) + 2/r^2 + 1/(A r) underbrace((A'/A - B'/B), 2 A'/A) \
-  & = -B''/(A B) + B'/(2A B) underbrace((A'/A + B'/B), 0) - (2B')/(A B r) + overbrace((2A')/(A^2 r)) + 2/r^2 (1 - 1/A),
+  & = -B''/(A B) + B'/(2A B) underbrace((A'/A + B'/B), 0) - (2B')/(A B r) + (2A')/(A^2 r) + 2/r^2 (1 - 1/A),
 $
-where $A'/A + B'/B = ln(A)' + ln(B)' = ln(A)' + ln(A^(-1))' = ln(A)' - ln(A)' = 0$.
+where $A'/A + B'/B = ln(A)' + ln(B)' = ln(A)' + ln(A^(-1))' = ln(A)' - ln(A)' = 0$. In the last step we also used this to rewrite one of the three terms $A'\/(A^2 r)$ as $-B'\/(A B r)$.
 
-We now use $B(r) = A^(-1)(r) = 1 - (2a)/r$ to simplify
+We now use $B(r) = A^(-1)(r) = 1 - (2a)/r$, i.e. $A B = 1$ and $A' \/ A^2 = -B'$, to simplify
 $
-  R & = -(1 - (2a)/r)'' - 2/r (1 - (2a)/r)' + 2/r (1 - (2a)/r)' + 2/r^2 (2a)/r \
-  & = (4a)/r^3 + (4a)/r^3 = (8a)/r^3 = (8 G M)/(c^2 r^3).
+  R & = -B'' - (4 B')/r + 2/r^2 (1 - B) = -(1 - (2a)/r)'' - 4/r (1 - (2a)/r)' + 2/r^2 (2a)/r \
+  & = (4a)/r^3 - (8a)/r^3 + (4a)/r^3 = 0.
 $
-
-#grid(
-  columns: (auto, 1fr),
-  column-gutter: 1cm,
-  align: (left, horizon),
-  canvas(length: 1cm, {
-    import draw: *
-    let (w, h) = (4.5, 3.6)
-    set-style(stroke: 0.6pt)
-    line((0, -0.2), (0, h + 0.2), mark: (end: "stealth", fill: black))
-    line((-0.3, 0), (w + 0.2, 0), mark: (end: "stealth", fill: black))
-    content((w + 0.35, 0), $r$, anchor: "west")
-    content((0, h + 0.35), $R$, anchor: "south")
-    line((-0.08, 1), (0.08, 1))
-    content((-0.15, 1), $1$, anchor: "east")
-    line((0.9, -0.08), (0.9, 0.08))
-    content((0.9, -0.3), $R_s = (2 G M)/c^2$, anchor: "north")
-    // R = 8a/r^3 = 1 at r = 2a = R_s (placed at x = 0.9)
-    sketch-curve(r => calc.pow(0.9 / r, 3), 0.01, 4.5, 0, 3.6, w, h, stroke: 0.9pt)
-  }),
-  [No unusual behavior at $r = R_s$.],
-)
+As expected, $R = 0$ for all $r > 0$. Nothing happens at $r = R_s$: the curvature is perfectly regular there, so the apparent singularity of the metric at the Schwarzschild radius is merely an artifact of the coordinates.
 
 = Problem 4 (Extra: Black hole detection) [5 points]
 

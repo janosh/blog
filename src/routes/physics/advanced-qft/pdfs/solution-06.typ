@@ -43,10 +43,10 @@ $
 
 #task(label: "b")[
   We now add an interaction part $integral dd(4, x) cal(L)_"int" (Psib, Psi)$ to $S_0 [Psib, Psi]$. By proceeding as in the lecture for the bosonic case, show that the generating functional for the interacting theory can be written as
-  #tagged(3, $ Z[etab, eta] = Z_0 [etab = 0, eta = 0] e^(delta/(delta Psi) dot S_F dot delta/(delta Psib)) e^(i integral dd(4, x) cal(L)_"int" (Psib, Psi)) dot e^(i etab dot Psi + i Psib dot eta) |_(Psib = Psi = 0). $)
+  #tagged(3, $ Z[etab, eta] = lr(Z_0 [etab = 0, eta = 0] e^(-delta/(delta Psi) dot S_F dot delta/(delta Psib)) e^(i integral dd(4, x) cal(L)_"int" (Psib, Psi)) dot e^(i etab dot Psi + i Psib dot eta) |)_(Psib = Psi = 0). $)
 ]
 
-Our full action now reads
+#block(sticky: true)[Our full action now reads]
 $ S[Psib, Psi] = S_0 [Psib, Psi] + S_"int" [Psib, Psi], $
 which makes our generating functional
 $
@@ -67,14 +67,14 @@ $
 where we used eq. (7.239) to introduce a factor of $(-1)^(deg(F) deg(G))$ with $deg(F), deg(G) in {0, 1}$, depending on whether $F$ and $G$ are Grassmann even or odd, also called bosonic and fermionic, respectively. Since we are treating fermions here, $Psi$, $Psib$, $eta$ and $etab$ are all Grassmann odd. However, that makes both of the exponentials in the above expression for $Z[etab, eta]$ Grassmann even. Thus
 $
   Z[etab, eta] & = Z_0 [etab = 0, eta = 0] e^(i integral dd(4, x) cal(L)_"int" (-delta/(i delta eta), delta/(i delta etab))) e^(i etab dot S_F dot i eta) underbrace(e^(i (etab dot Psi + Psib dot eta))|_(Psib = Psi = 0), 1) \
-  & = Z_0 [etab = 0, eta = 0] e^(delta/(delta Psi) dot S_F dot delta/(delta Psib)) e^(i integral dd(4, x) cal(L)_"int" (Psib, Psi)) e^(i (etab dot Psi + Psib dot eta))|_(Psib = Psi = 0).
+  & = lr(Z_0 [etab = 0, eta = 0] e^(-delta/(delta Psi) dot S_F dot delta/(delta Psib)) e^(i integral dd(4, x) cal(L)_"int" (Psib, Psi)) e^(i (etab dot Psi + Psib dot eta)) |)_(Psib = Psi = 0).
 $
 
 = Problem 6.2 (Wick's theorem for fermions)
 
 #task[
   From eq. (3) one may derive that the correlation functions for the free theory are given by
-  #tagged(5, $ chevron.l T product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j) chevron.r = e^(-delta/(delta Psi) dot S_F dot delta/(delta Psib)) product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j)|_(Psib = Psi = 0). $)
+  #tagged(5, $ chevron.l T product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j) chevron.r = lr(e^(-delta/(delta Psi) dot S_F dot delta/(delta Psib)) product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j) |)_(Psib = Psi = 0). $)
 ]
 
 #task(label: "a")[
@@ -85,13 +85,13 @@ $
 
 *For $n != m$:* We can get a better grip on the correlation function in eq. (5) by writing the exponential as a series expansion,
 $
-  chevron.l T product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j) chevron.r & = sum_(k=0)^oo 1/k! (-delta/(delta Psi) dot S_F dot delta/(delta Psib))^k product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j)|_(Psib = Psi = 0) \
-  & = sum_(k=0)^(min{m, n}) 1/k! (-delta/(delta Psi) dot S_F dot delta/(delta Psib))^k product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j)|_(Psib = Psi = 0),
+  chevron.l T product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j) chevron.r & = lr(sum_(k=0)^oo 1/k! (-delta/(delta Psi) dot S_F dot delta/(delta Psib))^k product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j) |)_(Psib = Psi = 0) \
+  & = lr(sum_(k=0)^(min{m, n}) 1/k! (-delta/(delta Psi) dot S_F dot delta/(delta Psib))^k product_(i=1)^n Psi(x_i) product_(j=n+1)^(m+n) Psib(x_j) |)_(Psib = Psi = 0),
 $
 where the sum aborts at $min{m, n}$ since $m + 1$ functional derivatives acting on just $m$ fields always give zero. If further $m != n$, then after applying all functional derivatives, either $Psi$-fields ($n > m$) or $Psib$-fields ($m > n$) remain in every term appearing due to the product rule. Taking $Psib = Psi = 0$ in the end makes the whole correlation function vanish. Physically, this reflects charge conservation.
 
 On the other hand, if $n = m$, we get
-$ chevron.l T product_(i=1)^n Psi(x_i) product_(j=n+1)^(2n) Psib(x_j) chevron.r = sum_(k=0)^n 1/k! (delta/(delta Psib) dot S_F dot delta/(delta Psi))^k product_(i=1)^n Psi(x_i) Psib(x_(n+i))|_(Psib = Psi = 0). $
+$ chevron.l T product_(i=1)^n Psi(x_i) product_(j=n+1)^(2n) Psib(x_j) chevron.r = lr(sum_(k=0)^n 1/k! (delta/(delta Psib) dot S_F dot delta/(delta Psi))^k product_(i=1)^n Psi(x_i) Psib(x_(n+i)) |)_(Psib = Psi = 0). $
 Again due to taking the limit $Psib = Psi = 0$, in the end all terms of the sum over $k$ disappear except for $k = n$, where we have an equal number of fields and derivatives. Thus
 $
   chevron.l T product_(i=1)^n Psi(x_i) product_(j=n+1)^(2n) Psib(x_j) chevron.r & = 1/n! (delta/(delta Psib) dot S_F dot delta/(delta Psi))^n product_(i=1)^n Psi(x_i) Psib(x_(n+i)) \

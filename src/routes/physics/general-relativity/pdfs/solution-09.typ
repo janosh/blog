@@ -28,7 +28,7 @@
 #task[
   Given the line element
   $ dif s^2 = A(r) c^2 dif t^2 - B(r) dif r^2 - C(r) r^2 dif Omega^2 $
-  (normally written $dif Omega$), define $B(r)$ to be $B(r) = G(r) + C(r)$. Transform the radial coordinate according to
+  (with $dif Omega^2 = dif theta^2 + sin^2 theta dif phi^2$), define $B(r)$ to be $B(r) = G(r) + C(r)$. Transform the radial coordinate according to
   $ (dif rho)/rho = (dif r)/r sqrt(1 + G(r)/C(r)), $
   and show that the line element can be brought to the form
   $ dif s^2 = X(rho) c^2 dif t^2 - Y(rho) (dif rho^2 + rho^2 dif Omega^2), $
@@ -104,7 +104,7 @@ which is just Poisson's equation, solved by
 $ h_(mu nu) (vr) = -(4 G)/c^4 integral dd(3, r') (U_(mu nu) (vr'))/(|vr - vr'|). $
 Now we turn our attention towards $U_(mu nu) (vr)$. Applying approximations as indicated by the exercise ($P = 0$, $v^2/c^2 = (omega^2 R^2)/c^2 approx 0$) we can specify
 $
-  T_(mu nu) & = (rho + P/c^2) u_mu u_nu - P eta_(mu nu) attach(=, t: P = 0) rho u_mu u_nu, quad "with" u_mu = gamma vec(c, vv) attach(=, t: v^2\/c^2 -> 0) vec(c, vv), \
+  T_(mu nu) & = (rho + P/c^2) u_mu u_nu - P eta_(mu nu) attach(=, t: P = 0) rho u_mu u_nu, quad "with" u_mu = eta_(mu nu) u^nu = gamma vec(c, -vv) attach(=, t: v^2\/c^2 -> 0) vec(c, -vv), \
   T & = T_mu^(space mu) = rho u_mu u^mu = rho (c^2 - vv^2) = c^2 rho (1 - underbrace(v^2/c^2, 0)) = c^2 rho, \
   U_(mu nu) & = T_(mu nu) - T/2 eta_(mu nu) = rho u_mu u_nu - c^2/2 rho eta_(mu nu) = rho (u_mu u_nu - c^2/2 eta_(mu nu)).
 $
@@ -112,45 +112,56 @@ We can calculate each of the ten static fields $h_(mu nu) (vr)$ by looking at ev
 $
   U_(00) & = rho (u_0 u_0 - c^2/2 eta_(00)) = rho (c^2 - c^2/2) = c^2/2 rho, \
   U_(11) & = rho (u_1 u_1 - c^2/2 eta_(11)) = rho (v_x^2 + c^2/2) = c^2/2 rho (1 + underbrace((2 v_x^2)/c^2, 0)) = c^2/2 rho = U_(22) = U_(33), \
-  U_(01) & = rho (u_0 u_1 - c^2/2 eta_(01)) = c rho v_x, quad U_(02) = c rho v_y, quad U_(03) = c rho v_z, \
+  U_(01) & = rho (u_0 u_1 - c^2/2 eta_(01)) = -c rho v_x, quad U_(02) = -c rho v_y, quad U_(03) = -c rho v_z, \
   U_(12) & = rho (u_1 u_2 - c^2/2 eta_(12)) = rho v_x v_y, quad U_(13) = rho v_x v_z, quad U_(23) = rho v_y v_z.
 $
 $U_(mu nu)$'s other six entries are determined by its symmetry under exchange of $mu$ and $nu$ (which $U_(mu nu)$ inherited from $T_(mu nu)$ and $eta_(mu nu)$).
 $
   underline(U) = rho c^2 mat(
-    1/2, v_x\/c, v_y\/c, v_z\/c;
-    v_x\/c, 1/2, v_x v_y\/c^2, v_x v_z\/c^2;
-    v_y\/c, v_y v_x\/c^2, 1/2, v_y v_z\/c^2;
-    v_z\/c, v_z v_x\/c^2, v_z v_y\/c^2, 1/2;
+    1/2, -v_x\/c, -v_y\/c, -v_z\/c;
+    -v_x\/c, 1/2, v_x v_y\/c^2, v_x v_z\/c^2;
+    -v_y\/c, v_y v_x\/c^2, 1/2, v_y v_z\/c^2;
+    -v_z\/c, v_z v_x\/c^2, v_z v_y\/c^2, 1/2;
   ) attach(=, t: v^2\/c^2 = 0) rho c^2 mat(
-    1/2, vv^T\/c;
-    vv\/c, mat(1/2, , ; , 1/2, ; , , 1/2; delim: #none);
+    1/2, -vv^T\/c;
+    -vv\/c, mat(1/2, , ; , 1/2, ; , , 1/2; delim: #none);
     augment: #(hline: 1, vline: 1)
   ).
 $
 To bring out the $vr$-dependence of $underline(U) = underline(U)(vr)$, we note that any vector $vr$ that rotates with angular velocity $omega = |vw|$ around an axis with angular speed vector $vw$ satisfies
 $ vv = vw times vr. $
-By choosing spherical coordinates such that $vr dot vr' = r r' cos theta$ and such that the origin, $vr = 0$, coincides with the sphere's center, and reminding ourselves
-$ rho(vr) = cases(rho\, & "if" vr in partial B_R (vr = 0) = {vr in RR^3 | |vr| = R}, 0\, & "otherwise",) $
-we obtain the following static gravitational fields
+We choose spherical coordinates such that $vr dot vr' = r r' cos theta$ (i.e. $vr$ points along $ez$) and such that the origin, $vr = 0$, coincides with the sphere's center. We first compute the fields of a thin shell of radius $R$ with surface mass density $sigma$, i.e.
+$ rho(vr') = sigma delta(r' - R), $
+and then superpose such shells to build up the homogeneous sphere. For the shell, we obtain the following static gravitational fields
 $
   h_(i i) (vr) & = -(4 G)/c^4 integral_(RR^3) dd(3, r') (U_(i i) (vr'))/(|vr - vr'|) = -(2 G)/c^2 integral_(RR^3) dd(3, r') (rho(vr'))/(|vr - vr'|) \
-  & = -(2 G)/c^2 integral_0^oo dd(r') integral_0^pi dd(theta) integral_0^(2 pi) dd(phi) (rho delta(r' - R) r'^2 sin theta)/(r^2 + r'^2 - 2 r r' cos theta)^(1\/2) \
-  & = -(2 G rho)/c^2 integral_0^pi dd(theta) integral_0^(2 pi) dd(phi) (R^2 sin theta)/(r^2 + R^2 - 2 r R cos theta)^(1\/2), quad u = r^2 + R^2 - 2 r R cos theta, quad dif u = 2 r R sin theta dif theta \
-  & = -(4 pi G rho)/c^2 integral_a^b (dif u)/(2 r R) R^2/sqrt(u) = -(4 pi G rho)/c^2 R/r (underbrace(sqrt(r^2 + R^2 + 2 r R), r + R) - underbrace(sqrt(r^2 + R^2 - 2 r R), |r - R|)), quad cases(b = r^2 + R^2 + 2 r R, a := r^2 + R^2 - 2 r R) \
-  & = -(4 pi G rho)/c^2 cases(display(R/r (r + R - r + R) = (2 R^2)/r)\, & "for" r >= R, display(R/r (r + R - R + r) = 2 R)\, & "for" r < R, gap: #1em), quad "where" i in {0, 1, 2, 3}.
+  & = -(2 G)/c^2 integral_0^oo dd(r') integral_0^pi dd(theta) integral_0^(2 pi) dd(phi) (sigma delta(r' - R) r'^2 sin theta)/(r^2 + r'^2 - 2 r r' cos theta)^(1\/2) \
+  & = -(2 G sigma)/c^2 integral_0^pi dd(theta) integral_0^(2 pi) dd(phi) (R^2 sin theta)/(r^2 + R^2 - 2 r R cos theta)^(1\/2), quad u = r^2 + R^2 - 2 r R cos theta, quad dif u = 2 r R sin theta dif theta \
+  & = -(4 pi G sigma)/c^2 integral_a^b (dif u)/(2 r R) R^2/sqrt(u) = -(4 pi G sigma)/c^2 R/r (underbrace(sqrt(r^2 + R^2 + 2 r R), r + R) - underbrace(sqrt(r^2 + R^2 - 2 r R), |r - R|)), quad cases(b = r^2 + R^2 + 2 r R, a := r^2 + R^2 - 2 r R) \
+  & = -(4 pi G sigma)/c^2 cases(display(R/r (r + R - r + R) = (2 R^2)/r)\, & "for" r >= R, display(R/r (r + R - R + r) = 2 R)\, & "for" r < R, gap: #1em), quad "where" i in {0, 1, 2, 3}.
 $
 $
-  arrow(h)(vr) & = vec(h_(01) (vr), h_(02) (vr), h_(03) (vr)) = -(4 G)/c^4 integral_(RR^3) dd(3, r') (arrow(U)(vr'))/(|vr - vr'|) = -(4 G)/c^3 integral_(RR^3) dd(3, r') (rho(vr') vw times vr')/(|vr - vr'|) \
-  & = -(4 G)/c^3 integral_0^oo dd(r') integral_0^pi dd(theta) integral_0^(2 pi) dd(phi) (rho delta(r' - R) r'^2 sin theta)/(r^2 + r'^2 - 2 r r' cos theta)^(1\/2) vw times r' vec(cos phi sin theta, sin phi sin theta, cos theta) \
-  & = -(8 pi G rho)/c^3 integral_0^pi dd(theta) (R^2 sin theta)/(r^2 + R^2 - 2 r R cos theta)^(1\/2) vw times vec(0, 0, cos theta), quad u = r^2 + R^2 - 2 r R cos theta, quad dif u = 2 r R sin theta dif theta \
-  & = -(8 pi G rho)/c^3 vw times ez integral_a^b dd(u) 1/(4 r^2) (r^2 + R^2 - u)/sqrt(u), quad v = sqrt(u), quad dif v = 1/(2 sqrt(u)) dif u \
-  & = -(8 pi G rho)/c^3 vw times ez integral_(sqrt(a))^(sqrt(b)) dd(v) 1/(2 r^2) (r^2 + R^2 - v^2) \
-  & = -(4 pi G rho)/(c^3 r^2) vw times ez [(r^2 + R^2)(sqrt(b) - sqrt(a)) - 1/3 (b^(3\/2) - a^(3\/2))] \
-  & = -(4 pi G rho)/(c^3 r^2) vw times ez [(r^2 + R^2)(r + R - |r - R|) - 1/3 ((r + R)^3 - |r - R|^3)] \
-  & = cases(display(-(4 pi G rho)/(c^3 r^2) vw times ez 4/3 R^3 = -(16 pi G rho R^3)/(3 c^3 r^2) vw times ez)\, & "for" r >= R, display(-(4 pi G rho)/(c^3 r^2) vw times ez 4/3 r^3 = -(16 pi G rho r)/(3 c^3) vw times ez)\, & "for" r < R, gap: #1em) = (arrow(h)(vr))^T.
+  arrow(h)(vr) & = vec(h_(01) (vr), h_(02) (vr), h_(03) (vr)) = -(4 G)/c^4 integral_(RR^3) dd(3, r') (arrow(U)(vr'))/(|vr - vr'|) = (4 G)/c^3 integral_(RR^3) dd(3, r') (rho(vr') vw times vr')/(|vr - vr'|) \
+  & = (4 G)/c^3 integral_0^oo dd(r') integral_0^pi dd(theta) integral_0^(2 pi) dd(phi) (sigma delta(r' - R) r'^2 sin theta)/(r^2 + r'^2 - 2 r r' cos theta)^(1\/2) vw times r' vec(cos phi sin theta, sin phi sin theta, cos theta) \
+  & = (8 pi G sigma)/c^3 integral_0^pi dd(theta) (R^3 sin theta)/(r^2 + R^2 - 2 r R cos theta)^(1\/2) vw times vec(0, 0, cos theta), quad u = r^2 + R^2 - 2 r R cos theta, quad dif u = 2 r R sin theta dif theta
+$
+$
+  & = (8 pi G sigma)/c^3 vw times ez integral_a^b dd(u) R/(4 r^2) (r^2 + R^2 - u)/sqrt(u), quad v = sqrt(u), quad dif v = 1/(2 sqrt(u)) dif u \
+  & = (8 pi G sigma)/c^3 vw times ez integral_(sqrt(a))^(sqrt(b)) dd(v) R/(2 r^2) (r^2 + R^2 - v^2) \
+  & = (4 pi G sigma R)/(c^3 r^2) vw times ez [(r^2 + R^2)(sqrt(b) - sqrt(a)) - 1/3 (b^(3\/2) - a^(3\/2))] \
+  & = (4 pi G sigma R)/(c^3 r^2) vw times ez [(r^2 + R^2)(r + R - |r - R|) - 1/3 ((r + R)^3 - |r - R|^3)] \
+  & = cases(display((4 pi G sigma R)/(c^3 r^2) vw times ez 4/3 R^3 = (16 pi G sigma R^4)/(3 c^3 r^2) vw times ez)\, & "for" r >= R, display((4 pi G sigma R)/(c^3 r^2) vw times ez 4/3 r^3 = (16 pi G sigma R r)/(3 c^3) vw times ez)\, & "for" r < R, gap: #1em) = (arrow(h)(vr))^T.
+$
+The homogeneous sphere of density $rho$ is a superposition of shells of radius $s in [0, R]$ with $sigma = rho dif s$. Outside, all shells contribute their exterior field; inside, the shells with $s < r$ contribute their exterior and those with $s > r$ their interior field:
+$
+  h_(i i) (vr) & = cases(display(-(8 pi G rho)/c^2 1/r integral_0^R s^2 dif s = -(8 pi G rho R^3)/(3 c^2 r))\, & "for" r >= R, display(-(8 pi G rho)/c^2 (1/r integral_0^r s^2 dif s + integral_r^R s dif s) = -(4 pi G rho)/c^2 (R^2 - r^2/3))\, & "for" r < R, gap: #1em) \
+  arrow(h)(vr) & = cases(display((16 pi G rho)/(3 c^3 r^2) vw times ez integral_0^R s^4 dif s = (16 pi G rho R^5)/(15 c^3 r^2) vw times ez)\, & "for" r >= R, display((16 pi G rho)/(3 c^3) vw times ez (1/r^2 integral_0^r s^4 dif s + r integral_r^R s dif s) = (8 pi G rho r)/(3 c^3) (R^2 - 3/5 r^2) vw times ez)\, & "for" r < R, gap: #1em)
 $
 Interestingly, due to $vw times ez$, the off-diagonal elements of $underline(h)(vr)$ vanish along the axis of rotation ($vw times ez$ has no component along $vw$), so as one would expect in the case of a perfect sphere, an observer sitting on the axis of rotation cannot (based on the gravitational field) distinguish between a rotating and a non-rotating field source.
+
+With $M = 4/3 pi rho R^3$ and $vw times ez = vw times vr \/ r$ for a general direction of $vr$, the exterior result reads
+$ h_(0 i) (vr) = (4 G M R^2)/(5 c^3 r^3) (vw times vr)_i = (4 G M R^2)/(5 c^3 r^3) epsilon_(i j k) omega^j x^k, quad r >= R. $
+Its contravariant components $h^(0 i) = eta^(00) eta^(i i) h_(0 i) = -h_(0 i)$ carry the opposite sign; they coincide with the expression quoted on sheet 11 (there labelled $h_(0 i)$), which would also follow from the covariant components if one used $u^mu$ instead of $u_mu$ in $T_(mu nu)$.
 
 = Problem 4 (Extra: Falling into a black hole) [5 points]
 

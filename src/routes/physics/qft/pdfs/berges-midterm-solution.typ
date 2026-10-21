@@ -60,7 +60,7 @@
 Equations of motion can be deduced from a system's action $S$ by applying to it Hamilton's principle of stationary action $delta S = 0$. Hamilton's principle states that of all possible evolutions of a system, the (only) true evolution $phi(t, arrow(x)) = phi(x)$ is the one which lies at a stationary point of the action functional $S[phi(x)]$, i.e. a point where the variation $delta S[phi(x)]$ with respect to $phi$ and $partial_mu phi$, subject to $delta phi|_"boundary" = delta partial_mu phi|_"boundary" = 0$, is zero. This yields
 $
   0 & attach(=, t: !) delta S = delta (integral dd(4, x) cal(L)(phi, partial_mu phi)) = integral dd(4, x) ((partial cal(L))/(partial phi) delta phi + (partial cal(L))/(partial(partial_mu phi)) delta partial_mu phi) \
-  & = integral dd(4, x) ((partial cal(L))/(partial phi) delta phi + (partial cal(L))/(partial(partial_mu phi)) partial_mu delta phi) = underbrace((partial cal(L))/(partial(partial_mu phi)) delta phi |_"boundary", 0) + integral dd(4, x) ((partial cal(L))/(partial phi) - partial_mu (partial cal(L))/(partial(partial_mu phi))) delta phi.
+  & = integral dd(4, x) ((partial cal(L))/(partial phi) delta phi + (partial cal(L))/(partial(partial_mu phi)) partial_mu delta phi) = underbrace(lr((partial cal(L))/(partial(partial_mu phi)) delta phi |)_"boundary", 0) + integral dd(4, x) ((partial cal(L))/(partial phi) - partial_mu (partial cal(L))/(partial(partial_mu phi))) delta phi.
 $
 Since the variation of $phi$ is in general nonzero throughout spacetime, for the above to hold requires
 $ (partial cal(L))/(partial phi) - partial_mu (partial cal(L))/(partial(partial_mu phi)) = 0. $
@@ -137,10 +137,16 @@ $ j^mu = i (phi partial^mu phi^dagger - phi^dagger partial^mu phi). $
 The charge then follows as
 $
   Q & = integral dd(3, x) j^0 (x) = i integral dd(3, x) (phi partial^0 phi^dagger - phi^dagger partial^0 phi) = i integral dd(3, x) (phi partial_t phi^dagger - phi^dagger partial_t phi) \
-  & = i integral dd(3, x) integral (dd(3, p))/(2 pi)^3 e^(-i p x)/sqrt(2 E_p) i integral (dd(3, q))/(2 pi)^3 sqrt(E_q / 2) e^(i q x) ([a(p) + b^dagger (-p)][a^dagger (q) - b(-q)] + [a^dagger (p) + b(-p)][a(q) - b^dagger (-q)]) \
-  & = -1/2 integral (dd(3, p))/(2 pi)^3 integral (dd(3, q))/(2 pi)^3 sqrt(E_q / E_p) integral dd(3, x) e^(i (q - p) x) (a(p) a^dagger (q) - a(p) b(-q) + b^dagger (-p) a^dagger (q) - b^dagger (-p) b(-q) \
-    & #h(9em) + a^dagger (p) a(q) - a^dagger (p) b^dagger (-q) + b(-p) a(q) - b(-p) b^dagger (-q)) \
-  & = -1/2 integral (dd(3, p))/(2 pi)^3 integral (dd(3, q))/(2 pi)^3 sqrt(E_q / E_p) (2 pi)^3 delta^((3)) (arrow(q) - arrow(p)) e^(i (E_q - E_p) t) (dots.c) \
+  & = i integral dd(3, x) integral (dd(3, p))/(2 pi)^3 e^(-i p x)/sqrt(2 E_p) i integral (dd(3, q))/(2 pi)^3 sqrt(E_q / 2) e^(i q x) ([a(p) + b^dagger (-p)][a^dagger (q) - b(-q)] + [a^dagger (p) + b(-p)][a(q) - b^dagger (-q)]).
+$
+Multiplying out the brackets gives
+$
+  Q & = -1/2 integral (dd(3, p))/(2 pi)^3 integral (dd(3, q))/(2 pi)^3 sqrt(E_q / E_p) integral dd(3, x) e^(i (q - p) x) (a(p) a^dagger (q) - a(p) b(-q) + b^dagger (-p) a^dagger (q) - b^dagger (-p) b(-q) \
+    & #h(9em) + a^dagger (p) a(q) - a^dagger (p) b^dagger (-q) + b(-p) a(q) - b(-p) b^dagger (-q)),
+$
+and the $x$-integration sets $arrow(q) = arrow(p)$:
+$
+  Q & = -1/2 integral (dd(3, p))/(2 pi)^3 integral (dd(3, q))/(2 pi)^3 sqrt(E_q / E_p) (2 pi)^3 delta^((3)) (arrow(q) - arrow(p)) e^(i (E_q - E_p) t) (dots.c) \
   & = -1/2 integral (dd(3, p))/(2 pi)^3 (a(p) a^dagger (p) - #u(k1, $a(p) b(-p)$) + #u(k2, $b^dagger (-p) a^dagger (p)$) - b^dagger (-p) b(-p) \
     & #h(9em) + a^dagger (p) a(p) - #u(k2, $a^dagger (p) b^dagger (-p)$) + #u(k1, $b(-p) a(p)$) - b(-p) b^dagger (-p)),
 $
@@ -261,4 +267,4 @@ with symmetry factors $1/S = 9/(2 dot 4!^2) = 1/128$, $72/(2 dot 4!^2) = 1/16$ a
 
 Combining all diagrams and their combinatorial factors found in d) into a sum,
 $ chevron.l 0 | S | 0 chevron.r = 1 + (-i lambda) (1/8 #figure-eight()) + (-i lambda)^2/2 (1/8 #figure-eight())^2 + (-i lambda)^2/2 (1/8 #double-eight()) + (-i lambda)^2/2 (1/24 #melon()) + cal(O)(lambda^3), $
-which agrees to order $lambda^2$ with the expansion of the exponential, $exp(X) = 1 + X + X^2/2 + dots.c$, where each bubble type $X$ carries its factor $-i lambda / S$ and the square of the first-order bubble reproduces the disconnected diagram.
+which agrees to order $lambda^2$ with the expansion of the exponential, $exp(X) = 1 + X + X^2/2 + dots.c$, where each bubble type $X$ carries its factor $(-i lambda)^V \/ S$ ($V$ the number of vertices) and the square of the first-order bubble reproduces the disconnected diagram.

@@ -27,7 +27,7 @@ Ignoring time, the spatial components of the Riemann curvature tensor in terms o
 $ riem(i, j k m) := partial_k chr(i, j m) - partial_m chr(i, j k) + chr(i, n k) chr(n, j m) - chr(i, n m) chr(n, j k), $
 where $i, j, k, m, n in {x^1 = theta, x^2 = phi.alt}$. As mentioned in the lecture, the Riemann tensor has the symmetries
 $ R_(i j k m) = -R_(swap(j i) k m) = -R_(i j swap(m k)), quad R_(i j k m) = R_(swap(k m i j)), quad R_(i j k m) + R_(i k m j) + R_(i m j k) = 0, $
-so that it only has $d = n^2/12 (n^2 - 1) = 4^2/12 (4^2 - 1) = 20$ independent components. Using all symmetries and the restriction to a 2-sphere, the Riemann tensor can be written more compactly as $riem(i, j k m) = 1/r^2 (delta^i_k g_(j m) - delta^i_m g_(j k))$. This form makes it plain that $riem(i, j k m) != 0$ only if $i = k$ or $i = m$, so that we may expect four non-zero entries. We compute them using the lecture's definition:
+so that it only has $d = n^2/12 (n^2 - 1)$ independent components, i.e. 20 in four dimensions but only $2^2/12 (2^2 - 1) = 1$ on the 2-sphere. Using all symmetries and the restriction to a 2-sphere, the Riemann tensor can be written more compactly as $riem(i, j k m) = 1/r^2 (delta^i_k g_(j m) - delta^i_m g_(j k))$. This form makes it plain that $riem(i, j k m) != 0$ only if $i = k$ or $i = m$, so that we may expect four non-zero entries. We compute them using the lecture's definition:
 $
   riem(1, 212) & = partial_1 chr(1, 22) - partial_2 underbrace(chr(1, 21), 0) + chr(1, n 1) chr(n, 22) - chr(1, n 2) chr(n, 21) \
   & = partial_1 chr(1, 22) + chr(1, 21) underbrace(chr(2, 22), 0) - chr(1, 22) chr(2, 21) \
@@ -38,7 +38,7 @@ The other possibly non-zero independent entry of the Riemann tensor can be found
 $
   riem(2, 121) & = partial_2 underbrace(chr(2, 11), 0) - partial_1 chr(2, 12) + chr(2, n 2) underbrace(chr(n, 11), 0 thin forall n) - chr(2, n 1) chr(n, 12) \
   & = -partial_1 chr(2, 12) - chr(2, 21) chr(2, 12) = -partial_theta cot theta - cot^2 theta \
-  & = -(-sin theta)/(sin theta) - (-cos^2 theta)/(sin^2 theta) - cot^2 theta = 1 = -riem(2, 112).
+  & = (sin^2 theta + cos^2 theta)/(sin^2 theta) - cot^2 theta = 1 = -riem(2, 112).
 $
 
 #task(label: "b")[Calculate the Ricci tensor $R_(mu nu)$.]
@@ -108,7 +108,7 @@ The diagonal form of $tmix(mu, nu)$ is known as Weyl's postulate, which assumes 
   $ R_(mu nu) = partial_alpha chr(alpha, mu nu) - partial_nu chr(alpha, mu alpha) + chr(beta, mu nu) chr(alpha, beta alpha) - chr(beta, mu alpha) chr(alpha, beta nu). $
 ]
 
-For $k = 0$, the above line element yields a total of 18 non-vanishing Christoffel symbols $chr(alpha, mu nu)$. They are
+In parts a) and b), we use $x^0 = c t$ and set $c = 1$, i.e. $g_(00) = 1$ and dots (as well as $partial_t$) denote derivatives w.r.t. $x^0$; $c$ is restored in part c). For $k = 0$, the above line element yields a total of 18 non-vanishing Christoffel symbols $chr(alpha, mu nu)$. They are
 $
   chr(0, 11) & = a dot(a), #h(2.5em) & chr(0, 22) & = a dot(a) r^2, #h(2.5em) & chr(0, 33) & = a dot(a) r^2 sin^2 theta, \
   chr(1, 10) = chr(1, 01) & = dot(a)/a, #h(2.5em) & chr(1, 22) & = -r, #h(2.5em) & chr(1, 33) & = -r sin^2 theta, \
@@ -122,9 +122,9 @@ $
 $
 $
   R_11 & = partial_alpha chr(alpha, 11) - partial_1 chr(alpha, 1 alpha) + chr(beta, 11) chr(alpha, beta alpha) - chr(beta, 1 alpha) chr(alpha, beta 1) \
-  & = partial_0 chr(0, 11) - partial_1 chr(1, 10) - partial_1 chr(2, 12) - partial_1 chr(3, 13) + chr(0, 11) underbrace(chr(alpha, 0 alpha), 3 chr(1, 01)) - chr(0, 11) chr(1, 01) - chr(1, 10) chr(0, 11) \
+  & = partial_0 chr(0, 11) - partial_1 chr(2, 12) - partial_1 chr(3, 13) + chr(0, 11) underbrace(chr(alpha, 0 alpha), 3 chr(1, 01)) - chr(0, 11) chr(1, 01) - chr(1, 10) chr(0, 11) \
   & quad - chr(2, 12) chr(2, 21) - chr(3, 13) chr(3, 31) \
-  & = partial_t a dot(a) - partial_r dot(a)/a - partial_r 1/r - partial_r 1/r + 3 a dot(a) dot(a)/a - 2 a dot(a) dot(a)/a - 1/r 1/r - 1/r 1/r \
+  & = partial_t a dot(a) - partial_r 1/r - partial_r 1/r + 3 a dot(a) dot(a)/a - 2 a dot(a) dot(a)/a - 1/r 1/r - 1/r 1/r \
   & = dot(a)^2 + a dot.double(a) + 2/r^2 + dot(a)^2 - 2/r^2 = a dot.double(a) + 2 dot(a)^2,
 $
 $
@@ -172,11 +172,10 @@ The Einstein tensor $G_(mu nu)$ is defined as
 $ G_(mu nu) := R_(mu nu) - 1/2 g_(mu nu) R, $
 so that the Einstein field equations can be expanded into
 $ R_(mu nu) - 1/2 g_(mu nu) R + g_(mu nu) Lambda = (8 pi G)/c^4 T_(mu nu). $
-Inserting our results from parts a) and b), the 00 equation reads
-$
-  -3 dot.double(a)/a - 1/2 [-6 (dot.double(a)/a + dot(a)^2/a^2)] + c^2 Lambda = 3 dot(a)^2/a^2 + c^2 Lambda = (8 pi G)/c^4 c^2 rho \
-  <==> quad dot(a)^2/a^2 = (8 pi G)/(3 c^2) rho - c^2/3 Lambda.
-$
+Inserting our results from parts a) and b), where $x^0 = c t$ so that $g_(00) = 1$ and $T_(00) = g_(00) tmix(0, 0) = rho$, the 00 equation reads
+$ -3 dot.double(a)/a - 1/2 [-6 (dot.double(a)/a + dot(a)^2/a^2)] + Lambda = 3 dot(a)^2/a^2 + Lambda = (8 pi G)/c^4 rho. $
+Restoring $c$, i.e. letting dots denote $dif\/dif t = c dif\/dif x^0$ again, which turns $dot(a)^2$ into $dot(a)^2\/c^2$, we obtain
+$ 3/c^2 dot(a)^2/a^2 + Lambda = (8 pi G)/c^4 rho quad <==> quad dot(a)^2/a^2 = (8 pi G)/(3 c^2) rho - c^2/3 Lambda. $
 
 = Problem 4 (Extra question: Spatial curvature of the universe) [5 points]
 

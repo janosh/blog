@@ -9,7 +9,7 @@
 // Christoffel symbol with upper index a and lower indices b
 #let chr(a, b) = $attach(Gamma, tr: #a, br: #b)$
 
-= Problem 1 (Straight back to the sphere) [10 points]
+= Problem 1 (Straight back on the sphere) [10 points]
 
 #task[
   Last time, you derived the metric for a sphere in $RR^3$,
@@ -152,8 +152,8 @@ $
 
 For such a particle, we have $theta$ and $phi.alt$ constant. Only two geodesic eqs. remain:
 $
-  x''^0 + chr(0, mu nu) dot(x)^mu dot(x)^nu & = c t'' + (a(t) dot(a)(t))/(c (1 - k r^2)) r'^2 = 0, \
-  x''^1 + chr(1, mu nu) dot(x)^mu dot(x)^nu & = r'' + (k r)/(1 - k r^2) r'^2 + 2 (dot(a)(t))/(c a(t)) r' t' = 0,
+  x''^0 + chr(0, mu nu) x'^mu x'^nu & = c t'' + (a(t) dot(a)(t))/(c (1 - k r^2)) r'^2 = 0, \
+  x''^1 + chr(1, mu nu) x'^mu x'^nu & = r'' + (k r)/(1 - k r^2) r'^2 + 2 (dot(a)(t))/(a(t)) r' t' = 0,
 $
 where a prime marks the derivative w.r.t. $tau$.
 
@@ -177,7 +177,7 @@ Therefore, $(dif t_"obs")/(dif t_e) = a(t_"obs")/a(t_e)$. Inserting $dif t = 1/f
 $ lambda_"obs"/lambda_e = a(t_"obs")/a(t_e) quad "and hence" quad z = (lambda_"obs" - lambda_e)/lambda_e = (a(t_"obs") - a(t_e))/a(t_e). $
 For $a(t_"obs") = 2 a(t_e)$, i.e. a signal sent out at a time when the universe was half of its size at the time of observation, we get a redshift of $z = 1$.
 
-= Problem 4 (Extra question: Equivalence)
+= Problem 4 (Extra question: Equivalence) [5 points]
 
 #task[If there were no space exploration and you didn't have means to travel far, how could you distinguish Earth being a sphere with 'regular' gravity from Earth as a flat disk accelerated upwards with $g$ by a giant turtle?]
 

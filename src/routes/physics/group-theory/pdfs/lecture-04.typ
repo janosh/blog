@@ -1,5 +1,6 @@
 #import "/notes.typ": notes
 #import "@preview/cetz:0.5.2": canvas, draw
+#import "/curve-arrow.typ": arc-pts, bezier-pts, curve-arrow
 
 #show: notes.with(
   title: [3\. (Linear) Representations],
@@ -20,7 +21,7 @@ $ rho(e) = bb(1)_n, quad rho(g) rho(g') = rho(g g') quad forall g, g' in G. $
 *Examples*
 
 (i) $G = ZZ_n = ZZ\/n ZZ$, representations on $V = CC$:
-$ "GL"(V) = CC^times = CC without {0} quad ("complex plane without zero") quad -> dim(V) = n = 1, $
+$ "GL"(V) = CC^times = CC without {0} quad ("complex plane without zero") quad -> dim(V) = 1, $
 $ rho([a]) = e^((2 pi i a)/n), quad rho([a]) rho([b]) = e^((2 pi i)/n (a + b)) = rho([a + b]). $
 
 (ii) $V = RR^2$:
@@ -31,7 +32,7 @@ $ rho([a]) = mat(cos((2 pi)/n a), sin((2 pi)/n a); -sin((2 pi)/n a), cos((2 pi)/
   column-gutter: 1.5em,
   align: horizon,
   [
-    (iii) $G = D_n$, $V = RR^2$, $dim(V) = n = 2$:
+    (iii) $G = D_n$, $V = RR^2$, $dim(V) = 2$:
     $
       rho(R_j) & = mat(cos((2 pi j)/n), sin((2 pi j)/n); -sin((2 pi j)/n), cos((2 pi j)/n)), quad rho(R_0) = mat(1, 0; 0, 1), \
       rho(S_0) & = mat(1, 0; 0, -1), quad rho(S_j) = mat(cos((2 pi j)/n), -sin((2 pi j)/n); -sin((2 pi j)/n), -cos((2 pi j)/n)).
@@ -42,17 +43,18 @@ $ rho([a]) = mat(cos((2 pi)/n a), sin((2 pi)/n a); -sin((2 pi)/n a), cos((2 pi)/
       import draw: *
       set-style(stroke: 0.7pt)
       let r = 0.9
-      // vertices at 180°, 60°, 300°; reflection axis S_i labelled at the edge-midpoint end
+      // vertices at 180°, 60°, 300°; reflection axis S_i labelled at the edge-midpoint end.
+      // rho(R_j) rotates clockwise, so S_j = R_j S_0 has its axis at -60° j: S_1 through the 300° vertex
       let pts = (180deg, 60deg, 300deg).map(a => (r * calc.cos(a), r * calc.sin(a)))
       line(..pts, close: true)
-      for (i, a) in (180deg, 60deg, 300deg).enumerate() {
+      for (i, a) in (180deg, 300deg, 60deg).enumerate() {
         let (c, s) = (calc.cos(a), calc.sin(a))
         line((1.2 * r * c, 1.2 * r * s), (-1.0 * r * c, -1.0 * r * s), stroke: (dash: "dashed", thickness: 0.5pt))
         content((-1.3 * r * c, -1.3 * r * s), $S_#i$)
       }
       // S_0 flip: curved double-headed arrow just right of the vertical edge
-      bezier((0.6, -0.36), (0.6, 0.36), (0.95, 0), mark: (start: ">", end: ">", scale: 0.6))
-      arc((0.75, 0.55), start: -20deg, stop: 60deg, radius: 0.5, mark: (end: ">"))
+      curve-arrow(bezier-pts((0.6, -0.36), (0.6, 0.36), (0.95, 0)), head: (scale: 0.6), both: true)
+      curve-arrow(arc-pts((0.28, 0.721), 60deg, -20deg, 0.5))
       content((1.25, 1.0), $R_i$)
     })
     $
@@ -186,7 +188,7 @@ Special representations compatible with some structures:
     align: horizon,
     canvas(length: 1cm, {
       import draw: *
-      set-style(stroke: 0.6pt, mark: (end: ">", fill: black, scale: 0.6))
+      set-style(stroke: 0.6pt, mark: (end: "stealth", fill: black, scale: 0.6))
       content((0, 1.6), $V_1$, name: "a")
       content((2.4, 1.6), $V_1$, name: "b")
       content((0, 0), $V_2$, name: "c")
@@ -199,7 +201,7 @@ Special representations compatible with some structures:
       content((1.2, -0.35), $rho_2 (g)$)
       content((-0.25, 0.8), $f$)
       content((2.65, 0.8), $f$)
-      arc((0.92, 0.75), start: 200deg, delta: 220deg, radius: 0.3, mark: (end: ">"))
+      curve-arrow(arc-pts((1.202, 0.853), 200deg, 420deg, 0.3), head: (scale: 0.6))
     }),
     [only #underline[one] $f$ for every $g$],
   )

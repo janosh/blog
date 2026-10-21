@@ -6,11 +6,11 @@
   date: [Solutions by Janosh Riebesell, 23.04.2015],
 )
 
-= Problem 1 (Noether's theorem)
+= Problem 1 (Noether's theorem) [0 points]
 
 #task[
   Given the Lagrangian
-  $ cal(L)(r, dot(r), phi, dot(phi), t) = m/2 (dot(r), dot(phi)) mat(1, 0; 0, r^2) vec(dot(r), dot(phi)) - alpha/r = m/2 (dot(r)^2 + r^2 dot(phi)^2) - alpha/r, $
+  $ cal(L)(r, dot(r), phi, dot(phi), t) = m/2 (dot(r), dot(phi)) mat(1, 0; 0, r^2) vec(dot(r), dot(phi)) - alpha/r = m/2 (dot(r)^2 + r^2 dot(phi)^2) - alpha/r. $
 ]
 
 #task(label: "a")[Find $dif/(dif t) cal(L)$. What does the result imply?]
@@ -35,7 +35,7 @@ $ dif/(dif phi) cal(L) attach(=, t: *_1) (partial cal(L))/(partial r) underbrace
 $(dif cal(L))/(dif phi) = 0$ means that $phi$ is a cyclic coordinate and that $p_phi = (partial cal(L))/(partial dot(phi))$, the canonically conjugate momentum of $phi$, also known as the angular momentum, is conserved over time if one imposes the equations of motion, i.e.
 $ dif/(dif t) L_phi = dif/(dif t) p_phi = dif/(dif t) (partial cal(L))/(partial dot(phi)) attach(=, t: !) (partial cal(L))/(partial phi) = 0. $
 
-= Problem 2 (Virial theorem)
+= Problem 2 (Virial theorem) [0 points]
 
 The physical system in this exercise is taken to be contained in a finite volume and to possess a finite amount of energy.
 
@@ -53,7 +53,7 @@ The physical system in this exercise is taken to be contained in a finite volume
 
 #task(label: "a")[Why does the first term vanish?]
 
-$ chevron.l dif/(dif t) (p_i x_i) chevron.r = lim_(t -> oo) 1/t integral_0^t dd(t') dif/(dif t') (p_i x_i) = lim_(t -> oo) 1/t (p_i x_i) |_0^t = 0. $
+$ chevron.l dif/(dif t) (p_i x_i) chevron.r = lim_(t -> oo) 1/t integral_0^t dd(t') dif/(dif t') (p_i x_i) = lim_(t -> oo) lr(1/t (p_i x_i) |)_0^t = 0. $
 
 #task(label: "b")[Rewrite the remaining term as a derivative of the potential $V(x)$.]
 
@@ -74,7 +74,7 @@ $ 2 chevron.l T chevron.r = -chevron.l V chevron.r, $
 whereas for harmonic potentials, $k = 2$ so that
 $ chevron.l T chevron.r = chevron.l V chevron.r. $
 
-= Problem 3 (Gravitational 'Opticks')
+= Problem 3 (Gravitational 'Opticks') [0 points]
 
 #task[
   In general relativity, light rays follow null geodesics, meaning that their paths can be 'bent' by the presence of mass. The deflection angle $alpha$ in general relativity is given by
@@ -90,7 +90,7 @@ $ R_s = (2 G M)/c^2. $
 
 #task(label: "b")[
   Let's consider the movement of a massive body (later to be called light ray) in a Newtonian gravitational potential again,
-  $ F = m (dd(2, r))/(dif t^2) = -G (m M)/r^2. $
+  #tagged(2, $ F = m (dd(2, r))/(dif t^2) = -G (m M)/r^2. $)
   As we're interested in the body reaching us (instead of being bound by the potential), we are looking for hyperbolae as solutions to the above e.o.m. These shall be parametrised by
   #tagged(3, $ r(phi) = (xi (1 + e))/(1 + e cos phi), quad (dif phi)/(dif t) = 1/r^2 sqrt(G M xi (1 + e)), $)
   where the impact parameter $xi$ is the distance of closest approach during the passage, and $e$ is the eccentricity. Writing the vector $arrow(r)$ as
@@ -114,7 +114,7 @@ Solving eq. (3) for $phi_oo$ when performing $r -> oo$, we get
 $ phi_oo = arccos(-1/e). $
 Using our definition of $phi_oo$, we find
 $ phi_oo = pi/2 + delta = arccos(-1/e) quad ==> quad sin delta = sin(arccos(-1/e) - pi/2) = -cos(arccos(-1/e)) = 1/e. $
-Apparently, the final deflection angle $alpha = 2 delta = 2 arcsin(1/e)$ depends only on the eccentricity $e$ of the hyperbola, and it in turn on the impact parameter $xi$.
+Apparently, the final deflection angle $alpha = 2 delta = 2 arcsin(1/e)$ depends only on the eccentricity $e$ of the hyperbola, which in turn depends on the impact parameter $xi$.
 
 #task(label: "d")[Take your result from part b) and set $arrow(v)^2 = c^2$. Then calculate the deflection angle $alpha = 2 delta$ for the Newtonian case. For this, we can assume small angles $delta$. How does the fraction compare to unity? Can you simplify further? Are there any parallels to the general relativistic deflection angle? Calculate the Newtonian deflection angle of the sun at its surface.]
 
@@ -127,9 +127,9 @@ $ e approx (c^2 xi)/(G M). $
 For small angles $delta$, we can estimate $sin delta approx delta$ so that our Newtonian formula for the deflection angle $alpha_N$ reads
 $ alpha_N = 2 delta approx 2/e approx (2 G M)/(c^2 xi). $
 We find the Newtonian deflection angle to be smaller by a factor of 2. At the sun's surface, it takes the value
-$ alpha_(N, dot.o) = (2 G M_dot.o)/(c^2 R_dot.o) = 4.25 dot 10^(-6). $
+$ alpha_(N, dot.o) = (2 G M_dot.o)/(c^2 R_dot.o) approx 4.24 dot 10^(-6). $
 
-= Problem 4 (Constant constants)
+= Problem 4 (Constant constants) [0 points]
 
 #task[In the lecture, we discussed the four 'most fundamental' constants of modern physics, $c$, $G$, $ħ$ and $k_B$.]
 

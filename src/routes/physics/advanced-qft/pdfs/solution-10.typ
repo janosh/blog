@@ -27,8 +27,8 @@ $
 $
 where we let $M -> 0$ as it is an IR cutoff for the photon propagator. Further, we took $e(mu) = e$ to be constant at one-loop order.
 $
-  (partial delta_2) / (partial mu) & attach(=, t: M -> 0) -e^2 / (4 pi)^(d\/2) integral_0^1 dd(z) partial / (partial mu) [ Gamma(2 - d/2) / ((1 - z) m)^(4 - d) ((2 - epsilon) z - epsilon / 2 z / (1 - z) (4 - 2 z - epsilon (1 - z))) ] \
-  & = -e^2 / (4 pi)^(d\/2) integral_0^1 dd(z) (-2 overbrace((2 - d/2) Gamma(2 - d/2), 1)) / ((1 - z) m)^(5 - d) ((2 - epsilon) z - epsilon / 2 z / (1 - z) (4 - 2 z - epsilon (1 - z))) (1 - z) \
+  (partial delta_2) / (partial mu) & attach(=, t: M -> 0) -e^2 / (4 pi)^(d\/2) integral_0^1 dd(z) partial / (partial mu) [ Gamma(2 - d/2) / ((1 - z) m)^(4 - d) ((2 - epsilon) z - epsilon / 2 (2 z) / (1 - z) (4 - 2 z - epsilon (1 - z))) ] \
+  & = -e^2 / (4 pi)^(d\/2) integral_0^1 dd(z) (-2 overbrace((2 - d/2) Gamma(2 - d/2), 1)) / ((1 - z) m)^(5 - d) ((2 - epsilon) z - epsilon / 2 (2 z) / (1 - z) (4 - 2 z - epsilon (1 - z))) (1 - z) \
   & = (2 e^2) / (4 pi)^2 integral_0^1 dd(z) (2 z) / m = e^2 / (8 pi^2 m),
 $
 $
@@ -111,28 +111,27 @@ $ (p partial / (partial p) - beta(lambda) partial / (partial lambda) + 2 (1 - ga
   Integrate this equation to find
   #tagged(7, $ G_2 (p; lambda, mu) = i / p^2 cal(F)(lb(p; lambda)) exp(2 integral_(p' = mu)^p dif[log p' / mu] gamma(lb(p'; lambda))), $)
   where $lb(p; lambda)$ is the running coupling, which is defined such that $p partial / (partial p) lb(p; lambda) = beta(lb(p; lambda))$ with the initial condition $lb(mu; lambda) = lambda$, and $cal(F)(x)$ is some a priori unknown function. _Hint:_ Compare eq. (6) with
-  #tagged(8, $ (p dif / (dif p) + 2 (1 - gamma(lambda^*))) G_2 (p; lb(mu^2 / p; lambda^*), mu) |_(lambda^* = lb(p; lambda)) = 0. $)
+  #tagged(8, $ (p dif / (dif p) + 2 - 2 gamma(lambda)) G_2 lr((p; lb(mu^2 / p; lambda^*), mu) |)_(lambda^* = lb(p; lambda)) = 0. $)
   Note that $lb(mu^2 \/ p; x)$ is the inverse of $lb(p; x)$, i.e. $lb(mu^2 / p; lb(p; x)) = x$.
 ]
 
 We can easily verify that eqs. (6) and (8) are completely equivalent by noting that
 $
-  p dif / (dif p) G_2 (p; lb(mu^2 / p; lambda^*), mu) |_(lambda^* = lb(p; lambda)) & = p partial / (partial p) G_2 (p; lb(mu^2 / p; lambda^*), mu) |_(lambda^* = lb(p; lambda)) \
-  & quad + p partial / (partial p) lb(mu^2 / p; lambda^*) partial / (partial lb(mu^2 \/ p; lambda^*)) G_2 (p; lb(mu^2 / p; lambda^*), mu) |_(lambda^* = lb(p; lambda)) \
+  p dif / (dif p) G_2 lr((p; lb(mu^2 / p; lambda^*), mu) |)_(lambda^* = lb(p; lambda)) & = p partial / (partial p) G_2 lr((p; lb(mu^2 / p; lambda^*), mu) |)_(lambda^* = lb(p; lambda)) \
+  & quad + p partial / (partial p) lb(mu^2 / p; lambda^*) partial / (partial lb(mu^2 \/ p; lambda^*)) G_2 lr((p; lb(mu^2 / p; lambda^*), mu) |)_(lambda^* = lb(p; lambda)) \
   & = p partial / (partial p) G_2 (p; lb(mu^2 / p; lb(p; lambda)), mu) \
-  & quad + underbrace(p partial / (partial p) lb(mu^2 / p; lb(p; lambda)), beta(lb(mu^2 \/ p; lb(p; lambda)))) partial / (partial lb(mu^2 \/ p; lb(p; lambda))) G_2 (p; lb(mu^2 / p; lb(p; lambda)), mu) \
-  & = p partial / (partial p) G_2 (p; lambda, mu) + beta(lambda) partial / (partial lambda) G_2 (p; lambda, mu),
+  & quad + underbrace(p partial / (partial p) lb(mu^2 / p; lb(p; lambda)), -beta(lb(mu^2 \/ p; lb(p; lambda)))) partial / (partial lb(mu^2 \/ p; lb(p; lambda))) G_2 (p; lb(mu^2 / p; lb(p; lambda)), mu) \
+  & = p partial / (partial p) G_2 (p; lambda, mu) - beta(lambda) partial / (partial lambda) G_2 (p; lambda, mu),
 $
 where we used the hint that $lb(mu^2 / p; lb(p; lambda)) = lambda$.
 
-Inserting this equality into eq. (8), we immediately reobtain eq. (6). Thus we may integrate eq. (8) and rest assured that our result for $G_2 (p; lambda, mu)$ also fulfills eq. (6). Since it is a first-order differential equation, we may solve it by separation of variables:
-$
-  integral_mu^p (dif G(p'; lb(mu^2 \/ p'; lambda^*), mu)) / G(p'; lb(mu^2 \/ p'; lambda^*), mu) |_(lambda^* = lb(p; lambda)) = -2 (1 - gamma(lambda^*)) integral_mu^p dif ln(p') |_(lambda^* = lb(p; lambda)),
-$
-where the left-hand side evaluates to
-$ ln(G(p'; lambda, mu)) |_mu^p = ln(G(p; lambda, mu)) - ln(i / mu^2 f(-1)) $
-$ ==> quad G(p; lambda, mu) = i / mu^2 f(-1) e^(2 integral_mu^p dif ln(p') gamma(lb(p'; lambda))) e^(-2 integral_mu^p dif ln(p')). $
-So $cal(F)(lb(p; lambda)) = f(-1) e^(-2 integral_mu^p dif ln(p'))$.
+Inserting this equality into eq. (8), we immediately reobtain eq. (6). Here, $lambda$ in $gamma(lambda)$ denotes the coupling argument of $G_2$, i.e. $lb(mu^2 \/ p; lambda^*)$, which equals $lambda$ once we set $lambda^* = lb(p; lambda)$. Thus we may integrate eq. (8) and rest assured that our result for $G_2 (p; lambda, mu)$ also fulfills eq. (6). At fixed $lambda^*$, eq. (8) is a first-order differential equation in $p$ for $g(p) := G_2 (p; lb(mu^2 \/ p; lambda^*), mu)$,
+$ p (dif g)/(dif p) = -2 (1 - gamma(lb(mu^2 \/ p; lambda^*))) g, $
+which we solve by separation of variables:
+$ ln g(p) - ln g(mu) = -2 integral_mu^p dif ln(p') + 2 integral_mu^p dif ln(p') gamma(lb(mu^2 \/ p'; lambda^*)). $
+Now we set $lambda^* = lb(p; lambda)$. Then $g(p) = G_2 (p; lambda, mu)$, while by eq. (4) $g(mu) = G_2 (mu; lb(mu; lambda^*), mu) = G_2 (mu; lambda^*, mu) = i / mu^2 f(-1; lb(p; lambda))$, where we made the coupling dependence of $f$ explicit. Since the running coupling depends on $p$ only through $log(p \/ mu)$, it composes as $lb(p_2; lb(p_1; x)) = lb(p_1 p_2 \/ mu; x)$ (the hinted inverse is the special case $p_1 p_2 = mu^2$). Hence $gamma(lb(mu^2 \/ p'; lb(p; lambda))) = gamma(lb(mu p \/ p'; lambda))$, and substituting $p'' = mu p \/ p'$, which maps $[mu, p]$ onto $[p, mu]$ with $dif ln(p') = -dif ln(p'')$, turns the last integral into $integral_mu^p dif ln(p'') gamma(lb(p''; lambda))$. Since $e^(-2 integral_mu^p dif ln(p')) = mu^2 \/ p^2$, we arrive at
+$ G_2 (p; lambda, mu) = i / p^2 f(-1; lb(p; lambda)) exp(2 integral_(p' = mu)^p dif[log p' / mu] gamma(lb(p'; lambda))), $
+which is eq. (7) with $cal(F)(lb(p; lambda)) = f(-1; lb(p; lambda))$.
 
 #task(label: "c")[
   Argue that in the vicinity of a fixed point $lambda^*$ where $beta(lambda^*) = 0$ the two-point function scales as
@@ -142,8 +141,6 @@ So $cal(F)(lb(p; lambda)) = f(-1) e^(-2 integral_mu^p dif ln(p'))$.
 
 For $beta(lambda^*) = 0$, eq. (6) reads at $lambda = lambda^*$
 $ (dif G_2 (p; lambda^*, mu)) / (G_2 (p; lambda^*, mu)) = -2 (1 - gamma(lambda^*)) (dif p) / p. $
-Integration gives
-$ ln(G_2 (p; lambda^*, mu)) = -2 (1 - gamma(lambda^*)) ln(p) + c = ln(p^(-2 (1 - gamma(lambda^*)))) + c. $
-Therefore, after exponentiation we find
-$ G_2 (p; lambda^*, mu) = e^c e^(ln(p^(-2 (1 - gamma(lambda^*))))) prop (1 / p^2)^(1 - gamma(lambda^*)), $
+Integrating and exponentiating, we find
+$ ln(G_2 (p; lambda^*, mu)) = -2 (1 - gamma(lambda^*)) ln(p) + c quad ==> quad G_2 (p; lambda^*, mu) = e^c p^(-2 (1 - gamma(lambda^*))) prop (1 / p^2)^(1 - gamma(lambda^*)), $
 i.e. $G_2 (p; lambda^*, mu)$ has non-integer -- anomalous -- dimension of momentum.

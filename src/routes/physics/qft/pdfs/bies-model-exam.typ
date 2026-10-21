@@ -9,7 +9,7 @@
 
 // Feynman diagram helpers: fermion lines carry an arrow at their midpoint, photons are wavy,
 // scalars dashed. Coordinates are plain (x, y) tuples in units of `length`.
-#let feyn(body, length: 0.95cm) = box(baseline: 50%, canvas(length: length, {
+#let feyn(body, length: 0.95cm) = box(baseline: 50% - 0.25em, canvas(length: length, {
   import draw: *
   set-style(stroke: 0.7pt)
   body
@@ -22,7 +22,7 @@
 #let photon(a, b) = decorations.wave(draw.line(a, b), amplitude: 0.08, segment-length: 0.17)
 #let scalar(a, b) = draw.line(a, b, stroke: (dash: "dashed", thickness: 0.7pt))
 #let vtx(pt) = draw.circle(pt, radius: 0.05, fill: black, stroke: none)
-#let lbl(pt, body, anchor: "center") = draw.content(pt, text(size: 8pt, body), anchor: anchor)
+#let lbl(pt, body, anchor: "center") = draw.content(pt, text(size: 8pt, body), anchor: anchor, padding: 2.5pt)
 
 = Exercise 1
 
@@ -53,8 +53,8 @@
   photon((1.5, 1.2), (1.5, 0))
   lbl((0.75, 1.35), $p, s$, anchor: "south")
   lbl((2.25, 1.35), $p', s'$, anchor: "south")
-  lbl((0.75, 0.15), $k, r$, anchor: "south")
-  lbl((2.25, 0.15), $k', r'$, anchor: "south")
+  lbl((0.75, -0.15), $k, r$, anchor: "north")
+  lbl((2.25, -0.15), $k', r'$, anchor: "north")
   lbl((1.5, 1.35), $mu$, anchor: "south")
   lbl((1.5, -0.15), $nu$, anchor: "north")
   lbl((1.35, 0.6), $gamma$, anchor: "east")
@@ -76,7 +76,8 @@
   photon((0.85, 0.6), (2.15, 0.6))
   lbl((2.14, 0.88), $e^-$, anchor: "west")
   lbl((2.14, 0.32), $e^-$, anchor: "west")
-  lbl((1.5, 0.42), $gamma$)
+  // beside the lower arrowhead, not on it
+  lbl((1.72, 0.45), $gamma$)
 })
 #let D5 = feyn({
   fermion((0, 1.2), (0.8, 1.2))
@@ -109,7 +110,7 @@
 
 / $D_1$: no scattering or trivial scattering
 / $D_2$: real scattering (fully connected, amputated diagram, hence needs to be computed explicitly, is not taken care of implicitly)
-/ $D_3$: charge renormalization
+/ $D_3$: electron self-energy on an external leg (mass and field-strength renormalization)
 / $D_4$: vacuum renormalization
 / $D_5$: real scattering (another fully connected, amputated diagram)
 
@@ -203,7 +204,7 @@ There is a relative minus sign in both cases. In c), we get it because two lines
   _Hint:_ Recall what units you are working in.
 ]
 
-We employ natural units, where we set $planck = c = 1$. Under these circumstances, Einstein's famous equation $E = m c^2$ becomes $E = m$ and hence $[E] = [m]$. From $planck = 1$, we know that $0 = [planck] = [S]$ and can deduce $0 = [S] = [dif t thin L]$. Since $L = T - V$, it has to have mass dimension $[L] = [E] = 1$ and therefore $[dif t] = [t] = -1$. From $0 = [c] = [nu dot lambda] = [1/t] + [d] = 1 + [d]$, we conclude $[d] = -1$.
+We employ natural units, where we set $planck = c = 1$. Under these circumstances, Einstein's famous equation $E = m c^2$ becomes $E = m$ and hence $[E] = [m]$. From $planck = 1$, we know that $0 = [planck] = [S]$ and can deduce $0 = [S] = [dif t thin L]$. Since $L = T - V$, it has to have mass dimension $[L] = [E] = 1$ and therefore $[dif t] = [t] = -1$. From $0 = [c] = [nu dot lambda] = [1/t] + [lambda] = 1 + [lambda]$, we conclude $[lambda] = -1$.
 
 #task(label: "b")[What is the mass dimension of the action $S = integral dd(4, x) cal(L)$? What are the mass dimensions of the fields in the Lagrangian? (Assume $[e] = 0$.)]
 
@@ -218,16 +219,16 @@ $
 
 The fermionic fields $Psi$ and $Psi^dagger$ transform in the Dirac spinor representation of $"Spin"(1,3)$.
 
-We know that as a representation of the Lorentz algebra $frak(s o)(1,3)$
-- the scalar fields $phi$ and $phi^dagger$ transform in what is called the trivial, scalar or fundamental representation
+We know that as representations of the proper orthochronous Lorentz group $"SO"(1,3)^+$
+- the scalar fields $phi$ and $phi^dagger$ transform in what is called the trivial or scalar representation
   $ R_f (Lambda) = bb(1) quad forall Lambda, $
 - the vector field $A^mu$ transforms in the vector representation defined as
   $ [R_v (Lambda)]^mu_(med nu) = Lambda^mu_(med nu) quad forall Lambda. $
 
-We can now use that there exists a group homomorphism $pi$ between the Lorentz algebra $frak(s o)(1,3)$ and $"Spin"(1,3)$. Thus, $phi$ and $A_mu$ as representations of $"Spin"(1,3)$ transform under the representation obtained by composing their $frak(s o)(1,3)$ representations with the group homomorphism $pi$, i.e.
+We can now use that there exists a group homomorphism $pi: "Spin"(1,3) -> "SO"(1,3)^+$, the double cover of the (proper orthochronous) Lorentz group. Thus, $phi$ and $A_mu$ as representations of $"Spin"(1,3)$ transform under the representation obtained by composing their Lorentz group representations with $pi$, i.e.
 $
-  pi R_f (Lambda) & : "Spin"(1,3) --> frak(s o)(1,3) --> V = RR, \
-  pi [R_v (Lambda)]^mu_(med nu) & : "Spin"(1,3) --> frak(s o)(1,3) --> V = RR^(1,3),
+  R_f compose pi & : "Spin"(1,3) --> "SO"(1,3)^+ --> "GL"(V), quad V = RR, \
+  R_v compose pi & : "Spin"(1,3) --> "SO"(1,3)^+ --> "GL"(V), quad V = RR^(1,3),
 $
 where $V$ denotes each representation's representation space.
 

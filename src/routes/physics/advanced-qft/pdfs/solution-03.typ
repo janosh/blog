@@ -14,7 +14,7 @@
 
 #task[
   In the lecture, we have defined
-  #tagged(1, $ ex(phi(x_1) dots phi(x_n)) := e^(1/2 delta/(delta phi) D_F delta/(delta phi)) phi(x_1) dots phi(x_n) |_(phi = 0). $)
+  #tagged(1, $ ex(phi(x_1) dots phi(x_n)) := lr(e^(1/2 delta/(delta phi) D_F delta/(delta phi)) phi(x_1) dots phi(x_n) |)_(phi = 0). $)
   Use this expression to prove Wick's theorem, i.e. show that
   $ ex(phi(x_1) dots phi(x_(2n))) = D_F (x_1 - x_2) D_F (x_3 - x_4) dots D_F (x_(2n-1) - x_(2n)) + "'all other contractions'". $
   _Hint:_ First show that
@@ -23,8 +23,8 @@
 ]
 
 $
-  ex(phi(x_1) dots phi(x_(2n))) & := e^(1/2 delta/(delta phi) D_F delta/(delta phi)) phi(x_1) dots phi(x_(2n)) |_(phi = 0) = sum_(k=0)^oo 1/k! (1/2 delta/(delta phi) D_F delta/(delta phi))^k product_(i=1)^(2n) phi(x_i) |_(phi = 0) \
-  & = sum_(k=0)^n 1/(2^k k!) (delta/(delta phi) D_F delta/(delta phi))^k product_(i=1)^(2n) phi(x_i) |_(phi = 0) = 1/(2^n n!) (delta/(delta phi) D_F delta/(delta phi))^n product_(i=1)^(2n) phi(x_i),
+  ex(phi(x_1) dots phi(x_(2n))) & := lr(e^(1/2 delta/(delta phi) D_F delta/(delta phi)) phi(x_1) dots phi(x_(2n)) |)_(phi = 0) = lr(sum_(k=0)^oo 1/k! (1/2 delta/(delta phi) D_F delta/(delta phi))^k product_(i=1)^(2n) phi(x_i) |)_(phi = 0) \
+  & = lr(sum_(k=0)^n 1/(2^k k!) (delta/(delta phi) D_F delta/(delta phi))^k product_(i=1)^(2n) phi(x_i) |)_(phi = 0) = 1/(2^n n!) (delta/(delta phi) D_F delta/(delta phi))^n product_(i=1)^(2n) phi(x_i),
 $
 where all terms with $k > n$ vanish since they contain a larger number of functional derivatives $delta/(delta phi)$ than fields $phi$. On the other hand, all terms with $k < n$ contain more fields than functional derivatives so that, regardless of the prefactors containing powers of $D_F$, they too will vanish when setting $phi$ to zero. Only $k = n$ survives, for which we insert the functional inner product given by
 $ delta/(delta phi) D_F delta/(delta phi) := integral dd(y_1) dif y_2 delta/(delta phi(y_1)) D_F (y_1 - y_2) delta/(delta phi(y_2)) $
@@ -67,7 +67,7 @@ $
   with some constant $J$, and not by (5) with $k_n^0$ unconstrained?
 ]
 
-Since $phi(x) in RR thick forall x$ is real, we have $hat(phi)(-k_n) = hat(phi)^* (k_n)$. Therefore, $Dm phi(x) = J product_(k_n^0 > 0) dif "Re" hat(phi)(k_n) dif "Im" hat(phi)(k_n)$ already integrates over all d.o.f. Leaving $k_n^0$ unconstrained amounts to treating a complex field.
+Since $phi(x) in RR thick forall x$, we have $hat(phi)(-k_n) = hat(phi)^* (k_n)$, so the Fourier modes with $k_n^0 < 0$ are not independent of those with $k_n^0 > 0$ and the measure in eq. (5) already integrates over all d.o.f. Leaving $k_n^0$ unconstrained amounts to treating a complex field.
 
 #task(label: "b")[
   By proceeding as in problem 2.2 d) and e), show that
@@ -85,7 +85,7 @@ $
 where $hat(phi)(-k_n) = hat(phi)^dagger (k_n)$ ensures that $phi(x_i) = 1/V sum_n e^(-i k_n dot x) hat(phi)(k_n)$ is self-adjoint, i.e.
 $ phi^dagger (x_i) = 1/V sum_n e^(+i k_n dot x) hat(phi)^dagger (k_n) attach(=, t: n -> -n) 1/V sum_(-n) e^(-i k_n x_i) underbrace(hat(phi)^dagger (-k_n), hat(phi)(k_n)) = phi(x_i), quad "with" k_(-n)^mu = (2 pi (-n^mu))/L = -k_n^mu. $
 We can now insert the Fourier space action into the path integral, writing $|hat(phi)(k_n)|^2$ as $"Re"^2 hat(phi)(k_n) + "Im"^2 hat(phi)(k_n)$, using that the sum over all $n$ in the exponent pairs up $k_n$ and $k_(-n)$,
-$ sum_n (k_n^2 - (m^2 - i epsilon)) = sum_(n > 0) (k_n^2 - (m^2 - i epsilon)) + \(underbrace(k_(-n)^2, k_n^2) - (m^2 - i epsilon)\) = 2 sum_(n > 0) (k_n^2 - (m^2 - i epsilon)), $
+$ sum_n (k_n^2 - (m^2 - i epsilon)) = sum_(n > 0) [(k_n^2 - (m^2 - i epsilon)) + (underbrace(k_(-n)^2, k_n^2) - (m^2 - i epsilon))] = 2 sum_(n > 0) (k_n^2 - (m^2 - i epsilon)), $
 and using the Gaussian integral to solve
 $
   integral Dm phi thin e^(i S[phi]) & = integral J product_(k_n^0 > 0) dif "Re" hat(phi)(k_n) dif "Im" hat(phi)(k_n) e^(i/(2V) sum_n (k_n^2 - (m^2 - i epsilon)) ("Re"^2 hat(phi)(k_n) + "Im"^2 hat(phi)(k_n))) \
@@ -124,8 +124,8 @@ $ (product_(k=1)^N integral dd(xi_k)) e^(-xi_i B^(i j) xi_j) = product_(k=1)^N i
 The action $S[phi]$ can be brought into the required form using partial integration
 $
   S[phi] & = integral dd(4, x) 1/2 (partial_mu phi(x) partial^mu phi(x) - (m^2 - i epsilon) phi^2 (x)) \
-  & = integral dd(4, x) phi(x) 1/2 (-partial_x^2 - (m^2 - i epsilon)) phi(x) + 1/2 e_mu phi(x) partial^mu phi(x) |_"surface" \
-  & = i integral dd(4, x) integral dd(4, y) phi(x) i/2 (partial_y^2 + (m^2 - i epsilon)) delta(x - y) phi(y) + 1/2 e_mu phi(x) partial^mu phi(x) |_"surface" \
+  & = integral dd(4, x) phi(x) 1/2 (-partial_x^2 - (m^2 - i epsilon)) phi(x) + lr(1/2 e_mu phi(x) partial^mu phi(x) |)_"surface" \
+  & = i integral dd(4, x) integral dd(4, y) phi(x) i/2 (partial_y^2 + (m^2 - i epsilon)) delta(x - y) phi(y) + lr(1/2 e_mu phi(x) partial^mu phi(x) |)_"surface" \
   & = i phi dot D dot phi + "surface terms", quad "with" D = i/2 (partial_y^2 + m^2 - i epsilon) delta(x - y) = D(x - y), \
   integral Dm phi thin e^(i S[phi]) & attach(=, t: "neglecting" \ "surface terms") (integral product_i dif phi(x_i)) e^(-phi dot D dot phi) attach(=, t: "using eq. (7)") "const"/sqrt(det D).
 $
@@ -140,19 +140,19 @@ $
 
 We now leave the path laid out by the exercise and pursue a shorter and more elegant way of proving eq. (8) by introducing a physically meaningless but useful source $J(x)$. Doing so allows us to reformulate the path integral at hand as
 $
-  I & := integral Dm phi thin phi(x_1) phi(x_2) e^(i S[phi]) = integral Dm phi thin phi(x_1) phi(x_2) e^(i S[phi] + J dot phi) |_(J = 0) \
-  & = integral Dm phi thin delta/(delta J(x_1)) delta/(delta J(x_2)) e^(-phi dot D dot phi + J dot phi) |_(J = 0) = delta/(delta J(x_1)) delta/(delta J(x_2)) integral Dm phi thin e^(-phi dot D dot phi + J dot phi) |_(J = 0).
+  I & := integral Dm phi thin phi(x_1) phi(x_2) e^(i S[phi]) = lr(integral Dm phi thin phi(x_1) phi(x_2) e^(i S[phi] + J dot phi) |)_(J = 0) \
+  & = lr(integral Dm phi thin delta/(delta J(x_1)) delta/(delta J(x_2)) e^(-phi dot D dot phi + J dot phi) |)_(J = 0) = lr(delta/(delta J(x_1)) delta/(delta J(x_2)) integral Dm phi thin e^(-phi dot D dot phi + J dot phi) |)_(J = 0).
 $
 The exponent can now be rewritten by completing the square
 $ -phi dot D dot phi + J dot phi = -underbrace((phi - 1/2 D^(-1) J), phi') dot D dot underbrace((phi - 1/2 D^(-1) J), phi') + 1/4 J dot D^(-1) J. $
 We can thus transform the integral from $phi -> phi' = phi - 1/2 D^(-1) J$ and $Dm phi -> Dm phi' = Dm phi$ to achieve the same Gaussian integral we calculated in part d) times an exponential of $J(x)$ unaffected by the path integration:
 $
-  I & = delta/(delta J(x_1)) delta/(delta J(x_2)) e^(1/4 J dot D^(-1) J) underbrace(integral Dm phi' e^(-phi' dot D dot phi'), sqrt(pi^n/(det D))) |_(J = 0) \
-  & = sqrt(pi^n/(det D)) delta/(delta J(x_1)) 1/4 (integral dd(4, x) integral dd(4, y) underbrace((delta J(x))/(delta J(x_2)), delta(x - x_2)) D^(-1) (x - y) J(y) + J(x) D^(-1) (x - y) underbrace((delta J(y))/(delta J(x_2)), delta(y - x_2))) e^(1/4 J dot D^(-1) J) |_(J = 0) \
-  & = sqrt(pi^n/(det D)) 1/4 ((integral dd(4, y) D^(-1) (x_2 - y) underbrace((delta J(y))/(delta J(x_1)), delta(y - x_1)) + integral dd(4, x) underbrace((delta J(x))/(delta J(x_1)), delta(x - x_1)) D^(-1) (x - x_2)) e^(1/4 J dot D^(-1) J) + #box(baseline: 40%, text(size: 8pt)[second term from \ product rule that \ vanishes when $J -> 0$])) |_(J = 0) \
+  I & = delta/(delta J(x_1)) delta/(delta J(x_2)) e^(1/4 J dot D^(-1) J) lr(underbrace(integral Dm phi' e^(-phi' dot D dot phi'), sqrt(pi^n/(det D))) |)_(J = 0) \
+  & = sqrt(pi^n/(det D)) delta/(delta J(x_1)) 1/4 lr((integral dd(4, x) integral dd(4, y) underbrace((delta J(x))/(delta J(x_2)), delta(x - x_2)) D^(-1) (x - y) J(y) + J(x) D^(-1) (x - y) underbrace((delta J(y))/(delta J(x_2)), delta(y - x_2))) e^(1/4 J dot D^(-1) J) |)_(J = 0) \
+  & = sqrt(pi^n/(det D)) 1/4 lr(((integral dd(4, y) D^(-1) (x_2 - y) underbrace((delta J(y))/(delta J(x_1)), delta(y - x_1)) + integral dd(4, x) underbrace((delta J(x))/(delta J(x_1)), delta(x - x_1)) D^(-1) (x - x_2)) e^(1/4 J dot D^(-1) J) + underbrace(dots.c, #box(align(center)[second term from product \ rule, vanishes when $J -> 0$]))) |)_(J = 0) \
   & = sqrt(pi^n/(det D)) 1/4 (D^(-1) (x_1 - x_2) + D^(-1) (x_2 - x_1)),
 $
-where $D^(-1)$ can be shown to be $2 D_F$, $D_F$ the Feynman propagator:
+#block(sticky: true)[where $D^(-1)$ can be shown to be $2 D_F$, $D_F$ the Feynman propagator:]
 $
   integral dd(4, y) D(x - y) 2 D_F (y - z) & = integral dd(4, y) i/2 (partial_y^2 + (m^2 - i epsilon)) delta(x - y) 2 integral (dd(4, p))/(2 pi)^4 (i e^(-i p (y - z)))/(p^2 - m^2 + i epsilon) \
   & = -integral (dd(4, p))/(2 pi)^4 (partial_x^2 + (m^2 - i epsilon)) e^(-i p (x - z))/(p^2 - m^2 + i epsilon) = integral (dd(4, p))/(2 pi)^4 (p^2 - (m^2 - i epsilon)) e^(-i p (x - z))/(p^2 - m^2 + i epsilon) \

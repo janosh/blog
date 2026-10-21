@@ -8,14 +8,14 @@
   date: [Solutions by Janosh Riebesell, 15.04.2015],
 )
 
-= Problem 1: Gravitational Train (10 points)
+= Problem 1 (Gravitational train) [10 points]
 
 #task[
   #grid(
     columns: (1fr, auto),
     gutter: 12pt,
     [In order to save CO#sub[2]-emissions from air traffic, the governments of France and New Zealand have decided, very realistically, to bore a tunnel through the center of the Earth, directly connecting their land masses with a straight tube, through which a train can travel without any friction and solely accelerated by grav. pull.],
-    align(horizon, canvas(length: 1.25cm, {
+    align(horizon, canvas(length: 1.7cm, {
       import draw: *
       set-style(stroke: 0.6pt)
       circle((0, 0), radius: 1)
@@ -24,10 +24,10 @@
       line(at(158), at(72), stroke: (dash: "dashed"))
       content((rel: (-0.12, 0.12), to: at(112)), text(8pt)[F])
       content((rel: (0.18, -0.12), to: at(-68)), text(8pt)[NZ])
-      content((rel: (-0.38, 0), to: at(158)), text(7pt)[London])
+      content(at(158), text(7pt)[London], anchor: "east", padding: 2.5pt)
       content((rel: (0.2, 0.14), to: at(72)), text(7pt)[Berlin])
-      content((0.34, 0.47), text(6.5pt)[$d_2 = 900 "km"$])
-      content((0.5, -0.2), text(6.5pt)[$d_1 = 2 R_E$])
+      content((-0.53, 0.17), text(6.5pt)[$d_2 = 800 "km"$])
+      content((0.06, 0), text(6.5pt)[$d_1 = 2 R_E$], anchor: "west", padding: 2pt)
     })),
   )
 ]
@@ -49,20 +49,20 @@ The period $P$, in this case twice the travel time $t$, of a harmonic oscillator
 $ P = (2 pi)/k = 2 t, quad t = pi/k = pi/sqrt(4/3 pi G rho_0) = sqrt((3 pi)/(4 G rho_0)) approx 2530 "s" approx 42.2 "min". $
 Interestingly, the travel time depends only on the Earth's density $rho_0$.
 
-*ii)* In this case, $M(r) = 4/3 pi r^3 rho(r) = 4/3 pi R_E rho_1 r^2$ and
-$ F_g = -G (M(r) m_"train")/r^2 = -4/3 pi R_E rho_1 G m_"train" $
-is independent of $r$. Under a constant force, the acceleration
-$ a = 4/3 pi R_E rho_1 G $
-is also constant, rendering the distance travelled easily calculable via $s = a/2 t^2$. Solving for $t$ and inserting $s = d_1$, we obtain
-$ t = sqrt((2 s)/a) = sqrt((4 R_E)/(4/3 pi R_E rho_1 G)) = sqrt(3/(pi rho_1 G)) approx 1970 "s" approx 32.8 "min". $
+*ii)* In this case, $M(r) = integral_0^r 4 pi r'^2 rho(r') dif r' = 2 pi R_E rho_1 r^2$ and
+$ F_g = -G (M(r) m_"train")/r^2 = -2 pi R_E rho_1 G m_"train" $
+is independent of $r$. Under this constant force, the magnitude of the acceleration
+$ a = 2 pi R_E rho_1 G $
+is also constant, rendering the distance travelled easily calculable via $s = a/2 t^2$. The train accelerates towards the centre over $s = R_E$ and decelerates symmetrically on the other side, so the one-way time is
+$ t = 2 sqrt((2 R_E)/a) = 2 sqrt((2 R_E)/(2 pi R_E rho_1 G)) = 2/sqrt(pi rho_1 G) approx 2270 "s" approx 37.8 "min". $
 
-#task(label: "b")[Assume there was a similar tunnel between London and Berlin. How long would that journey take?]
+#task(label: "b")[Assume there was a similar tunnel between Berlin and London. How long would that journey take, assuming constant density $rho_0$?]
 
 #grid(
   columns: (1fr, auto),
   gutter: 12pt,
   [In this scenario, only two quantities are changed from part a): the force accelerating the train and the length of the tunnel. However, the distance $r$ from the train to Earth's core is no longer ideally suited to describe the train's position. Instead, we consider
-    $ x(r) = r cos(alpha), $
+    $ x(r) = r sin(alpha), $
     where $alpha$ is the angle between a line perpendicular to the tunnel through the Earth's core and the direction of gravity.],
   align(horizon, canvas(length: 1.7cm, {
     import draw: *
@@ -84,19 +84,19 @@ $ t = sqrt((2 s)/a) = sqrt((4 R_E)/(4/3 pi R_E rho_1 G)) = sqrt(3/(pi rho_1 G)) 
   })),
 )
 From the sketch we see that only the comp. of gravity acting parallel to the tunnel produces acceleration on the train, i.e.
-$ F_"ac" = F_g dot cos(alpha) = -underbrace(4/3 pi G rho_0, k^2) m_"train" r cos(alpha) = -k^2 m_"train" x(r). $
+$ F_"ac" = F_g dot sin(alpha) = -underbrace(4/3 pi G rho_0, k^2) m_"train" r sin(alpha) = -k^2 m_"train" x(r). $
 Surprisingly, this yields the same e.o.m. as in a), just with a new coordinate, namely
 $ m_"train" dot.double(x)(r) = F_"ac" = -k^2 m_"train" x(r). $
 Since the suspension rate $k$ of this new harmonic oscillator remains the same as the old one, we can infer that its period, and hence the travel time, is also unchanged at $42.2$ minutes.
 
-#task(label: "c")[What is the period $T$ of a hypothetical satellite that orbits the Earth on its surface? Why is it exactly the same as the time for the return journey of the Earth?]
+#task(label: "c")[What is the period $T$ of a hypothetical satellite that orbits the Earth on its surface? Why is it exactly the same as the time for the return journey for the train?]
 
 A stable orbit requires opposing gravitational and centrifugal forces of equal strength. From this, one can calculate the orbital velocity at a given distance from the Earth, in this case $R_E$:
 $ F_g = -G (M_E m_"sat")/R_E^2 = -(m_"sat" v^2)/R_E = -F_c quad ==> quad v = sqrt((G M_E)/R_E), $
-where $M_E = integral_(V_E) rho(r) dd(3, r) = 4/3 pi R_E^3 rho_0$. With this, the orbital period $T$ follows easily:
+where $M_E = integral_(V_E) rho(r) dif^3 r = 4/3 pi R_E^3 rho_0$. With this, the orbital period $T$ follows easily:
 $ T = s/v = (2 pi R_E)/sqrt(4/3 pi R_E^2 G rho_0) = sqrt((3 pi)/(G rho_0)) = 2 t_"travel". $
 
-= Problem 2: Lagrangian Uniqueness (10 points)
+= Problem 2 (Lagrangian uniqueness) [10 points]
 
 #task[
   Consider the Lagrangian for a point mass within a potential $V(q)$,
@@ -128,10 +128,10 @@ This question more likely aims at the fact that with gauge invariance, one assoc
 #task(label: "c")[Show that under the infinitesimal transformation $q -> q + dif q$, the Lagrangian gains a contribution of potential energy that can be written in the familiar form $F dif s$. This means, that in this case, we don't have homogeneity of space.]
 
 Since generalized coordinates and generalized velocities are all independent variables, transforming the Lagrangian $cal(L)(q, dot(q), t) = m/2 dot(q)^2 - V(q)$ amounts to only transforming $V(q)$. Since we apply an infinitesimal transformation, we may Taylor-expand $V(q + dif q)$ to linear order without picking up an error using the formula for the Taylor polynomial to order $n$ of $f(x)$ at $x = a$,
-$ T_n (f(x), a) = sum_(k = 0)^n 1/k! (dif^k f(x))/(dif x^k)|_(x = a) (x - a)^k, $
+$ T_n (f(x), a) = sum_(k = 0)^n 1/k! lr((dif^k f(x))/(dif x^k) |)_(x = a) (x - a)^k, $
 where in our case $n = 1$, $f(x) = V(q + dif q)$, $x = q + dif q$ and $a = q$. We obtain
 $
-  V(q + dif q) & approx 1/0! (dif^0 V(q + dif q))/(dif (q + dif q)^0)|_(q + dif q = q) (q + dif q - q)^0 + 1/1! (dif^1 V(q + dif q))/(dif (q + dif q)^1)|_(q + dif q = q) (q + dif q - q)^1 \
+  V(q + dif q) & approx 1/0! lr((dif^0 V(q + dif q))/(dif (q + dif q)^0) |)_(q + dif q = q) (q + dif q - q)^0 + 1/1! lr((dif^1 V(q + dif q))/(dif (q + dif q)^1) |)_(q + dif q = q) (q + dif q - q)^1 \
   & = V(q) + V'(q) dif q.
 $
 Hence, the Lagrangian changes as
@@ -144,7 +144,7 @@ The above Lagrangian has several symmetries. For instance, it remains invariant 
 
 By contrast, $t -> t' = t + epsilon$ is a continuous symmetry. For clarity, $q$ and $dot(q)$ are independent and do not participate in the transformation, i.e. $q(t) -> q(t)$, $dot(q)(t) -> dot(q)(t)$. The conserved quantity associated with time translational invariance is energy.
 
-= Problem 3: Newton's Space Rope (10 points)
+= Problem 3 (Newton's space rope) [10 points]
 
 #task[
   Consider a rope that is connected to the surface of the Earth on the equator. It is affected by the gravitational force
@@ -165,7 +165,7 @@ At Earth's geostationary orbital radius $R_g$, gravitational and centrifugal for
 $ F_g (R_g) = -G (M m)/R_g^2 = -m omega^2 R_g = -F_c (R_g). $
 From this, we gather that $omega^2 = (G M)/R_g^3$. For the space rope to be in equilibrium, we now impose
 $
-  0 & attach(=, t: !) F_g (overline(H R_E)) + F_c (overline(H R_E)) = -integral_(R_E)^H G M/r^2 sigma dif r + integral_(R_E)^H sigma (G M)/R_g^3 r dif r = G M sigma integral_(R_E)^H (-1/r^2 + r/R_g^3) dif r \
+  0 & attach(=, t: !) F_g (overline(R_E H)) + F_c (overline(R_E H)) = -integral_(R_E)^H G M/r^2 sigma dif r + integral_(R_E)^H sigma (G M)/R_g^3 r dif r = G M sigma integral_(R_E)^H (-1/r^2 + r/R_g^3) dif r \
   & = G M sigma (1/H - 1/R_E + 1/(2 R_g^3) (H^2 - R_E^2)).
 $
 The obtained expression is a cubic polynomial which we need to solve for $H$. We drop the prefactor and rewrite:
@@ -176,14 +176,14 @@ $
 Apparently, $(H - R_E)$ can be factorised from our polynomial, meaning $H = R_E$ is a solution. However, it is obviously not the one we are looking for. We turn towards the second factor:
 $ 0 = 1 - (R_E H)/(2 R_g^3) (H + R_E) quad <==> quad 0 = R_E (H^2 + R_E H - (2 R_g^3)/R_E) = R_E ((H + R_E/2)^2 - R_E^2/4 - (2 R_g^3)/R_E). $
 The remaining factor yields two solutions, one of which we discard due to negativity:
-$ H = -R_E/2 plus.minus sqrt(R_E^2/4 + (2 R_g^3)/R_E), quad x = H - R_E = -(3 R_E)/2 + sqrt(R_E^2/4 + (2 R_g^3)/R_E) approx 143,800 "km", quad xi approx 22.58. $
+$ H = -R_E/2 plus.minus sqrt(R_E^2/4 + (2 R_g^3)/R_E), quad x = H - R_E = -(3 R_E)/2 + sqrt(R_E^2/4 + (2 R_g^3)/R_E) approx 143 thin 900 "km", quad xi approx 22.58. $
 
 #task(label: "c")[What is the orbital velocity of the outermost point of the rope? (You may assume that the rope is rigid.)]
 
 The velocity follows easily from
-$ v = s/t = (2 pi H)/d approx 10.92 "km"/"s" quad (d "stands for one Earth day"). $
+$ v = s/t = (2 pi H)/d approx 10.96 "km"/"s" quad (d "stands for one Earth day"). $
 
-= Problem 4: Keplerian Orbits (10 points)
+= Problem 4 (Keplerian orbits) [10 points]
 
 #task[
   Given the Lagrangian
@@ -191,14 +191,14 @@ $ v = s/t = (2 pi H)/d approx 10.92 "km"/"s" quad (d "stands for one Earth day")
   we're going to find out whether Keplerian orbits are closed.
 ]
 
-#task(label: "a")[Name $q$ and $dot(q)$. What assumption about the shape of the orbits has been made? Is this a sensible choice given what you know about planetary orbits?]
+#task(label: "a")[Name $q_i$ and $dot(q)_i$. What assumption about the shape of the orbits has been made? Is this a sensible choice given what you know about planetary orbits?]
 
 $ q = {r, phi}, quad dot(q) = {dot(r), dot(phi)}. $
 The Lagrangian in eq. (3) assumes that there is no orbital movement along the polar angle. For this to be true requires all orbital motion to lie in a two-dimensional plane. Based on our knowledge of the orbits of the planets in our solar system, this is a reasonable assumption.
 
 #task(label: "b")[What is the physical interpretation of the three summands?]
 
-Assumingly, this question refers to the three summands in Lagrangian (3). The first two combined represent the kinetic energy. The third is the potential energy.
+Presumably, this question refers to the three summands in Lagrangian (3). The first two combined represent the kinetic energy. The third is the potential energy.
 
 #task(label: "c")[What is the total energy $E$ of the system? Where applicable, write it in terms of the canonical momentum in $phi$-direction $p_phi = (partial cal(L))/(partial dot(phi))$.]
 
@@ -213,9 +213,9 @@ $ E = m/2 (dot(r)^2 + r^2 dot(phi)^2) + U(r) = m/2 dot(r)^2 + p_phi^2/(2 m r^2) 
   Try to express $dif phi$ in terms of $dif r$! (Tip: $p_phi = m r^2 (dif phi)/(dif t)$.) Extra question: What condition needs to apply that $phi$ describes a closed curve?
 ]
 
-Vague wording. We assume here that $dif phi$ does not denote the complete differential since $cal(L)$ is cyclic in $phi$. Perhaps
-$ (dif phi)/(dif t) = sqrt(2/(m r^2) (E - U(r) - underbrace(1/r^2 ((dif r)/(dif t))^2, p_phi^2/(m^2 r^2)))) $
-is what is asked for. Extra answer: $dot(r) attach(=, t: !) 0$.
+Using $dif t = dif r \/ dot(r)$ with eq. (4) and $dot(phi) = p_phi \/ (m r^2)$, we get
+$ dif phi = p_phi/(m r^2) dif t = (p_phi \/ r^2)/sqrt(2 m (E - U(r)) - p_phi^2 \/ r^2) dif r. $
+Extra answer: the orbit closes if the angle $Delta phi = 2 integral_(r_min)^(r_max) (p_phi \/ r^2) \/ sqrt(2 m (E - U(r)) - p_phi^2 \/ r^2) dif r$ swept between two consecutive perihelia is a rational multiple of $2 pi$.
 
 #task(label: "e")[
   From eq. (4), we can immediately see that $dot(r) = 0$ iff
@@ -225,7 +225,9 @@ is what is asked for. Extra answer: $dot(r) attach(=, t: !) 0$.
   If done correctly, you should see a minimum at $r approx 150 dot 10^6 "km"$. Guess whose potential you just plotted!
 ]
 
-For $dot(r) = 0$, our orbit is a circle. We guess it's Jupiter's potential!
+_Note:_ the task's $p_phi^2\/(2 m^2 r^2)$ is copied from the sheet; consistent with $E$ from part c) and $p_phi = m r^2 dot(phi)$, it should read $p_phi^2\/(2 m r^2)$.
+
+For $dot(r) = 0$, our orbit is a circle. The minimum lies at $r^3 = G M \/ dot(phi)^2$, i.e. $r approx 1.49 dot 10^11 "m" = 1 "AU"$, so this is the effective potential of the Earth's orbit around the Sun!
 
 #align(center, canvas(length: 1cm, {
   // E(r) = G M m / r + m/2 r^2 phidot^2 in units of 1e33 J, r in units of 1e11 m
@@ -252,12 +254,12 @@ For $dot(r) = 0$, our orbit is a circle. We guess it's Jupiter's potential!
   draw.content("plot.ymin", anchor: "south-west", padding: 0.08, text(8pt)[$approx 4/3 dot 10^33 "J"$])
 }))
 
-= Problem 5: Extra: Mechanical Similarity (5 points)
+= Problem 5 (Extra: Mechanical similarity) [5 points]
 
 #task[
   A team of astronauts lands on Mars. They transmit their first steps on the red planet live on TV and in order to prove that it's not a hoax, one of them uses a simple pendulum of length $l = 1 "m"$ to show the audience that they really are on Mars.
 
-  As the gravitational constant is supposedly lower on Mars than in a TV studio on Earth, the pendulum should have a larger period $T prop sqrt(1/g)$. Can you, as TV audience, distinguish between a lower gravitational constant $g$ and a slower passage of time? Could this still be hoax?
+  As the gravitational constant is supposedly lower on Mars than in a TV studio on Earth, the pendulum should have a larger period $T prop sqrt(1/g)$. Can you, as TV audience, distinguish between a lower gravitational constant $g$ and a slower passage of time? Could this still be a hoax?
 ]
 
 No, we can't. It could still be a hoax.

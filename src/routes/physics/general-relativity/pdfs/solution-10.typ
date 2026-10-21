@@ -1,5 +1,6 @@
 #import "/notes.typ": dd, notes, task
 #import "@preview/cetz:0.5.2": canvas, draw
+#import "/curve-arrow.typ": arc-pts, curve-arrow
 
 #show: notes.with(
   title: [General Relativity -- Exercise Sheet 10],
@@ -31,7 +32,7 @@
   align: horizon,
   [
     We need $al(t)$ to be a time-dependent rotation matrix, i.e. $al(t) in "SO"(3) med forall t$. Preserving the $x_3$-coordinate, we may write $al(t)$ as
-    $ vx = vec(x_1, x_2, x_3) = mat(cos(wt t), sin(wt t), 0; -sin(wt t), cos(wt t), 0; 0, 0, 1) vec(x'_1, x'_2, x'_3) = al(t) vx'. $
+    $ vx = vec(x_1, x_2, x_3) = mat(cos(wt t), -sin(wt t), 0; sin(wt t), cos(wt t), 0; 0, 0, 1) vec(x'_1, x'_2, x'_3) = al(t) vx'. $
   ],
   canvas(length: 1cm, {
     import draw: *
@@ -52,24 +53,25 @@
     circle((-1.0, 0.6), radius: 0.12, fill: black)
     circle((1.0, -0.6), radius: 0.12, fill: black)
     // sense of rotation about x_3
-    arc((-0.95, 0.85), start: 200deg, stop: 330deg, radius: 0.35, mark: (end: "stealth", fill: black, scale: 0.6))
-    arc((1.0, -0.85), start: 20deg, stop: -110deg, radius: 0.35, mark: (end: "stealth", fill: black, scale: 0.6))
+    let head = (scale: 0.6)
+    curve-arrow(arc-pts((-0.621, 0.970), 200deg, 330deg, 0.35), head: head)
+    curve-arrow(arc-pts((0.671, -0.970), 20deg, -110deg, 0.35), head: head)
   }),
 )
 
 #task(label: "b")[Show that $Th(t) = al(t) underline(Theta)' al^T (t)$.]
 
-Since $al(t) in "SO"(3)$ is an orthogonal transformation, the integral measure remains invariant under a change of coordinate system, i.e. $dd(3, x) = dd(3, x')$. Thus
+Since $al(t) in "SO"(3)$ is an orthogonal transformation, the integral measure remains invariant under a change of coordinate system, i.e. $dif^3 x = dif^3 x'$. Thus
 $ al(t) underline(Theta)' al^T (t) = integral dd(3, x') underbrace(al(t) vx', vx(t)) underbrace(vx'^T al^T (t), (al(t) vx')^T = vx^T (t)) rho'(vx') = integral dd(3, x) vx(t) vx^T (t) rho(vx(t)) = Th(t), $
 where $rho(vx)$ can be thought of as a scalar field, its transformation behavior hence given by $rho(vx) -> rho'(vx') = rho(vx)$.
 
 #task(label: "c")[Explicitly calculate the components of $Th(t)$.]
 
 $
-  Th(t) & = al(t) underline(Theta)' al^T (t) = mat(cos(wt t), sin(wt t), 0; -sin(wt t), cos(wt t), 0; 0, 0, 1) mat(J_1, , ; , J_2, ; , , J_3) mat(cos(wt t), -sin(wt t), 0; sin(wt t), cos(wt t), 0; 0, 0, 1) \
+  Th(t) & = al(t) underline(Theta)' al^T (t) = mat(cos(wt t), -sin(wt t), 0; sin(wt t), cos(wt t), 0; 0, 0, 1) mat(J_1, , ; , J_2, ; , , J_3) mat(cos(wt t), sin(wt t), 0; -sin(wt t), cos(wt t), 0; 0, 0, 1) \
   & = mat(
-    J_1 cos^2(wt t) + J_2 sin^2(wt t), -(J_1 - J_2) sin(wt t) cos(wt t), 0;
-    -(J_1 - J_2) sin(wt t) cos(wt t), J_1 sin^2(wt t) + J_2 cos^2(wt t), 0;
+    J_1 cos^2(wt t) + J_2 sin^2(wt t), (J_1 - J_2) sin(wt t) cos(wt t), 0;
+    (J_1 - J_2) sin(wt t) cos(wt t), J_1 sin^2(wt t) + J_2 cos^2(wt t), 0;
     0, 0, J_3
   ).
 $
@@ -89,11 +91,11 @@ $
 we find
 $
   Th(t) & = mat(J_2, 0, 0; 0, J_2, 0; 0, 0, J_3) + mat(
-    (J_1 - J_2) cos^2(wt t), -(J_1 - J_2) sin(wt t) cos(wt t), 0;
-    -(J_1 - J_2) sin(wt t) cos(wt t), (J_1 - J_2) sin^2(wt t), 0;
+    (J_1 - J_2) cos^2(wt t), (J_1 - J_2) sin(wt t) cos(wt t), 0;
+    (J_1 - J_2) sin(wt t) cos(wt t), (J_1 - J_2) sin^2(wt t), 0;
     0, 0, 0
   ) \
-  & = mat(J_2, 0, 0; 0, J_2, 0; 0, 0, J_3) + 1/4 (J_1 - J_2) e^(-2 i wt t) mat(1, -i, 0; -i, -1, 0; 0, 0, 0) + 1/4 (J_1 - J_2) e^(2 i wt t) mat(1, i, 0; i, -1, 0; 0, 0, 0) \
+  & = mat(J_2, 0, 0; 0, J_2, 0; 0, 0, J_3) + 1/4 (J_1 - J_2) e^(-2 i wt t) mat(1, i, 0; i, -1, 0; 0, 0, 0) + 1/4 (J_1 - J_2) e^(2 i wt t) mat(1, -i, 0; -i, -1, 0; 0, 0, 0) \
   & quad + 1/2 (J_1 - J_2) mat(1, 0, 0; 0, 1, 0; 0, 0, 0) = underline(c) + underline(Q) e^(-2 i wt t) + overline(underline(Q)) e^(2 i wt t),
 $
 where
@@ -108,18 +110,19 @@ $ 1/4 (J_1 - J_2) = 1/4 epsilon J. $
 
 #task(label: "f")[Argue why $omega = 2 wt$ is the real angular frequency.]
 
-Only the time-varying parts of the quadrupole tensor $underline(Q)$ actually give rise to gravitational waves. As shown in part d), these parts oscillate not with angular frequency $wt$, but with $2 wt =: omega$. $omega$ is the angular frequency an experimentalist on Earth seeking for gravitational waves would measure, even though the binary system creating those waves rotates with $wt$. This is obviously because a wave peak is released every time one of the binaries reaches closest approach to the observer, an occurrence happening exactly twice per revolution. (The wave peaks need not have equal amplitude.)
+Only the time-varying parts of the quadrupole tensor $underline(Q)$ actually give rise to gravitational waves. As shown in part d), these parts oscillate not with angular frequency $wt$, but with $2 wt =: omega$. $omega$ is the angular frequency an experimentalist on Earth searching for gravitational waves would measure, even though the binary system creating those waves rotates with $wt$. This is obviously because a wave peak is released every time one of the binaries reaches closest approach to the observer, an occurrence happening exactly twice per revolution. (The wave peaks need not have equal amplitude.)
 
 #task(label: "g")[
   The power radiated away by gravitational waves is given by
-  $ P = (128 G omega^6)/(5 c^5) [sum_(i, j = 1)^3 |Q^(i j)|^2 - 1/3 |Q^(i i)|^2]. $
+  $ P = (2 G omega^6)/(5 c^5) [sum_(i, j = 1)^3 |Q^(i j)|^2 - 1/3 |"tr"(underline(Q))|^2]. $
   Calculate $P$ for a dumbbell in terms of $omega$, $epsilon$ and $J$.
 ]
 
 $
   underline(Q) & = 1/4 (J_1 - J_2) (i sigma_1 + sigma_3) = 1/4 (J_1 - J_2) mat(1, i, 0; i, -1, 0; 0, 0, 0), \
-  P & = (128 G omega^6)/(5 c^5) 4/16 (J_1 - J_2)^2 = (32 G omega^6)/(5 c^5) epsilon^2 J^2.
+  P & = (2 G omega^6)/(5 c^5) 4/16 (J_1 - J_2)^2 = (G omega^6)/(10 c^5) epsilon^2 J^2 = (32 G wt^6)/(5 c^5) epsilon^2 J^2,
 $
+since $"tr"(underline(Q)) = 0$. In the last step we used $omega = 2 wt$: expressed in the rotation frequency $wt$ of the dumbbell, this is the formula $P = 32 G omega^6 epsilon^2 J^2 \/ (5 c^5)$ quoted in Problem 2, whose $omega$ is therefore the rotation (orbital) frequency.
 
 = Problem 2 (And now for something different) [20 points]
 

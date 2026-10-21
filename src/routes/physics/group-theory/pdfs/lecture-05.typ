@@ -8,7 +8,7 @@
 )
 
 // Young diagram/tableau: each row is either a box count or an array of box entries
-#let young(rows, s: 0.3) = box(baseline: 50%, canvas(length: 1cm, {
+#let young(rows, s: 0.3) = box(baseline: 50% - 0.25em, canvas(length: 1cm, {
   import draw: *
   set-style(stroke: 0.6pt)
   for (r, row) in rows.enumerate() {
@@ -115,9 +115,9 @@ $
 by cyclicity of the trace:
 $ chi_(rho_1) (h g^(-1) h^(-1)) = "Tr"(rho_1 (h g^(-1) h^(-1))) = "Tr"(rho_1 (h) rho_1 (g^(-1)) rho_1 (h^(-1))) = "Tr"(rho_1 (h^(-1)) rho_1 (h) rho_1 (g^(-1))) = "Tr"(rho_1 (g^(-1))). $
 
-ii) $pi_rho$ is a projector:
+ii) $pi_(rho_1)$ is a projector:
 $
-  pi_rho^2 & = d_1^2/(|G|^2) sum_(g, h in G) chi_(rho_1) (g^(-1)) chi_(rho_1) (h^(-1)) rho(g h) quad (g |-> g h^(-1)) \
+  pi_(rho_1)^2 & = d_1^2/(|G|^2) sum_(g, h in G) chi_(rho_1) (g^(-1)) chi_(rho_1) (h^(-1)) rho(g h) quad (g |-> g h^(-1)) \
   & = d_1^2/(|G|^2) sum_(g, h) chi_(rho_1) (h g^(-1)) chi_(rho_1) (h^(-1)) rho(g) = d_1/(|G|) sum_(g in G) chi_(rho_1) (g^(-1)) rho(g) = pi_(rho_1),
 $
 where we used Ex. 3c) from problem sheet 2:
@@ -366,8 +366,8 @@ $
 $
 $
   rho_3 (R_0) & = mat(1, 0, 0; 0, 1, 0; 0, 0, 1), quad & rho_3 (S_0) & = mat(1, 0, 0; 0, 0, 1; 0, 1, 0), \
-  rho_3 (R_2) & = mat(0, 1, 0; 0, 0, 1; 1, 0, 0), quad & rho_3 (S_1) & = mat(0, 0, 1; 0, 1, 0; 1, 0, 0), \
-  rho_3 (R_1) & = mat(0, 0, 1; 1, 0, 0; 0, 1, 0), quad & rho_3 (S_2) & = mat(0, 1, 0; 1, 0, 0; 0, 0, 1).
+  rho_3 (R_2) & = mat(0, 1, 0; 0, 0, 1; 1, 0, 0), quad & rho_3 (S_1) & = mat(0, 1, 0; 1, 0, 0; 0, 0, 1), \
+  rho_3 (R_1) & = mat(0, 0, 1; 1, 0, 0; 0, 1, 0), quad & rho_3 (S_2) & = mat(0, 0, 1; 0, 1, 0; 1, 0, 0).
 $
 $ rho_3 = rho_0^(plus.o n_0) plus.o rho_1^(plus.o n_1) plus.o rho_2^(plus.o n_2), $
 $

@@ -20,14 +20,10 @@
 // scalar line
 #let sline(a, b) = draw.line(a, b, stroke: dashed-stroke)
 // fermion line with an arrow at its midpoint
-#let fline(a, b) = {
-  let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
-  draw.line(a, m, mark: (end: ">", fill: black, scale: 0.5))
-  draw.line(m, b)
-}
+#let fline(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.5, pos: 50%, anchor: "center", shorten-to: none))
 // momentum arrow drawn next to a line
 #let mom(a, b, label, anchor: "south") = {
-  draw.line(a, b, mark: (end: ">", fill: black, scale: 0.4), stroke: 0.5pt)
+  draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.4), stroke: 0.5pt)
   draw.content(((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2), text(size: 7pt, $#label$), anchor: anchor, padding: 2pt)
 }
 #let blob(c, r: 0.17) = draw.circle(c, radius: r, fill: luma(175))
@@ -67,8 +63,9 @@
   sline((-0.15, 0), (0.35, 0))
   sline((1.15, 0), (1.65, 0))
   draw.circle((0.75, 0), radius: 0.4)
-  draw.mark((0.75, 0.4), (0.85, 0.4), symbol: ">", fill: black, scale: 0.5)
-  draw.mark((0.75, -0.4), (0.65, -0.4), symbol: ">", fill: black, scale: 0.5)
+  // each head spans the chord centred on its arc's apex, so it hugs the loop
+  draw.line((0.677, 0.393), (0.823, 0.393), mark: (end: "stealth", fill: black, scale: 0.5))
+  draw.line((0.823, -0.393), (0.677, -0.393), mark: (end: "stealth", fill: black, scale: 0.5))
   if labels {
     draw.content((0.75, 0.4), text(size: 7pt, $p + k$), anchor: "south", padding: 2pt)
     draw.content((0.75, -0.4), text(size: 7pt, $k$), anchor: "south", padding: 2pt)
@@ -126,10 +123,10 @@
   vtx((0, -0.35))
 })
 #let ct4(label) = diag(length: 0.85cm, {
-  draw.line((-0.45, -0.45), (0.45, 0.45))
-  draw.line((-0.45, 0.45), (0.45, -0.45))
+  draw.line((-0.6, -0.6), (0.6, 0.6))
+  draw.line((-0.6, 0.6), (0.6, -0.6))
   ctvert((0, 0), r: 0.12)
-  draw.content((0.14, 0.14), text(size: 6.5pt, label), anchor: "south-west")
+  draw.content((0.22, 0), text(size: 6pt, label), anchor: "west")
 })
 #let chain = diag(length: 0.85cm, {
   legs((0, 0), -1)
@@ -164,7 +161,7 @@
     draw.content((x * 0.55, y * 0.55), text(size: 7pt, l), anchor: if y > 0 { "south" } else { "north" })
     let (o, i) = ((x * 0.45 - x * 0.08, y * 0.45 + y * 0.08), (x * 0.22 - x * 0.08, y * 0.22 + y * 0.08))
     let (a, b) = if x < 0 { (o, i) } else { (i, o) }
-    draw.line(a, b, mark: (end: ">", fill: black, scale: 0.4), stroke: 0.5pt)
+    draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.4), stroke: 0.5pt)
   }
 })
 #let blob4 = diag({
@@ -218,14 +215,14 @@ All other Yukawa theory amplitudes are superficially finite. Of these seven we m
 which we may use to rewrite the Lagrangian as
 $
   cal(L)_"YT" & = cal(L)_("YT", r) + cal(L)_("YT", "ct") + delta cal(L) \
-  & = 1/2 (partial phi)^2 - 1/2 m^2 phi^2 - lambda/4! phi^4 + overline(psi) (i sl(partial) - m_psi) psi - i g phi overline(psi) gamma^5 psi \
+  & = 1/2 (partial phi)^2 - 1/2 m_phi^2 phi^2 - lambda/4! phi^4 + overline(psi) (i sl(partial) - m_psi) psi - i g phi overline(psi) gamma^5 psi \
   & quad + 1/2 delta_(Z_phi) (partial phi)^2 - 1/2 delta_(m_phi) phi^2 - delta_lambda/4! phi^4 + overline(psi) (i delta_(Z_psi) sl(partial) - delta_(m_psi)) psi - i delta_g phi overline(psi) gamma^5 psi,
 $
 in which we employed the renormalized fields
 $ phi = Z_phi^(-1/2) phi_0, quad psi = Z_psi^(-1/2) psi_0 $
 and added a $phi^4$-interaction and -counterterm, the former to remain 'natural' and the latter to deal with the divergence in amplitude 5). In this notation, the counterterms are given by
 $
-  delta_(Z_phi) & = Z_phi - 1, quad && delta_(m_phi) = m_0^2 Z_phi - m^2, quad && delta_lambda = lambda_0 Z_phi^2 - lambda, \
+  delta_(Z_phi) & = Z_phi - 1, quad && delta_(m_phi) = m_(0, phi)^2 Z_phi - m_phi^2, quad && delta_lambda = lambda_0 Z_phi^2 - lambda, \
   delta_(Z_psi) & = Z_psi - 1, quad && delta_(m_psi) = m_(0, psi) Z_psi - m_psi, quad && delta_g = g_0 Z_phi^(1/2) Z_psi - g.
 $
 Thus, looking at the Lagrangian, we see that the theory requires a total of eight Feynman rules.
@@ -264,7 +261,7 @@ The first contribution, #sprop, is finite and does not need to be considered fur
 $
   tadpole & = underbrace(-i/2, "symmetry factor") lambda integral (dd(d, k))/(2 pi)^d i/(k^2 - m_phi^2 + i epsilon) attach(=, t: k^0 = i k_E^0) -(i lambda)/2 integral (dd(d, k_E))/(2 pi)^d 1/(k_E^2 + m_phi^2) = -(i lambda)/(2 (2 pi)^d) integral_0^oo dd(k_E) integral dd(Omega_d) k_E^(d-1)/(k_E^2 + m_phi^2).
 $
-Here, we can make use of
+#block(sticky: true)[Here, we can make use of]
 $
   sqrt(pi)^d & = (integral_(-oo)^oo dd(x) e^(-x^2))^d = integral dd(d, x) e^(-sum_(i=1)^d x_i^2) = integral dd(Omega_d) integral_0^oo dd(x) x^(d-1) e^(-x^2), quad t = x^2, dif t = 2 x dif x \
   & = integral dd(Omega_d) integral_0^oo (dif t)/2 t^(d/2 - 1) e^(-t) = integral dd(Omega_d) 1/2 Gamma(d/2) quad ==> quad integral dd(Omega_d) = (2 pi^(d/2))/Gamma(d/2),
@@ -292,7 +289,7 @@ where we use the notation Tr for a trace in spinor space and tr for a trace over
 $ D = overline(psi)_1 psi_1 dot overline(psi)_2 psi_2 dots.c overline(psi)_n psi_n = (-1)^(2n - 1) "Tr"(psi_1 overline(psi)_2 dot psi_2 overline(psi)_3 dots.c psi_n overline(psi)_1) $
 (with each $psi_i$ contracted with $overline(psi)_(i+1)$ and $psi_n$ with $overline(psi)_1$) for a loop with $n$ vertices along its arc. We commuted $overline(psi)_1$ through to the end earning an odd number of $2n - 1$ signs to obtain $n$ propagators and a trace since the propagators meet up after running around the loop, closing the summation over Dirac matrix indices. (In the path integral approach, the $psi_i$ are anticommuting Grassmann numbers.)
 
-We first simplify the numerator using gamma-matrix trace identities,
+#block(sticky: true)[We first simplify the numerator using gamma-matrix trace identities,]
 $
   "Tr"((sl(k) + m_psi) gamma^5 (sl(k) + sl(p) + m_psi) gamma^5) & = "Tr"(sl(k) gamma^5 (sl(k) + sl(p)) gamma^5) + "Tr"(sl(k) gamma^5 m_psi gamma^5) \
   & quad + "Tr"(m_psi gamma^5 (sl(k) + sl(p)) gamma^5) + "Tr"(m_psi^2 underbrace((gamma^5)^2, bb(1)_4)) = -"Tr"(sl(k)^2 + sl(k) sl(p)) + m_psi underbrace("Tr"(sl(k)), 0) \
@@ -313,19 +310,20 @@ $
 $
 to rewrite the integral as
 $
-  floop(labels: #true) & = -4 g^2 integral_0^1 dd(x) integral (dd(d, l))/(2 pi)^d (k^2 + k p - m_psi^2)/(l^2 + Delta)^2 attach(=, t: "How?!") -4 g^2 integral_0^1 dd(x) integral (dd(d, l))/(2 pi)^d (l^2 - x(1 - x) p^2 + m_psi^2)/(l^2 + Delta)^2 \
-  & = -4 g^2 integral_0^1 dd(x) (-i)/(4 pi)^(d/2) ((d/2 Gamma(1 - d/2))/(-Delta)^(1 - d/2) + (Delta Gamma(2 - d/2))/(-Delta)^(2 - d/2)) = (4 i g^2 (d - 1))/(4 pi)^(d/2) integral_0^1 dd(x) Gamma(1 - d/2)/(-Delta)^(1 - d/2) \
+  floop(labels: #true) & = -4 g^2 integral_0^1 dd(x) integral (dd(d, l))/(2 pi)^d (k^2 + k p - m_psi^2)/(l^2 + Delta)^2 attach(=, t: k = l - x p) -4 g^2 integral_0^1 dd(x) integral (dd(d, l))/(2 pi)^d (l^2 - x(1 - x) p^2 - m_psi^2)/(l^2 + Delta)^2 \
+  & = -4 g^2 integral_0^1 dd(x) (-i)/(4 pi)^(d/2) ((d/2 Gamma(1 - d/2))/(-Delta)^(1 - d/2) + ((Delta + 2 m_psi^2) Gamma(2 - d/2))/(-Delta)^(2 - d/2)) \
+  & = (4 i g^2)/(4 pi)^(d/2) integral_0^1 dd(x) ((d - 1) Gamma(1 - d/2)/(-Delta)^(1 - d/2) + (2 m_psi^2 Gamma(2 - d/2))/(-Delta)^(2 - d/2)) \
   & = (4 i g^2 (p^2 - 2 m_psi^2))/(4 pi)^2 1/epsilon.
 $
 Since
 $ -i M^2 (p^2) = #diag({ sline((0, 0), (0.3, 0)); draw.circle((0.55, 0), radius: 0.25, fill: white); draw.content((0.55, 0), text(size: 6.5pt)[1PI]); sline((0.8, 0), (1.1, 0)) }) = tadpole + floop() + sct, $
 our usual choice of renormalization conditions
-$ "i)" M^2 (p^2)|_(p^2 = m_phi^2) = 0 quad "and" quad "ii)" dif/(dif p^2) M^2 (p^2)|_(p^2 = m_phi^2) = 0 $
+$ "i)" M^2 (p^2)|_(p^2 = m_phi^2) = 0 quad "and" quad "ii)" lr(dif/(dif p^2) M^2 (p^2) |)_(p^2 = m_phi^2) = 0 $
 amounts to the following counterterms
 $
   -i M^2 (p^2 = m_phi^2) & = (i lambda m_phi^2)/(4 pi)^2 (1/epsilon - gamma/2 + 1/2) + (4 i g^2)/(4 pi)^2 (p^2 - 2 m_psi^2) 1/epsilon + i(p^2 delta_(Z_phi) - delta_(m_phi))|_(p^2 = m_phi^2) \
   & = (i lambda m_phi^2)/(4 pi)^2 1/epsilon + (4 i g^2)/(4 pi)^2 (m_phi^2 - 2 m_psi^2) 1/epsilon + i(m_phi^2 delta_(Z_phi) - delta_(m_phi)) + "finite terms" attach(=, t: !) 0, \
-  dif/(dif p^2) (-i M^2 (p^2))|_(p^2 = m_phi^2) & = (4 i g^2)/(4 pi)^2 1/epsilon + i delta_(Z_phi) attach(=, t: !) 0 quad ==> quad delta_(Z_phi) = -g^2/(4 pi^2) 1/epsilon, quad delta_(m_phi) = (lambda m_phi^2 - 8 g^2 m_psi^2)/(4 pi)^2 1/epsilon.
+  lr(dif/(dif p^2) (-i M^2 (p^2)) |)_(p^2 = m_phi^2) & = (4 i g^2)/(4 pi)^2 1/epsilon + i delta_(Z_phi) attach(=, t: !) 0 quad ==> quad delta_(Z_phi) = -g^2/(4 pi^2) 1/epsilon, quad delta_(m_phi) = (lambda m_phi^2 - 8 g^2 m_psi^2)/(4 pi)^2 1/epsilon.
 $
 
 #line(length: 30%, stroke: 0.4pt)
@@ -358,7 +356,7 @@ $
   i M(p_1, p_2 -> p_3, p_4)|_"1-loop" & = -i lambda + (-i lambda)^2/2 integral (dd(d, k))/(2 pi)^d i/(k^2 - m^2) [i/((p_s - k)^2 - m^2) + i/((p_t - k)^2 - m^2) \
     & #h(14em) + i/((p_u - k)^2 - m^2)] - i delta_lambda \
   & approx (i lambda^2)/(2 (4 pi)^2) [3 (2/epsilon - gamma + log(4 pi)) - log(s) - log(t) - log(u)] - i delta_lambda - i lambda \
-  & = -i lambda - (i lambda^2)/(2 (4 pi)^2) [log(s) + log(t) + underbrace(log(u), log(-s) = log(s) + i pi)] approx -(i lambda^2)/(4 pi)^2 log(s), quad "for" s -> oo, t "fixed".
+  & = -i lambda - (i lambda^2)/(2 (4 pi)^2) [log(s) + log(t) + underbrace(log(u), log(-s) = log(s) + i pi)] approx -i lambda - (i lambda^2)/(4 pi)^2 log(s), quad "for" s -> oo, t "fixed".
 $
 We set up the $delta_lambda$ coefficient at 1-loop order to absorb the divergence
 $ delta_lambda = (3 lambda^2)/(2 (4 pi)^2) (2/epsilon - gamma + log(4 pi)). $
@@ -368,8 +366,8 @@ _Note:_ We will also encounter momentum-dependent divergencies. These always nee
 
 We now tread on untarnished ground by calculating all two-loop corrections.
 $
-  circled(6) & = (-i lambda)^3/4 [integral (dd(d, k))/(2 pi)^d i/k^2 i/(p_s - k)^2]^2 = (-i lambda)^3 V^2 (p^2) = (-i lambda)^3 (-1/(2 (4 pi)^2) (2/epsilon - gamma + ln(4 pi) - ln(s)))^2 \
-  & approx (-i lambda)^3 [-1/(4 pi)^2 (1/epsilon - 1/2 ln(s))]^2 = -(i lambda^3)/(4 pi)^4 (1/epsilon^2 - 1/epsilon ln(s) + 1/4 ln^2(s)),
+  circled(6) & = (-i lambda)^3/4 [integral (dd(d, k))/(2 pi)^d i/k^2 i/(p_s - k)^2]^2 = (-i lambda)^3 (i V(s))^2 = -i lambda^3 (-Gamma(epsilon/2)/(2 (4 pi)^2) 1/s^(epsilon/2))^2 \
+  & approx -i lambda^3 [-1/(4 pi)^2 (1/epsilon - 1/2 ln(s) + epsilon/8 ln^2(s))]^2 = -(i lambda^3)/(4 pi)^4 (1/epsilon^2 - 1/epsilon ln(s) + 1/2 ln^2(s)),
 $
 $
   circled(7) = circled(8) & = (-i lambda)^3/2 integral (dd(d, k))/(2 pi)^d integral (dd(d, q))/(2 pi)^d i/k^2 i/(p_s + k)^2 i/q^2 i/(k + p_3 + q)^2 \
@@ -383,12 +381,15 @@ $
 $
 $
   circled(7) = circled(8) & = -(i lambda^3)/(4 pi)^4 Gamma(epsilon) 1/s^epsilon 1/epsilon = -(i lambda^3)/(4 pi)^4 (1/epsilon - gamma + cal(O)(epsilon)) (1 - epsilon ln(s) + 1/2 epsilon^2 ln^2(s) + cal(O)(epsilon^3)) 1/epsilon \
-  & = -(i lambda^3)/(4 pi)^4 (1/epsilon^2 - 1/epsilon ln(s) + 1/2 ln^2(s) - underbrace(cancel(gamma/epsilon), << ln(s)) + cal(O)(epsilon)),
+  & = -(i lambda^3)/(4 pi)^4 (1/epsilon^2 - 1/epsilon ln(s) + 1/2 ln^2(s) - gamma/epsilon + gamma ln(s) + cal(O)(epsilon)),
 $
 $
-  circled(9) = circled(10) & = (-i lambda)(-i delta_lambda^1) i V(p^2), quad "where" V(p^2) = -Gamma(epsilon/2)/(2 (4 pi)^2) 1/(p^2)^(epsilon/2) quad "and" quad delta_lambda^1 = (3 lambda)/(4 pi)^2 1/epsilon \
-  & = (3 lambda^2)/(4 pi)^2 (1/epsilon^2 - 1/(2 epsilon) + 1/8 ln^2(s)),
+  circled(9) = circled(10) & = (-i lambda)(-i delta_lambda^1) i V(p^2), quad "where" V(p^2) = -Gamma(epsilon/2)/(2 (4 pi)^2) 1/(p^2)^(epsilon/2) quad "and" quad delta_lambda^1 = (3 lambda^2)/(4 pi)^2 1/epsilon \
+  & = (3 i lambda^3)/(4 pi)^4 (1/epsilon^2 - 1/(2 epsilon) ln(s) + 1/8 ln^2(s)),
 $
-$ sum_("sum over" \ "2-loop diagrams") (s"-channel") = (i lambda^3)/(4 pi)^4 (3/epsilon^2 - 3/4 ln^2(s)). $
+In all two-loop diagrams, we only keep the terms that contribute to $ln^2(s)$ or to the momentum-dependent poles $ln(s) \/ epsilon$. Momentum-independent poles such as $-gamma \/ epsilon$ above (and the analogous ones from $Gamma(epsilon/2) = 2/epsilon - gamma + cal(O)(epsilon)$ in $V$, which we approximated by $2 \/ epsilon$ in #circled(6) and #circled(9)) are local and absorbed by the two-loop counterterm #circled(11), while finite single logarithms such as $gamma ln(s)$ are subleading to $ln^2(s)$ as $s -> oo$. With this, the momentum-dependent poles cancel and
+$ sum_("sum over" \ "2-loop diagrams") (s"-channel") = (i lambda^3)/(4 pi)^4 (3/epsilon^2 - 3/4 ln^2(s) + dots.c), $
+where the dots denote local poles and terms of at most single-logarithmic order.
 
 #align(center, box(stroke: 0.6pt, inset: 8pt, $ blob4 = -i lambda - (i lambda^2)/(4 pi)^2 ln(s) - (3 i lambda^3)/(2 (4 pi)^4) ln^2(s). $))
+The $ln^2(s)$ coefficient $3/2$ falls short of the $5/2$ in eq. (3), so the two-loop diagrams evaluated above (only those in the $s$- and $u$-channel) do not capture all $ln^2(s)$ contributions.

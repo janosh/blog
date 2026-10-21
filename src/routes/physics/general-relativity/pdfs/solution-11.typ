@@ -1,5 +1,6 @@
 #import "/notes.typ": notes, task
 #import "@preview/cetz:0.5.2": canvas, draw
+#import "/curve-arrow.typ": arc-pts, curve-arrow
 
 #show: notes.with(
   title: [General Relativity -- Exercise Sheet 11],
@@ -36,8 +37,8 @@
 The definition of the Christoffel symbols reads
 $ chr(alpha, mu nu) := g^(alpha sigma)/2 (partial_mu g_(nu sigma) + partial_nu g_(mu sigma) - partial_sigma g_(mu nu)). $
 We take $g_(mu nu)$ to be the Minkowskian metric perturbed by an expansion in $h_(mu nu) (vr)$,
-$ g_(mu nu) (vr) = eta_(mu nu) - h_(mu nu) (vr) + cal(O)(h^2) approx eta_(mu nu) - h_(mu nu) (vr), $
-which we terminate after leading order in $h_(mu nu) (vr)$. Since the Minkowskian part of $g_(mu nu) (vr)$ is spatially invariant, it drops when taking spatial derivatives, i.e. $partial_sigma g_(mu nu) (vr) = partial_sigma h_(mu nu) (vr)$. If we then multiply these derivatives with $g^(mu nu) (vr)$, only the Minkowskian part survives since all combinations of $h^(mu nu) (vr) partial_sigma h_(rho nu) (vr)$ are of order $cal(O)(h^2)$ and hence don't contribute in our approximation. Thus,
+$ g_(mu nu) (vr) = eta_(mu nu) + h_(mu nu) (vr), $
+where $h_(mu nu)$ is small. Since the Minkowskian part of $g_(mu nu) (vr)$ is spatially invariant, it drops when taking spatial derivatives, i.e. $partial_sigma g_(mu nu) (vr) = partial_sigma h_(mu nu) (vr)$. If we then multiply these derivatives with $g^(mu nu) (vr)$, only the Minkowskian part survives since all combinations of $h^(mu nu) (vr) partial_sigma h_(rho nu) (vr)$ are of order $cal(O)(h^2)$ and hence don't contribute in our approximation. Thus,
 $ chr(alpha, mu nu) = eta^(alpha sigma)/2 (partial_mu h_(nu sigma) (vr) + partial_nu h_(mu sigma) (vr) - partial_sigma h_(mu nu) (vr)). $
 
 #task(label: "b")[
@@ -72,8 +73,8 @@ justifying the name of gravitomagnetic force (except maybe for the fact that the
 
 #task(label: "d")[Compare both contributions for the effect the sun and its rotation have on the innermost planet, Mercury, under the assumption that Mercury's orbital plane is perpendicular to the sun's rotational axis.]
 
-$ |-nab phi(vr)| = |-nab (G M)/r| = |(G M)/r^2 arrow(e)_r| = (G M)/r^2. $
-With $vh(vr) = -(4 G M R^2)/(5 c^3 r^3) vw times vr$, where $vr$ points at Mercury's current position, we get for the second contribution
+$ abs(-nab phi(vr)) = abs(-nab (G M)/r) = abs((G M)/r^2 arrow(e)_r) = (G M)/r^2. $
+With $vh(vr) = -(4 G M R^2)/(5 c^3 r^3) vw times vr$ as quoted on the sheet (with $u_mu = gamma (c, -vv)$ this sign belongs to the contravariant components $h^(0 i) = -h_(0 i)$, cf. sheet 9; only the magnitude enters the comparison below), where $vr$ points at Mercury's current position, we get for the second contribution
 
 #grid(
   columns: (1fr, auto),
@@ -88,14 +89,16 @@ With $vh(vr) = -(4 G M R^2)/(5 c^3 r^3) vw times vr$, where $vr$ points at Mercu
     circle((0, 0), radius: 0.06, fill: black)
     content((-0.1, 0), text(size: 8pt)[sun], anchor: "east")
     line((0, 0), (0, 1.5), mark: tip)
-    content((0.05, 1.5), $vw$, anchor: "west")
-    arc((0.2, 1.15), start: 0deg, stop: 300deg, radius: 0.2, mark: (end: "stealth", fill: black, scale: 0.5))
+    content((0, 1.5), $vw$, anchor: "south", padding: 2pt)
+    // the circulation's gap straddles the axis, below the axis arrowhead
+    curve-arrow(arc-pts((0, 1.05), -60deg, 240deg, 0.2), head: (scale: 0.5))
     let m = (1.06, -0.53)
     line((0, 0), m, stroke: (dash: "dashed"))
     content((0.5, -0.27), $vr$, anchor: "south-west")
     circle(m, radius: 0.06, fill: black)
-    line(m, (1.6, 0.05), mark: tip)
-    content((1.6, 0.05), $vv$, anchor: "west")
+    // velocity along the orbit tangent at m
+    line(m, (1.78, -0.17), mark: tip)
+    content((1.78, -0.17), $vv$, anchor: "west")
     content((1.06, -0.62), text(size: 8pt)[Mercury], anchor: "north-west")
   }),
 )
@@ -113,12 +116,12 @@ $
   & = 2/r^3 vw - 3/r^5 vr times (vw times vr) = 2/r^3 vw - 3/r^5 (vw underbrace((vr dot vr), r^2) - vr underbrace((vr dot vw), 0)) = -1/r^3 vw,
 $
 $
-  |-c [nab times vh(vr)] times vv| & = |(4 G M R^2)/(5 c^2) [underbrace(nab times (vw times vr/r^3), -vw\/r^3)] times vv| = |-(4 G M R^2)/(5 c^2 r^3) vw times vv| \
-  & = |-(4 G M R^2)/(5 c^2 r^3) |vw| |vv| arrow(e)_r| = (4 G M R^2)/(5 c^2 r^3) omega v,
+  abs(-c [nab times vh(vr)] times vv) & = abs((4 G M R^2)/(5 c^2) [underbrace(nab times (vw times vr/r^3), -vw\/r^3)] times vv) = abs(-(4 G M R^2)/(5 c^2 r^3) vw times vv) \
+  & = abs(-(4 G M R^2)/(5 c^2 r^3) abs(vw) abs(vv) arrow(e)_r) = (4 G M R^2)/(5 c^2 r^3) omega v,
 $
 where $omega$ is the angular velocity of the sun and $v$ is the orbital speed of Mercury. We denote all parameters describing the sun with an index $dot.o$, all those of Mercury with an index $M$. Using $omega = 2 pi f = (2 pi)/T$ and $v = omega r = (2 pi r)/T$, we get the following comparison
 $
-  (|-nab phi(vr)|)/(|-c [nab times vh(vr)] times vv|) & = ((G M_dot.o)\/r_M^2)/((4 G M_dot.o R_dot.o^2)/(5 c^2 r_M^3) omega_dot.o v_M) = (5 c^2 r_M)/(4 R_dot.o^2 omega_dot.o v_M) = (5 c^2 r_M)/(4 R_dot.o^2 (2 pi)/T_dot.o (2 pi r_M)/T_M) = (5 c^2 T_dot.o T_M)/(16 pi^2 R_dot.o^2) \
+  abs(-nab phi(vr))/abs(-c [nab times vh(vr)] times vv) & = ((G M_dot.o)\/r_M^2)/((4 G M_dot.o R_dot.o^2)/(5 c^2 r_M^3) omega_dot.o v_M) = (5 c^2 r_M)/(4 R_dot.o^2 omega_dot.o v_M) = (5 c^2 r_M)/(4 R_dot.o^2 (2 pi)/T_dot.o (2 pi r_M)/T_M) = (5 c^2 T_dot.o T_M)/(16 pi^2 R_dot.o^2) \
   & approx 9.538 dot 10^10,
 $
 when inserting $T_dot.o = 25 "d"$, $T_M = 88 "d"$, $R_dot.o = 7 dot 10^8 "m"$.
@@ -175,8 +178,8 @@ $
 
 #task(label: "a")[What needs to be fulfilled for maximum displacement?]
 
-$ cos(2 phi) cos(omega t) = plus.minus 1 quad <==> quad phi = m pi, quad t = (n pi)/omega, quad m, n in ZZ. $
-Then $tR = R(1 plus.minus 2 h)$.
+$ cos(2 phi) cos(omega t) = plus.minus 1 quad <==> quad phi = (m pi)/2, quad t = (n pi)/omega, quad m, n in ZZ. $
+Then $tR = R sqrt(1 plus.minus 2 h) approx R (1 plus.minus h)$.
 
 #task(label: "b")[
   Write $tR^2$ in the form of an ellipse, i.e.
@@ -198,10 +201,12 @@ $ epsilon = sqrt(1 - epsilon_1^2/epsilon_2^2) = (1 - (1 - 2 h cos(omega t))/(1 +
 
 = Problem 4 (Extra: Wave equations) [5 points]
 
+#task[Why are gravitational waves dependent on the 2nd moment, i.e. the quadrupole of a distribution? Why are electromagnetic waves dependent on the dipole of a distribution? What impact does this have on their spin (or polarisation)? Could you imagine a wave with spin 0?]
+
 One of the decisive differences between gravity and the electromagnetic force is that the former knows only one charge while the latter has two.
 
 Interchanging two opposite charges, as in an oscillating electric dipole, changes the electric field distribution. That's why electric dipoles radiate off energy in the form of waves.
 
 Gravitational mass on the other hand comes in only one sign. Interchanging two masses therefore does not result in a change of the gravitational field distribution. Thus, at least a varying quadrupole is necessary to perturb the fields and emit gravitational waves.
 
-This gives the graviton spin 2, while the photon only has spin 1. Examples for spin 0 waves with just one polarisation state are the Higgs boson or even acoustical sound.
+This gives the graviton spin 2, while the photon only has spin 1. Examples of spin 0 waves with just one polarisation state are the Higgs boson or even acoustical sound.

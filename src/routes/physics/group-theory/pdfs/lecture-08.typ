@@ -1,5 +1,6 @@
 #import "/notes.typ": notes, tagged
 #import "@preview/cetz:0.5.2": canvas, draw
+#import "/curve-arrow.typ": bezier-pts, curve-arrow
 
 #show: notes.with(
   title: [Exponential Map and the Lorentz Group],
@@ -65,20 +66,20 @@ $
     $gamma = g dot phi.alt_v (t)$ integral curve of $X_v$ through $g in G$:],
   sketch({
     import draw: *
-    circle((0, 0), radius: 1.0)
-    content((0.95, 0.95), $G$)
+    circle((0, 0), radius: 1.25)
+    content((1.1, 1.1), $G$)
     // integral curve gamma through g (arc with a maximum), tangent vectors along it
     bezier((-0.6, -0.45), (0.65, -0.35), (0.0, 0.05), stroke: 0.5pt)
     pt((-0.24, -0.23))
-    line((-0.24, -0.23), (0.24, 0.21), mark: (end: ">"))
-    line((0.12, -0.17), (0.55, -0.12), mark: (end: ">"))
+    line((-0.24, -0.23), (0.24, 0.21), mark: (end: "stealth"))
+    line((0.12, -0.17), (0.55, -0.12), mark: (end: "stealth"))
     content((0.66, 0.06), text(size: 9pt, $X_v$))
-    content((0.03, -0.64), text(size: 8pt, $gamma = g phi.alt_v (t)$))
+    content((0.03, -0.68), text(size: 8pt, $gamma = g phi.alt_v (t)$))
   }),
 )
 $
-  dot(gamma)(t) & = dif / (dif s)|_(s=0) gamma(t + s) = dif / (dif s)|_(s=0) g phi.alt_v (t) phi.alt_v (s) \
-  & = dif (L_(g phi.alt_v (t)))_e underbrace(dif / (dif s)|_(s=0) phi.alt_v (s), v) = dif (L_(g phi.alt_v (t)))_e v = X_v (gamma(t)).
+  dot(gamma)(t) & = lr(dif / (dif s) |)_(s=0) gamma(t + s) = lr(dif / (dif s) |)_(s=0) g phi.alt_v (t) phi.alt_v (s) \
+  & = dif (L_(g phi.alt_v (t)))_e underbrace(lr(dif / (dif s) |)_(s=0) phi.alt_v (s), v) = dif (L_(g phi.alt_v (t)))_e v = X_v (gamma(t)).
 $
 
 (ii) $phi.alt_v (t) = phi.alt_(v t) (1)$ (both integral curves of the same vector field).
@@ -96,9 +97,9 @@ $
     circle((0, 0), radius: 1.0)
     pt((-0.5, 0.0))
     content((-0.72, 0.05), $e$)
-    line((-0.5, 0.0), (-0.05, 0.45), mark: (end: ">"))
+    line((-0.5, 0.0), (-0.05, 0.45), mark: (end: "stealth"))
     content((0.1, 0.6), text(size: 9pt, $v$))
-    bezier((-0.45, 0.02), (0.4, -0.05), (0.0, 0.35), mark: (end: ">"), stroke: 0.5pt)
+    curve-arrow(bezier-pts((-0.45, 0.02), (0.4, -0.05), (0.0, 0.35)), head: (scale: 0.7), stroke: 0.5pt)
     pt((0.4, -0.05))
     content((0.3, -0.4), text(size: 9pt, $exp(v)$))
   }),
@@ -122,22 +123,22 @@ $ Lambda = bmat(lambda_(00), lambda_2^t; lambda_1, hat(Lambda)), quad lambda_(00
 Note that $eta^t = eta$, $eta^2 = bb(1)_4$ $==>$ $eta in "O"(1, 3)$, $Lambda^t = eta Lambda^(-1) eta in "O"(1, 3)$
 $
   ==> Lambda^t Lambda in "O"(1, 3), "symmetric", > 0, \
-  cal(L) := sqrt(Lambda^t Lambda), quad cal(L)^t = cal(L), quad cal(L) > 0, quad cal(L) in "O"(1, 3), \
-  R := Lambda cal(L)^(-1) in "O"(1, 3), \
-  R^t R = (cal(L)^(-1))^t Lambda^t Lambda cal(L)^(-1) = bb(1)_4 ==> R in "O"(1, 3) inter "O"(4) \
+  B := sqrt(Lambda^t Lambda), quad B^t = B, quad B > 0, quad B in "O"(1, 3), \
+  R := Lambda B^(-1) in "O"(1, 3), \
+  R^t R = (B^(-1))^t Lambda^t Lambda B^(-1) = bb(1)_4 ==> R in "O"(1, 3) inter "O"(4) \
   ==> R in "O"(1) times "O"(3), quad R = mat(epsilon, 0, 0, 0; 0, , , ; 0, , Q, ; 0, , , ; augment: #(hline: 1, vline: 1)), quad epsilon in "O"(1) = {plus.minus 1}, quad Q in "O"(3),
 $
-$ Lambda = bmat(epsilon, 0; 0, Q) cal(L), quad cal(L) = bmat(lambda_(00), lambda_2^t; lambda_1, hat(Lambda)), quad hat(Lambda)^t = hat(Lambda). $
-$ (*) ==> lambda_(00) = sqrt(1 + lambda^t lambda), quad hat(Lambda) = sqrt(bb(1) + lambda lambda^t), $
+$ Lambda = bmat(epsilon, 0; 0, Q) B, quad B = bmat(lambda_(00), lambda^t; lambda, hat(Lambda)), quad hat(Lambda)^t = hat(Lambda) quad (B^t = B ==> lambda_1 = lambda_2 =: lambda). $
+$ (*) "for" B in "O"(1, 3) ==> lambda_(00) = sqrt(1 + lambda^t lambda), quad hat(Lambda) = sqrt(bb(1) + lambda lambda^t), $
 $ Lambda = underbrace(bmat(epsilon, 0; 0, Q), epsilon": time reversal, " Q": space transf.") dot underbrace(bmat(sqrt(1 + lambda^t lambda), lambda^t; lambda, sqrt(bb(1) + lambda lambda^t)), "boosts"), $
 $ "O"(1, 3) attach(tilde.equiv, t: "homeo") "O"(1) times "O"(3) times RR^3 $
 $-->$ 4 components distinguished by
 $
   det(Lambda) & = epsilon det(Q) = plus.minus 1 quad && (+1: "proper, preserve orientation"), \
-  "sign"(lambda_(00)) & = epsilon = plus.minus 1 quad && (+1: "orthochronous, time-direction preserved").
+  "sign"(Lambda_(00)) & = "sign"(epsilon lambda_(00)) = epsilon = plus.minus 1 quad && (+1: "orthochronous, time-direction preserved").
 $
 The connected component of $e in "O"(1, 3)$ is called $"O"(1, 3)_0 lt.closed "O"(1, 3)$,
-$ "O"(1, 3) \/ "O"(1, 3)_0 = ZZ_2 times ZZ_2 = {bb(1), P, T, P T}, quad P = -bb(1)_4 "parity reversal", quad T = bmat(-1, 0; 0, bb(1)_3) "time reversal". $
+$ "O"(1, 3) \/ "O"(1, 3)_0 = ZZ_2 times ZZ_2 = {bb(1), P, T, P T}, quad P = bmat(1, 0; 0, -bb(1)_3) "parity reversal", quad T = bmat(-1, 0; 0, bb(1)_3) "time reversal", quad P T = -bb(1)_4. $
 
 == Lie algebra $frak(o)(1, 3)$
 
@@ -165,7 +166,7 @@ $
 $ "SL"_2 (CC) = {A in "Mat"(2, 2, CC) | det(A) = 1}, $
 $
   frak(s l)_2 (CC) & = {a in "Mat"(2, 2, CC) | tr(a) = 0} \
-  & = "span"_CC {j_1 = i/2 sigma_1 = 1/2 mat(0, i; i, 0), j_2 = i/2 sigma_2 = 1/2 mat(0, 1; -1, 0), j_3 = i/2 sigma_3 = 1/2 mat(i, 0; 0, -i)},
+  & = "span"_CC {j_1 = -i/2 sigma_1 = 1/2 mat(0, -i; -i, 0), j_2 = -i/2 sigma_2 = 1/2 mat(0, -1; 1, 0), j_3 = -i/2 sigma_3 = 1/2 mat(-i, 0; 0, i)},
 $
 where $sigma_i$ are the Pauli matrices, and
 $ [j_a, j_b] = sum_c epsilon_(a b c) j_c $
@@ -173,7 +174,7 @@ $-->$ complex 3-dimensional Lie algebra.
 
 Choose a real structure:
 $ frak(s l)_2 (CC) = "span"_RR {j_1, j_2, j_3} times.o_RR CC, $
-$ phi: (frak(s l)_2 (CC))_RR -> frak(o)(1, 3), quad j_a |-> omega_a, quad -i j_a |-> K_a $
+$ phi: (frak(s l)_2 (CC))_RR -> frak(o)(1, 3), quad j_a |-> omega_a, quad i j_a |-> K_a $
 is an isomorphism of real Lie algebras. $"SL"(2, CC)$ is in fact simply connected!
 
 $==>$ $phi$ integrates to a unique
@@ -191,13 +192,13 @@ $ ==> A sigma(x) A^dagger = sigma(Psi(A) dot x), quad "where" Psi: "SL"(2, CC) -
 Check: $dif Psi_e = phi ==> Psi = phi.alt$.
 
 $A(t)$ path in $"SL"(2, CC)$: $A(0) = bb(1)$, $dot(A)(0) = a$,
-$ dif / (dif t)|_(t=0) A(t) sigma(x) A^dagger (t) = a sigma(x) + sigma(x) a^dagger = sigma((dif Psi_e a) x), $
+$ lr(dif / (dif t) |)_(t=0) A(t) sigma(x) A^dagger (t) = a sigma(x) + sigma(x) a^dagger = sigma((dif Psi_e a) x), $
 $
-  a = j_i = i/2 sigma_i & ==> dif / (dif t)|_(t=0) A(t) sigma(x) A^dagger (t) = i/2 [sigma_i, sigma(x)] = sum sigma_c (omega_i x)_c = sigma(omega_i x), \
-  a = -i j_i & ==> dif / (dif t)|_(t=0) A(t) sigma(x) A^dagger (t) = sigma(K_i x),
+  a = j_i = -i/2 sigma_i & ==> lr(dif / (dif t) |)_(t=0) A(t) sigma(x) A^dagger (t) = -i/2 [sigma_i, sigma(x)] = sum sigma_c (omega_i x)_c = sigma(omega_i x), \
+  a = i j_i = 1/2 sigma_i & ==> lr(dif / (dif t) |)_(t=0) A(t) sigma(x) A^dagger (t) = sigma(K_i x),
 $
 $
-  & ==> phi = dif Psi_e: j_i |-> omega_i, quad -i j_i |-> K_i \
+  & ==> phi = dif Psi_e: j_i |-> omega_i, quad i j_i |-> K_i \
   & ==> Psi = phi.alt, \
   & ker(phi.alt) = {A in "SL"(2, CC) | A sigma A^dagger = sigma thin forall sigma} = {plus.minus bb(1)_2}.
 $
@@ -205,7 +206,5 @@ $
 *Remark:* complexification
 $ frak(o)(1, 3)_CC = frak(o)(1, 3) times.o_RR CC quad --> quad "6-dimensional, complex Lie algebra", $
 basis: $J_i^plus.minus := 1/2 (omega_i plus.minus i K_i)$, a complex basis of $frak(o)(1, 3)_CC$:
-$ [J_i^+, J_j^-] = 0 quad forall i, j, quad [J_i^plus.minus, J_j^plus.minus] = sum_k epsilon_(i j k) J_k^plus.minus, $
-$ frak(o)(1, 3)_CC attach(-->, t: tilde.equiv) frak(s l)_2 (CC) plus.o frak(s l)_2 (CC), quad J_i^+ |-> (j_i, 0), quad J_i^- |-> (0, j_i), $
-an isomorphism of complex Lie algebras:
-$ #rect(inset: 6pt)[$frak(o)(1, 3)_CC tilde.equiv frak(s l)_2 (CC) plus.o frak(s l)_2 (CC)$] $
+$ [J_i^+, J_j^-] = 0 quad forall i, j, quad [J_i^plus.minus, J_j^plus.minus] = sum_k epsilon_(i j k) J_k^plus.minus quad ==> quad #rect(inset: 6pt)[$frak(o)(1, 3)_CC tilde.equiv frak(s l)_2 (CC) plus.o frak(s l)_2 (CC)$] $
+as complex Lie algebras, via the isomorphism $J_i^+ |-> (j_i, 0)$, $J_i^- |-> (0, j_i)$.

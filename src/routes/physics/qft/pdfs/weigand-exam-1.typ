@@ -9,7 +9,7 @@
 
 // Feynman diagram helpers: fermion lines carry an arrow at their midpoint, photons are wavy,
 // (charged) scalars dashed. Coordinates are plain (x, y) tuples in units of `length`.
-#let feyn(body, length: 0.85cm) = box(baseline: 50%, canvas(length: length, {
+#let feyn(body, length: 0.85cm) = box(baseline: 50% - 0.25em, canvas(length: length, {
   import draw: *
   set-style(stroke: 0.7pt)
   body
@@ -42,8 +42,9 @@
   fermion(B, (B.at(0) - d, B.at(1) - d))
   fermion((B.at(0) + d, B.at(1) - d), B)
 }
-// vertex correction: a photon joining the two legs a and b leaving vertex v
-#let vertex-corr(v, a, b, t: 0.6) = {
+// vertex correction: a photon joining the two legs a and b leaving vertex v, attached beyond
+// the legs' arrowheads (which sit around the middle of each leg) so it doesn't land on them
+#let vertex-corr(v, a, b, t: 0.74) = {
   let (pa, pb) = (lerp(v, a, t), lerp(v, b, t))
   photon(pa, pb)
 }
@@ -70,12 +71,12 @@ $
   0 attach(=, t: !) delta S & approx integral dd(4, x) (partial_mu phi partial^mu delta phi - m^2 phi delta phi) = underbrace(partial_mu phi delta phi|_"boundary", 0) + integral dd(4, x) (-(partial_mu partial^mu phi) delta phi - m^2 phi delta phi) \
   & = -integral dd(4, x) (partial^2 phi + m^2 phi) delta phi.
 $
-Now since $delta phi$ is not zero along all integration paths, we can infer that for $delta S = 0$ to be true in general necessarily
+Now since $delta phi$ is arbitrary, we can infer that for $delta S = 0$ to be true in general necessarily
 $ partial^2 phi + m^2 phi = (partial^2 + m^2) phi = 0. $
 
 #task(label: "b")[
   Consider the operator
-  #tagged(2, $ phi(arrow(x), t) = integral (dd(3, p))/(2 pi)^3 1/sqrt(2 p_0) (a_p^dagger e^(i p x) + a_p e^(-i p x))|_(p_0 = sqrt(arrow(p)^2 + m^2)). $)
+  #tagged(2, $ phi(arrow(x), t) = integral (dd(3, p))/(2 pi)^3 lr(1/sqrt(2 p_0) (a_p^dagger e^(i p x) + a_p e^(-i p x)) |)_(p_0 = sqrt(arrow(p)^2 + m^2)). $)
   Show that (2) satisfies the equation of motion $(square + m^2) phi(x) = 0$.
 ]
 
@@ -186,10 +187,11 @@ Non-trivial scattering excludes the term $delta_(f i)$ from the $S$-matrix eleme
 #task(label: "c")[Write down the invariant matrix element $i cal(M)$ for this process.]
 
 $
-  i cal(M) & = i overline(u)_s (p) v_r (k) (-i e gamma^nu) ((-i eta_(mu nu))/(p + k)^2 + (-i eta_(mu nu))/(p - p')^2) (-i e gamma^mu) u_s (p) overline(v)_r (k) \
-  & = -e^2 overline(u)_s (p) v_r (k) gamma^mu eta_(mu nu) gamma^nu (1/(p + k)^2 + 1/(p - p')^2) u_s (p) overline(v)_r (k) \
-  & = -4 e^2 overline(u)_s (p) v_r (k) (1/(p + k)^2 + 1/(p - p')^2) u_s (p) overline(v)_r (k).
+  i cal(M) & = overline(u)_(s') (p') (-i e gamma^mu) u_s (p) (-i eta_(mu nu))/(p - p')^2 overline(v)_r (k) (-i e gamma^nu) v_(r') (k') \
+  & quad - overline(u)_(s') (p') (-i e gamma^mu) v_(r') (k') (-i eta_(mu nu))/(p + k)^2 overline(v)_r (k) (-i e gamma^nu) u_s (p) \
+  & = i e^2 ((overline(u)_(s') (p') gamma^mu u_s (p) thin overline(v)_r (k) gamma_mu v_(r') (k'))/(p - p')^2 - (overline(u)_(s') (p') gamma^mu v_(r') (k') thin overline(v)_r (k) gamma_mu u_s (p))/(p + k)^2),
 $
+where the relative minus sign between the $t$- and $s$-channel diagrams stems from Fermi statistics.
 
 #task(label: "d")[As b) but this time the Feynman diagrams of order $e^4$.]
 
@@ -199,14 +201,15 @@ $
     s-legs((0, 0), (wide, 0))
     photon((0, 0), (0.85, 0))
     draw.circle((1.3, 0), radius: 0.45)
-    draw.line((1.28, 0.45), (1.36, 0.45), mark: (end: "stealth", fill: black, scale: 0.5))
-    draw.line((1.32, -0.45), (1.24, -0.45), mark: (end: "stealth", fill: black, scale: 0.5))
+    // each head aims along the chord it covers, centred on the top/bottom of the loop
+    draw.line((1.222, 0.443), (1.378, 0.443), mark: (end: "stealth", fill: black, scale: 0.5))
+    draw.line((1.378, -0.443), (1.222, -0.443), mark: (end: "stealth", fill: black, scale: 0.5))
     photon((1.75, 0), (wide, 0))
     lbl((-0.9, 0.85), $e^-, p$, anchor: "east")
     lbl((-0.9, -0.85), $e^+, k$, anchor: "east")
     lbl((wide + 0.9, 0.85), $e^-, p'$, anchor: "west")
     lbl((wide + 0.9, -0.85), $e^+, k'$, anchor: "west")
-    lbl((1.3, 0.5), $r_1$, anchor: "south")
+    lbl((1.3, 0.55), $r_1$, anchor: "south")
     lbl((1.3, -0.5), $r_2$, anchor: "north")
     lbl((0.42, -0.15), $q_1$, anchor: "north")
     lbl((2.18, -0.15), $q_2$, anchor: "north")
@@ -227,6 +230,16 @@ $
   })
 
   #v(0.6em)
+  #feyn({
+    t-legs((0, 1.05), (0, -1.05), d: 0.75)
+    photon((0, 1.05), (0, 0.38))
+    draw.circle((0, 0), radius: 0.38)
+    // each head aims along the chord it covers, centred on the side of the loop
+    draw.line((0.372, -0.079), (0.372, 0.079), mark: (end: "stealth", fill: black, scale: 0.5))
+    draw.line((-0.372, 0.079), (-0.372, -0.079), mark: (end: "stealth", fill: black, scale: 0.5))
+    photon((0, -0.38), (0, -1.05))
+  })
+  #h(0.8em) $+$ #h(0.8em)
   #feyn({
     let T = (0, 0.6)
     t-legs(T, (0, -0.6))
@@ -327,22 +340,14 @@ Furthermore, from $cal(L) = cal(L)'$ we can deduce that
 $ cal(L) -> cal(L)' = cal(L) + theta underbrace(delta cal(L), 0) + underbrace(cal(O)(theta^2), 0), quad "i.e. since" delta cal(L) = partial_mu F^mu, quad F^mu = 0. $
 Then, using the definition of the Noether current, we find
 $ j^mu := (partial cal(L))/(partial(partial_mu phi)) delta phi + (partial cal(L))/(partial(partial_mu phi^dagger)) delta phi^dagger - F^mu = (D^mu phi)^dagger i e phi + (D^mu phi)(-i e phi^dagger). $
-From this, the Noether charge can be calculated by integrating the current's zero component over space
+From this, the Noether charge can be calculated by integrating the current's zero component over space. Using the mode expansion of the free field (i.e. to zeroth order in $e$ inside $D^0$, so that $D^0 phi -> dot(phi)$),
+$ phi(x) = integral (dd(3, p))/(2 pi)^3 1/sqrt(2 E_p) (a_p e^(-i p x) + b_p^dagger e^(i p x)), $
+the terms oscillating as $e^(plus.minus 2 i E_p t)$ cancel after the $x$-integration and we find
 $
-  Q & = integral dd(3, x) j^0 (t, arrow(x)) = integral dd(3, x) i e (phi (D^0 phi)^dagger - phi^dagger D^0 phi) \
-  & = i e integral (dd(3, p))/(2 pi)^3 1/sqrt(2 E_p) integral (dd(3, q))/(2 pi)^3 1/sqrt(2 E_q) integral dd(3, x) (e^(-i p x) (a_p + b_(-p)^dagger) (D^0 e^(-i q x) (a_q + b_(-q)^dagger))^dagger \
-    & #h(14em) - e^(i p x) (a_p^dagger + b_(-p)) D^0 e^(-i q x) (a_q + b_(-q)^dagger)) \
-  & = i e integral (dd(3, p))/(2 pi)^3 1/sqrt(2 E_p) integral (dd(3, q))/(2 pi)^3 1/sqrt(2 E_q) integral dd(3, x) (e^(-i p x) (a_p + b_(-p)^dagger) (i E_q - i e A^0) e^(i q x) (a_q^dagger + b_(-q)) \
-    & #h(14em) - e^(i p x) (a_p^dagger + b_(-p)) (-i E_q + i e A^0) e^(-i q x) (a_q + b_(-q)^dagger)) \
-  & = -e integral (dd(3, p))/(2 pi)^3 1/sqrt(2 E_p) integral (dd(3, q))/(2 pi)^3 1/sqrt(2 E_q) ((2 pi)^3 delta^((3)) (arrow(q) - arrow(p)) e^(i (E_q - E_p) t) (E_q - e A^0) (a_p + b_(-p)^dagger)(a_q^dagger + b_(-q)) \
-    & #h(14em) + (2 pi)^3 delta^((3)) (arrow(p) - arrow(q)) e^(i (E_p - E_q) t) (E_q - e A^0) (a_p^dagger + b_(-p))(a_q + b_(-q)^dagger)) \
-  & = -e integral (dd(3, p))/(2 pi)^3 1/(2 E_p) ((E_p - e A^0)(a_p + b_(-p)^dagger)(a_p^dagger + b_(-p)) + (E_p - e A^0)(a_p^dagger + b_(-p))(a_p + b_(-p)^dagger)) \
-  & = -e integral (dd(3, p))/(2 pi)^3 (1/2 - (e A^0)/(2 E_p)) (a_p a_p^dagger + a_p b_(-p) + b_(-p)^dagger a_p^dagger + b_(-p)^dagger b_(-p) \
-    & #h(14em) + a_p^dagger a_p + a_p^dagger b_(-p)^dagger + b_(-p) a_p + b_(-p) b_(-p)^dagger) \
-  & = -e integral (dd(3, p))/(2 pi)^3 (1/2 - (e A^0)/(2 E_p)) (2 a_p^dagger a_p + (2 pi)^3 delta^((3)) (arrow(p) - arrow(p)) + 2 a_p b_(-p) + 2 a_p^dagger b_(-p)^dagger \
-    & #h(14em) + 2 b_p^dagger b_p + (2 pi)^3 delta^((3)) (arrow(p) - arrow(p))) \
-  & = -e integral (dd(3, p))/(2 pi)^3 (1 - (e A^0)/E_p) (a_p^dagger a_p + b_p^dagger b_p + a_p b_(-p) + a_p^dagger b_(-p)^dagger) - e integral dd(3, p) (1 - (e A^0)/E_p) delta^((3)) (arrow(0)).
+  Q & = integral dd(3, x) j^0 (t, arrow(x)) = i e integral dd(3, x) (phi dot(phi)^dagger - phi^dagger dot(phi)) = -e/2 integral (dd(3, p))/(2 pi)^3 (a_p a_p^dagger + a_p^dagger a_p - b_p^dagger b_p - b_p b_p^dagger) \
+  & = -e integral (dd(3, p))/(2 pi)^3 (a_p^dagger a_p - b_p^dagger b_p),
 $
+where the two infinite constants $(2 pi)^3 delta^((3)) (0)$ from reordering $a_p a_p^dagger$ and $b_p b_p^dagger$ cancel.
 
 #task(label: "c")[Expand the Lagrangian in terms of the interaction terms and state the Feynman rules for the vertices of scalar QED. _Hint:_ What does a derivative $partial^mu$ correspond to in momentum space?]
 
@@ -396,7 +401,7 @@ Thus, the subspaces spanned by $psi_-^T = (psi^1, psi^2, 0, 0)$ and $psi_+^T = (
 
 Irrespective of the concrete representation, the reducibility of the Dirac spinor representation as a representation for $"Spin"(1, 3)$ can be seen as follows: Define $gamma^5 = i gamma^0 gamma^1 gamma^2 gamma^3$, then the orthogonal projection operators
 $ P_plus.minus = 1/2 (bb(1) plus.minus gamma^5) $
-have the properties $(P_plus.minus)^2 = P_plus.minus$, $P_+ P_- = 0 = P_- P_+$, and $P_+ + P_- = bb(1)$. If we now define $psi_plus.minus := P_plus.minus psi$, we have $P_plus.minus psi_minus.plus = 0$. Since $[S^(rho sigma), gamma^5] = 0$, we have $P_minus.plus S[Lambda] psi_plus.minus = 0$, i.e. the $+$ and $-$ subspaces of the $"Cliff"(1, 3)$ algebra transform separately under $"Spin"(1, 3)$.
+have the properties $(P_plus.minus)^2 = P_plus.minus$, $P_+ P_- = 0 = P_- P_+$, and $P_+ + P_- = bb(1)$. If we now define $psi_plus.minus := P_plus.minus psi$, we have $P_plus.minus psi_minus.plus = 0$. Since $[S^(rho sigma), gamma^5] = 0$, we have $P_minus.plus S[Lambda] psi_plus.minus = 0$, i.e. the $+$ and $-$ subspaces of the Dirac spinor space transform separately under $"Spin"(1, 3)$.
 
 _Remark:_ The $psi_plus.minus$ are called positive (negative) chirality spinors.
 

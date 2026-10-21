@@ -19,18 +19,14 @@
 #let Th = $Theta$
 
 // Feynman diagrams
-#let fd(body, length: 0.75cm) = box(baseline: 50%, inset: (x: 2pt, y: 3pt), canvas(length: length, {
+#let fd(body, length: 0.75cm) = box(baseline: 50% - 0.25em, inset: (x: 2pt, y: 3pt), canvas(length: length, {
   import draw: *
   set-style(stroke: 0.7pt)
   body
 }))
 #let ph(a, b) = decorations.wave(draw.line(a, b), amplitude: 0.12, segment-length: 0.28)
 // fermion line with an arrow in the middle
-#let fe(a, b) = {
-  let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
-  draw.line(a, m, mark: (end: ">", fill: black, scale: 0.6))
-  draw.line(m, b)
-}
+#let fe(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.6, pos: 50%, anchor: "center", shorten-to: none))
 #let lab(pt, body, anchor: "center") = draw.content(pt, text(size: 8pt, body), anchor: anchor)
 #let vtx(pt) = draw.circle(pt, radius: 0.05, fill: black, stroke: none)
 
@@ -74,7 +70,7 @@
   lab((-0.2, 1.45), $e^+$)
   lab((4.6, -1.45), $mu^-$)
   lab((4.6, 1.45), $mu^+$)
-  let arr(a, b) = draw.line(a, b, mark: (end: ">", fill: black, scale: 0.5), stroke: 0.45pt)
+  let arr(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
   arr((0.57, -1.09), (1.09, -0.57))
   arr((0.57, 1.09), (1.09, 0.57))
   arr((3.31, -0.57), (3.83, -1.09))
@@ -94,10 +90,11 @@
   lab((-0.35, -0.4), $e^+$)
   lab((3.35, 0.4), $e^-$)
   lab((3.35, -0.4), $e^+$)
-  draw.line((1.1, 0.68), (1.9, 0.68), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.45pt)
-  draw.line((1.1, -0.68), (1.9, -0.68), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.45pt)
-  lab((1.5, 1.0), $p, s$)
-  lab((1.5, -0.98), $q, r$)
+  draw.line((1.1, 0.68), (1.9, 0.68), mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
+  draw.line((1.1, -0.68), (1.9, -0.68), mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
+  // labels sit clear of the momentum arrows
+  lab((1.5, 1.14), $p, s$)
+  lab((1.5, -1.12), $q, r$)
 })
 
 #let tchannel = fd({
@@ -111,15 +108,16 @@
   lab((4.3, 1.35), $e^-$)
   lab((-0.3, -1.35), $e^+$)
   lab((4.3, -1.35), $e^+$)
-  let arr(a, b) = draw.line(a, b, mark: (end: ">", fill: black, scale: 0.5), stroke: 0.45pt)
-  arr((0.645, 1.35), (1.445, 1.13))
-  arr((2.555, 1.13), (3.355, 1.35))
-  arr((0.645, -1.35), (1.445, -1.13))
-  arr((2.555, -1.13), (3.355, -1.35))
-  lab((1.0, 1.62), $p, s$)
-  lab((3.0, 1.62), $p', s'$)
-  lab((1.0, -1.62), $q, r$)
-  lab((3.0, -1.62), $q', r'$)
+  let arr(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
+  // momentum arrows far enough from the fermion lines that their heads don't touch them
+  arr((0.645, 1.43), (1.445, 1.21))
+  arr((2.555, 1.21), (3.355, 1.43))
+  arr((0.645, -1.43), (1.445, -1.21))
+  arr((2.555, -1.21), (3.355, -1.43))
+  lab((1.0, 1.7), $p, s$)
+  lab((3.0, 1.7), $p', s'$)
+  lab((1.0, -1.7), $q, r$)
+  lab((3.0, -1.7), $q', r'$)
   lab((2.3, 0), $q = p - p'$, anchor: "west")
   vtx(v1)
   vtx(v2)
@@ -138,9 +136,10 @@
   lab((-1.2, -0.3), $q$)
   lab((1.75, 0.3), $e^-$)
   lab((1.2, -0.3), $p$)
-  lab((1.95, 1.35), $mu^-$)
+  // muon labels sit beyond the arrow tips rather than on them
+  lab((2.0, 1.45), $mu^-$)
   lab((1.55, 0.75), $p'$)
-  lab((-1.95, -1.35), $mu^+$)
+  lab((-2.0, -1.45), $mu^+$)
   lab((-0.75, -0.85), $q'$)
 })
 
@@ -148,7 +147,7 @@
 
 #task[
   Consider the Compton scattering process $e^- + gamma -> e^- + gamma$ in QED. Use the Feynman rules to derive the amplitude for the tree-level diagram
-  #tagged(1, $ #compton() = i cal(M)_1 = -i e^2 ub_s (p') sl(epsilon)_"out" (k') (sl(p) + sl(k) + m) / ((p + k)^2 - m^2) sl(epsilon)_"in" (k) u_s (p). $)
+  #tagged(1, $ #compton() = i cal(M)_1 = -i e^2 ub_(s') (p') sl(epsilon)_"out" (k') (sl(p) + sl(k) + m) / ((p + k)^2 - m^2) sl(epsilon)_"in" (k) u_s (p). $)
   Also compute the contribution from
   $ #compton(crossed: true). $
   The total amplitude, at order $e^2$, is the sum of these two diagrams. Show that if $epsilon_"in"$ is replaced by the incoming photon momentum $k$, then the total amplitude vanishes. Check that the same holds true if $epsilon_"out"$ is replaced by $k'$. _Hint:_ You may find $(sl(p) - m) u_s (p) = 0$ useful.
@@ -283,7 +282,7 @@ $
     & #h(5em) - p' dot q' thin p dot q + p' dot p thin q' dot q - p' dot q' thin p dot q + p' dot q thin q' dot p) \
   & = (32 e^4) / s^2 (p dot p' thin q dot q' + p dot q' thin p' dot q).
 $
-Now, in the centre-of-mass frame, we can concretize
+#block(sticky: true)[Now, in the centre-of-mass frame, we can concretize]
 $
   s^2 & = (p + q)^4 = (p + q)^2 (p' + q')^2 = [(underbrace(p^0 + q^0, 2 |arrow(p)|))^2 - (underbrace(arrow(p) + arrow(q), 0))^2] [(underbrace(p'^0 + q'^0, 2 |arrow(p)'|))^2 - (underbrace(arrow(p)' + arrow(q)', 0))^2] = 16 |arrow(p)|^2 |arrow(p)'|^2, \
   p dot p' thin q dot q' & = (p^0 p'^0 - arrow(p) dot arrow(p)') (q^0 q'^0 - arrow(q) dot arrow(q)') = (|arrow(p)| |arrow(p)'| - |arrow(p)| |arrow(p)'| cos theta) (|arrow(p)| |arrow(p)'| - |arrow(p)| |arrow(p)'| cos theta) \
@@ -324,7 +323,7 @@ Multiplication with $gamma^0$ from the right gives $Pb(x) (-i partial_mu + A_mu)
 
 $A_mu$:
 $ 0 attach(=, t: !) (delta S) / (delta A_rho (y)) = delta / (delta A_rho (y)) integral dd(4, x) (-1/4 F_(mu nu) F^(mu nu) + Pb gamma^mu (i partial_mu + A_mu (x)) Psi). $
-Here one needs to be diligent when varying the first term:
+#block(sticky: true)[Here one needs to be diligent when varying the first term:]
 $ delta / (delta A_rho (y)) (-1/4 F^2) = -1/2 F^(mu nu) delta / (delta A_rho (y)) (2 partial_(\[mu) A_(nu\])) = -F^(mu nu) partial_(\[mu) delta_(nu\])^rho delta^((4)) (x - y), $
 $
   0 attach(=, t: !) (delta S) / (delta A_rho (y)) & = integral dd(4, x) (-F^(mu nu) partial_(\[mu) delta_(nu\])^rho delta^((4)) (x - y) + Pb gamma^mu underbrace((delta A_mu (x)) / (delta A_rho (y)), delta_mu^rho delta^((4)) (x - y)) Psi) \
@@ -371,21 +370,23 @@ $
 $
 $
   T^mu_nu & = -F^(mu rho) partial_nu A_rho + i Pb gamma^mu partial_nu Psi + 1/4 delta^mu_nu F_(alpha beta) F^(alpha beta) - delta^mu_nu underbrace(Pb gamma^rho (i partial_rho + A_rho) Psi, "0, using e.o.m.") \
-  & = #box(stroke: 0.6pt, inset: 4pt, $-F^(mu rho) partial_nu A_rho + 1/4 delta^mu_nu F_(alpha beta) F^(alpha beta) + i Pb gamma^mu partial_nu Psi$).
+  & = #box(stroke: 0.6pt, inset: 4pt, $display(-F^(mu rho) partial_nu A_rho + 1/4 delta^mu_nu F_(alpha beta) F^(alpha beta) + i Pb gamma^mu partial_nu Psi)$).
 $
 
 #task(label: "ii")[Show that $T^mu_nu$ is not gauge invariant.]
 
 Under the local $U(1)$ gauge transformation, we have
 $ Psi(x) --> e^(i alpha(x)) Psi(x), quad A_mu (x) --> A_mu + partial_mu alpha(x). $
-We see immediately that transforming $Psi$ does not change $T^mu_nu$. Under the $A_mu (x)$-transformation, however, we obtain
+With $Pb -> e^(-i alpha(x)) Pb$, the fermionic term of $T^mu_nu$ changes, since the derivative also acts on the phase,
+$ i Pb gamma^mu partial_nu Psi --> i Pb e^(-i alpha(x)) gamma^mu partial_nu (e^(i alpha(x)) Psi) = i Pb gamma^mu partial_nu Psi - (partial_nu alpha(x)) Pb gamma^mu Psi. $
+Under the $A_mu (x)$-transformation, we obtain
 $
   F_(mu nu) = partial_mu A_nu - partial_nu A_mu --> & partial_mu A_nu + partial_mu partial_nu alpha(x) - partial_nu A_mu - partial_nu partial_mu alpha(x) \
   & = F_(mu nu) + underbrace((partial_mu partial_nu - partial_nu partial_mu), 0) alpha(x),
 $
-where the derivatives vanish by Schwarz' theorem since $alpha(x)$ is taken to have continuous second partial derivatives at all points in spacetime. So apparently, only the first term of $T^mu_nu$ changes under a local $U(1)$ gauge transformation,
-$ T^mu_nu --> T^mu_nu - F^(mu rho) partial_nu partial_rho alpha(x) != T^mu_nu, $
-which can therefore not be offset, rendering $T^mu_nu$ gauge variant.
+where the derivatives vanish by Schwarz' theorem since $alpha(x)$ is taken to have continuous second partial derivatives at all points in spacetime. So $F_(mu nu)$ and hence the second term of $T^mu_nu$ are gauge invariant, but $partial_nu A_rho -> partial_nu A_rho + partial_nu partial_rho alpha(x)$ in the first term is not. Altogether, a local $U(1)$ gauge transformation gives
+$ T^mu_nu --> T^mu_nu - F^(mu rho) partial_nu partial_rho alpha(x) - (partial_nu alpha(x)) Pb gamma^mu Psi != T^mu_nu. $
+The two extra terms cannot cancel for arbitrary $alpha(x)$ and field configurations (e.g. the first one is present even for $Psi = 0$), rendering $T^mu_nu$ gauge variant.
 
 #task(label: "c")[
   We may restore gauge invariance by 'improving' the energy-momentum tensor. A conserved current $J^mu_a$ can always be improved with the help of a (non-conserved) antisymmetric tensor, $L^(mu nu)_a = -L^(nu mu)_a$.
@@ -453,7 +454,7 @@ $
   A'_mu (x) & = e^beta A_mu (T^(-1) x) = e^beta A_mu (e^beta x) = A_mu (x) + beta (A_mu (x) + x^nu partial_nu A_mu (x)) + cal(O)(beta^2), \
   Psi'(x) & = e^(3/2 beta) Psi(T^(-1) x) = e^(3/2 beta) Psi(e^beta x) = Psi(x) + beta (3/2 Psi(x) + x^nu partial_nu Psi(x)) + cal(O)(beta^2).
 $
-Therefore, $Delta^A_mu (x) = A_mu (x) + x^nu partial_nu A_mu (x) = A_mu (x) + x^nu Delta^"EMT"_(mu nu)$ and $Delta^Psi = 3/2 Psi(x) + x^nu partial_nu Psi(x) = 3/2 Psi(x) + x^nu Delta^"EMT"_nu$ (EMT: electromagnetic tensor $F^(mu nu)$).
+Therefore, $Delta^A_mu (x) = A_mu (x) + x^nu partial_nu A_mu (x) = A_mu (x) + x^nu Delta^"EMT"_(mu nu)$ and $Delta^Psi = 3/2 Psi(x) + x^nu partial_nu Psi(x) = 3/2 Psi(x) + x^nu Delta^"EMT"_nu$ (EMT: the field variations of the energy-momentum tensor from part b).
 $
   S^mu & = -F^(mu nu) (A_nu + x^rho Delta^"EMT"_(nu rho)) + i Pb gamma^mu (3/2 Psi + x^nu Delta^"EMT"_nu) - x^mu cal(L) \
   & = -F^(mu nu) A_nu + 3/2 i Pb gamma^mu Psi + x^nu (-F^(mu rho) Delta^"EMT"_(rho nu) + i Pb gamma^mu Delta^"EMT"_nu - delta^mu_nu cal(L)) = U^mu + x^nu T^mu_nu.

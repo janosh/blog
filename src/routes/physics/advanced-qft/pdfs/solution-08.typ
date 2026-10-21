@@ -13,7 +13,7 @@
 #let ps = $cancel(p)$
 
 // QED diagram helpers, drawn inline in equations
-#let fd(body, s: 0.75) = box(baseline: 50%, inset: (y: 2pt), canvas(length: s * 1cm, {
+#let fd(body, s: 0.75) = box(baseline: 50% - 0.25em, inset: (x: 3pt, y: 2pt), canvas(length: s * 1cm, {
   import draw: *
   set-style(stroke: 0.7pt)
   body
@@ -21,23 +21,22 @@
 #let lbl(pt, body) = draw.content(pt, text(size: 7pt, body))
 #let hblob(pt, r: 0.22) = draw.circle(pt, radius: r, fill: luma(160))
 #let photon(a, b) = decorations.wave(draw.line(a, b), amplitude: 0.07, segment-length: 0.18)
-#let arrowhead = (end: ">", fill: black, scale: 0.55)
+#let arrowhead = (end: "stealth", fill: black, scale: 0.55)
 // fermion line from a to b with an arrow at its midpoint
-#let fermion(a, b) = {
-  let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
-  draw.line(a, m, mark: arrowhead)
-  draw.line(m, b)
-}
+#let fermion(a, b) = draw.line(a, b, mark: (..arrowhead, pos: 50%, anchor: "center", shorten-to: none))
 #let polar(c, r, a) = (c.at(0) + r * calc.cos(a), c.at(1) + r * calc.sin(a))
-// fermion loop through the vertices at the given angles (in order), arrows at arc midpoints
-#let floop(c, r, angles) = {
+// fermion loop through the vertices at the given angles (in order), drawn as one circle (separate
+// arcs leave notches where they meet) with each head on the chord of length head-len (about the
+// head's drawn length) centred on its arc's midpoint, so it hugs the curve and clears the vertices
+#let floop(c, r, angles, head-len: 0.157) = {
+  draw.circle(c, radius: r)
   let n = angles.len()
   for i in range(n) {
     let a = angles.at(i)
     let b = if i + 1 < n { angles.at(i + 1) } else { angles.at(0) + (if angles.at(1) > angles.at(0) { 360deg } else { -360deg }) }
     let m = (a + b) / 2
-    draw.arc(polar(c, r, a), start: a, stop: m, radius: r, mark: arrowhead)
-    draw.arc(polar(c, r, m), start: m, stop: b, radius: r)
+    let half = (if b > a { 1 } else { -1 }) * head-len / (2 * r) * 1rad
+    draw.line(polar(c, r, m - half), polar(c, r, m + half), mark: arrowhead)
   }
 }
 // photon leg attached to a loop of radius r at angle a
@@ -59,9 +58,9 @@
 
 The superficial degree of divergence $D$ is given by the power of momenta in the highest order, i.e. most divergent, contribution to an amplitude. Every loop yields a momentum integral $integral dd(4, k_i)$ and therefore $d = 4$ powers of momentum. All other powers derive from the propagators of internal lines. To specify these, we recall the QED Feynman rules for propagators
 $
-  "internal fermion line:" quad & #fd({ fermion((-0.9, 0), (0.9, 0)); lbl((0, 0.25), $p$) }) hat(=) (i(ps + m_0))/(p^2 - m_0^2) = (i(ps + m_0))/((ps + m_0)(ps - m_0)) = i/(ps - m_0), \
+  "internal fermion line:" quad & #fd({ fermion((-0.9, 0), (0.9, 0)); lbl((0, 0.34), $p$) }) hat(=) (i(ps + m_0))/(p^2 - m_0^2) = (i(ps + m_0))/((ps + m_0)(ps - m_0)) = i/(ps - m_0), \
   "internal photon line:" quad & #fd({ photon((-0.9, 0), (0.9, 0)); lbl((-1.1, 0), $mu$); lbl((1.1, 0), $nu$); lbl((0, 0.3), $q$) }) hat(=) -(i eta_(mu nu))/q^2, \
-  ("vertex:" quad & #fd({
+  \("vertex:" quad & #fd({
     fermion((-0.8, -0.7), (0, 0))
     fermion((0, 0), (-0.8, 0.7))
     photon((0, 0), (1.1, 0))
@@ -69,7 +68,7 @@ $
     lbl((-1, 0.75), $p_2$)
     lbl((0.55, 0.3), $q$)
     lbl((1.3, 0), $mu$)
-  }) hat(=) -i e gamma^mu delta^((4)) (p_1 - p_2 - q)).
+  }) hat(=) -i e gamma^mu delta^((4)) (p_1 - p_2 - q)\).
 $
 We expect $D$ to be a function of any of the following
 $ D = D(E_f, I_f, E_gamma, I_gamma, V, L), $
@@ -85,7 +84,7 @@ resulting in a superficial degree of divergence of
 $ D = 4L - I_f - 2 I_gamma. $
 We proceed by inserting for the number of loop integrations
 $ L = I_f + I_gamma - (V - 1), $
-which again follows from the Feynman rules as they attribute one momentum integral to each internal line $I = I_f + I_gamma$ while each vertex contributes one $delta^((4))$, one of whom only enforces overall momentum integration. Thus
+which again follows from the Feynman rules as they attribute one momentum integral to each internal line $I = I_f + I_gamma$ while each vertex contributes one $delta^((4))$, one of which only enforces overall momentum conservation. Thus
 $ D = 4(I_f + I_gamma - (V - 1)) - I_f - 2 I_gamma = 4 - 4V + 3 I_f + 2 I_gamma. $
 The number of vertices can also be reexpressed by
 $ V = 2 I_gamma + E_gamma = 1/2 (2 I_f + E_f), $
@@ -94,7 +93,7 @@ $
   D & = 4 - (2 I_gamma + E_gamma) - 3 dot 1/2 (2 I_f + E_f) + 3 I_f + 2 I_gamma \
   & = 4 - E_gamma - 3/2 E_f.
 $
-_Additional note:_ Looking at $cal(L)_"QED" = -1/4 F_(mu nu) F^(mu nu) + overline(psi) (i gamma dot partial - m_0) psi - e A_mu overline(psi) gamma^mu psi$, we see that since $[psi] = 3/2$, $[A_mu] = 1$, QED's coupling has mass-dimension $[e] = 0$. From this, we conclude that QED is renormalizable in 4, i.e. has finitely many divergencies, but at every order in perturbation theory.
+_Additional note:_ Looking at $cal(L)_"QED" = -1/4 F_(mu nu) F^(mu nu) + overline(psi) (i gamma dot partial - m_0) psi - e A_mu overline(psi) gamma^mu psi$, we see that since $[psi] = 3/2$, $[A_mu] = 1$, QED's coupling has mass-dimension $[e] = 0$. From this, we conclude that QED is renormalizable in 4 dimensions, i.e. has finitely many divergencies, but at every order in perturbation theory.
 
 = Problem 8.2 (One-loop structure of QED)
 
@@ -122,7 +121,7 @@ ii) The photon propagator.
   $D = 4 - E_gamma = 2$,
 )
 iii) The electron propagator.
-#amp(fd({ fermion((-1, 0), (0, 0)); fermion((0, 0), (1, 0)); hblob((0, 0)) }), $E_f = 2, E_gamma = 0,$, $D = 4 - 3/2 E_f = 1$)
+#amp(fd({ fermion((-1, 0), (-0.22, 0)); fermion((0.22, 0), (1, 0)); hblob((0, 0)) }), $E_f = 2, E_gamma = 0,$, $D = 4 - 3/2 E_f = 1$)
 iv) The electron-electron-photon vertex.
 #amp(
   fd({
@@ -138,7 +137,7 @@ iv) The electron-electron-photon vertex.
 )
 v) The 1-photon amplitude.
 #amp(fd({ photon((-1, 0), (0, 0)); hblob((0, 0)) }), $E_f = 0, E_gamma = 1,$, $D = 4 - E_gamma = 3$)
-vi) The 3-photon amplitude.
+#block(sticky: true)[vi) The 3-photon amplitude.]
 #amp(
   fd({ photon((0, 0), (1, 0)); photon((0, 0), (-0.55, 0.75)); photon((0, 0), (-0.55, -0.75)); hblob((0, 0)) }),
   $E_f = 0, E_gamma = 3,$,
@@ -179,7 +178,7 @@ where we used $"tr"(gamma^mu gamma^nu) = 4 eta^(mu nu)$ and $"tr"(gamma^mu) = 0$
 #let tri(rev) = fd(s: 1.1, {
   let c = (0, 0)
   let r = 0.9
-  floop(c, r, if rev { (90deg, 210deg, 330deg) } else { (90deg, -30deg, -150deg) })
+  floop(c, r, if rev { (90deg, 210deg, 330deg) } else { (90deg, -30deg, -150deg) }, head-len: 0.143)
   pleg(c, r, 90deg, len: 0.6, label: $mu$)
   pleg(c, r, -30deg, len: 0.6, label: $nu$)
   pleg(c, r, -150deg, len: 0.6, label: $lambda$)
@@ -192,26 +191,28 @@ where we used $"tr"(gamma^mu gamma^nu) = 4 eta^(mu nu)$ and $"tr"(gamma^mu) = 0$
   lbl(polar(c, r + 0.3, 69deg), $p_1$)
   lbl(polar(c, r + 0.3, -51deg), $p_2$)
   lbl(polar(c, r + 0.3, -129deg), $p_3$)
-  let (a1, a2, a3) = if rev { (150deg, -90deg, 30deg) } else { (30deg, -90deg, 150deg) }
-  lbl(polar(c, r + 0.3, a1), $k$)
-  lbl(polar(c, r + 0.25, a2), if rev { $k + p_3$ } else { $k + p_2$ })
-  lbl(polar(c, r + 0.75, a3), $k + p_2 + p_3$)
+  // internal momenta along the fermion flow: on the arcs at 30deg, -90deg and 150deg
+  lbl(polar(c, r + 0.3, 30deg), if rev { $-k$ } else { $k$ })
+  lbl(polar(c, r + 0.3, -90deg), if rev { $-k - p_2$ } else { $k + p_2$ })
+  // the long label hangs off its arc by its bottom-right corner instead of floating far out
+  draw.content(polar(c, r + 0.12, 150deg), text(size: 7pt, if rev { $-k - p_2 - p_3$ } else { $k + p_2 + p_3$ }), anchor: "south-east")
 })
 The three-point amplitude at one-loop consists of the two diagrams
 $
   i Gamma^((3) mu nu lambda)|_"1-loop" = #tri(false) + #tri(true)
 $
 $
-  & = -(-i e)^3 integral (dd(4, k))/(2 pi)^4 {"tr"[gamma^mu S_F (k) gamma^nu S_F (k + p_2) gamma^lambda S_F (k + p_2 + p_3)] \
+  & = -(-i e)^3 i^3 integral (dd(4, k))/(2 pi)^4 {"tr"[gamma^mu S_F (k + p_2 + p_3) gamma^lambda S_F (k + p_2) gamma^nu S_F (k)] \
   & #h(8em) + "tr"[gamma^mu S_F (-k) gamma^nu S_F (-k - p_2) gamma^lambda S_F (-k - p_2 - p_3)]},
 $
-where $S_F (k) := 1/(ks - m) = (ks + m)/(k^2 - m^2)$. To show that this vanishes, we use $gamma^mu$'s and $S_F$'s behavior under charge conjugation,
-$ Cop^dagger gamma^mu Cop = (gamma^mu)^T, quad Cop^dagger S_F (k) Cop = -S_F (-k), $
-and the cyclicity of the trace (to send the last $Cop^dagger$ to the front). Thus
+where $S_F (k) := 1/(ks - m) = (ks + m)/(k^2 - m^2)$, the overall minus sign stems from the fermion loop, and each trace runs against the fermion flow starting at the vertex $mu$. Hence the $gamma$-matrices appear in opposite cyclic order in the two diagrams. To show that the sum vanishes, we use the charge-conjugation matrix $C$ acting on spinor indices, which satisfies
+$ C gamma^mu C^(-1) = -(gamma^mu)^T quad ==> quad C S_F (k) C^(-1) = (-(ks)^T + m)/(k^2 - m^2) = S_F^T (-k), $
+together with $"tr"(A^T) = "tr"(A)$ and $A^T B^T = (B A)^T$. Inserting $C^(-1) C = bb(1)$ between all factors of the second trace, we find
 $
-  & "tr"\[gamma^mu underbrace(Cop Cop^dagger, "id") S_F (-k) Cop Cop^dagger gamma^nu Cop Cop^dagger S_F (-k - p_2) Cop Cop^dagger gamma^lambda Cop Cop^dagger S_F (-k - p_2 - p_3) Cop Cop^dagger\] \
-  & = "tr"[(gamma^mu)^T (-S_F (k)) (gamma^nu)^T (-S_F (k + p_2)) (gamma^lambda)^T (-S_F (k + p_2 + p_3))] \
-  & = -"tr"[gamma^mu S_F (k) gamma^nu S_F (k + p_2) gamma^lambda S_F (k + p_2 + p_3)].
+  & "tr"[gamma^mu S_F (-k) gamma^nu S_F (-k - p_2) gamma^lambda S_F (-k - p_2 - p_3)] \
+  & = "tr"[C gamma^mu C^(-1) C S_F (-k) C^(-1) C gamma^nu C^(-1) C S_F (-k - p_2) C^(-1) C gamma^lambda C^(-1) C S_F (-k - p_2 - p_3) C^(-1)] \
+  & = "tr"[(-gamma^mu)^T S_F^T (k) (-gamma^nu)^T S_F^T (k + p_2) (-gamma^lambda)^T S_F^T (k + p_2 + p_3)] \
+  & = -"tr"[(S_F (k + p_2 + p_3) gamma^lambda S_F (k + p_2) gamma^nu S_F (k) gamma^mu)^T] = -"tr"[gamma^mu S_F (k + p_2 + p_3) gamma^lambda S_F (k + p_2) gamma^nu S_F (k)].
 $
 Reinserting into $i Gamma^((3))|_"1-loop"$ yields immediately $i Gamma^((3))|_"1-loop" = 0$.
 
@@ -228,7 +229,7 @@ We turn to the general case of all diagrams contributing to a photon $n$-point f
   draw.line(polar(c, r + 0.15, -195deg), polar(c, r + 0.45, -212deg), stroke: (dash: "dotted"))
 })
 $ #nloop(true) = - #nloop(false). $
-Since an $n$-point photon function receives contributions from $(n - 1)!$, and $n!$ is even for $n > 2$ (the case $n = 1$, i.e. the one-loop diagram #fd(s: 0.6, { photon((-1, 0), (0, 0)); draw.circle((0.3, 0), radius: 0.3) }), we already showed to be vanishing in the beginning) we can always arrange all contributing diagrams in pairs of two, where for the special case of $n$ odd, we may partner each diagram with its oppositely running counterpart in order to let each pair of our partition vanish individually.
+Since an $n$-point photon function receives contributions from $(n - 1)!$ diagrams, and $(n - 1)!$ is even for $n > 2$ (the case $n = 1$, i.e. the one-loop diagram #fd(s: 0.6, { photon((-1, 0), (0, 0)); draw.circle((0.3, 0), radius: 0.3) }), we already showed to be vanishing in the beginning) we can always arrange all contributing diagrams in pairs of two, where for the special case of $n$ odd, we may partner each diagram with its oppositely running counterpart in order to let each pair of our partition vanish individually.
 
 #task(label: "c")[
   The photon four-point amplitude is a sum of six diagrams. Show explicitly that the potential logarithmic divergences of these diagrams cancel.

@@ -17,13 +17,14 @@ Group: algebraic structure $(G, chevron.l dot, dot chevron.r)$ consisting of
 + Closure: $forall a, b in G: chevron.l a, b chevron.r in G$
 + Associativity: $forall a, b, c in G: chevron.l chevron.l a, b chevron.r, c chevron.r = chevron.l a, chevron.l b, c chevron.r chevron.r$
 + Identity: $exists! e in G thin forall a in G: chevron.l e, a chevron.r = a$
-+ Inverse: $exists! a^(-1) in G thin forall a in G: chevron.l a^(-1), a chevron.r = e$
++ Inverse: $forall a in G thin exists! a^(-1) in G: chevron.l a^(-1), a chevron.r = e$
 
 From now on, the group operation between two elements of a group is implicit, i.e. $chevron.l a, b chevron.r -> a b$. We prove that left- and right-identity and inverse are equal and their uniqueness:
 $
   a^(-1) a = e & ==> a^(-1) (a a^(-1)) = underbrace((a^(-1) a), e) a^(-1) = e a^(-1) = a^(-1) & ==> a a^(-1) = e quad & "(right inverse)", \
   a a^(-1) = e & ==> a e = a (a^(-1) a) = underbrace((a a^(-1)), e) a = e a & ==> a e = a attach(=, t: !) e a quad & "(right identity)",
 $
+In the first line, the last implication multiplies from the left by a left-inverse $h$ of $a^(-1)$ ($h a^(-1) = e$): $a a^(-1) = h a^(-1) (a a^(-1)) = h a^(-1) = e$.
 $
   "assume" exists e, e' in G: e a = a, e' a = a thin forall a in G & ==> e = e e' = e' & ==> e = e' quad & "(identity unique)", \
   "assume" exists a^(-1), a'' in G: a^(-1) a = e, a'' a = e thin forall a in G & ==> a^(-1) a = e = a'' a & ==> a^(-1) = a'' quad & "(inverse unique)".
@@ -38,25 +39,27 @@ $ forall z_1, z_2 in ZZ: quad [z_1 + z_2] = [z_1] + [z_2]. $
 
 #task(label: "c")[What is a subgroup? Show that the rotations form a subgroup $ZZ_n subset D_n$ of the dihedral group $D_n$.]
 
-Given two groups $(G, dot)$, $(H, dot)$, $(G, dot)$ is a subgroup of $(H, dot)$ if $forall g in G$: $g in H$.
+Given a group $(H, dot)$, a subset $G subset H$ is a subgroup if $(G, dot)$ is itself a group under the operation of $H$, i.e. $G$ contains $e$ and is closed under multiplication and inversion.
 $ D_n = {R_0, R_1, ..., R_(n-1), S_0, S_1, ..., S_(n-1)}, $
 the group of symmetries of a regular $n$-gon,
-$ ZZ_n = D_n without {S_0, S_1, ..., S_(n-1)} subset D_n. $
+$ ZZ_n = D_n without {S_0, S_1, ..., S_(n-1)} = {R_0, ..., R_(n-1)} subset D_n $
+is a subgroup: it contains $e = R_0$, is closed since $R_i R_j = R_(i + j mod n)$, and contains the inverses $R_i^(-1) = R_(n - i mod n)$.
 
 #task(label: "d")[What are conjugacy classes? Determine all conjugacy classes of $D_4$ and $D_5$. What about general $D_n$?]
 
 Conjugacy class:
 $ C_g = [g] = {g' in G | exists tilde(g) in G: tilde(g) g tilde(g)^(-1) = g'}, $
 $
-  D_4 & = {R_0, R_1, R_2, R_3, S_0, S_1, S_2, S_3}, \
-  [R_0] & = {R_0, R_1, R_2, R_3, S_0, S_1, S_2, S_3}.
+  D_4 & = {R_0, R_1, R_2, R_3, S_0, S_1, S_2, S_3}: quad {R_0}, quad {R_2}, quad {R_1, R_3}, quad {S_0, S_2}, quad {S_1, S_3}, \
+  D_5 & = {R_0, ..., R_4, S_0, ..., S_4}: quad {R_0}, quad {R_1, R_4}, quad {R_2, R_3}, quad {S_0, S_1, S_2, S_3, S_4}.
 $
+In general, conjugation by a rotation leaves rotations invariant and shifts reflections by two, $R_j S_i R_j^(-1) = S_(i + 2j)$, while conjugation by a reflection inverts rotations, $S_j R_i S_j^(-1) = R_(-i)$. Hence the classes of $D_n$ are ${R_0}$ and the pairs ${R_i, R_(-i)}$, plus for odd $n$ a single class of all reflections, and for even $n$ the additional class ${R_(n\/2)}$ and two classes of reflections, ${S_0, S_2, ...}$ and ${S_1, S_3, ...}$.
 
 = Exercise 2 (Finite groups)
 
 #task(label: "a")[Let $G$ be a finite group with a prime number of elements. What can you say about $G$?]
 
-By Lagrange's theorem, $G$ can only have the two trivial subgroups ${e}$ and $G$. Since we can always construct orbits $Gamma_g$ for all elements $g in G$, which by the closure axiom are subgroups of $G$, we have $Gamma_e = {e}$ or $Gamma_g = G$. Since $Gamma_g$ is isomorphic to $ZZ_(|G|)$, $Gamma_g tilde.equiv ZZ_(|G|)$, we have that $G$ is isomorphic to $ZZ_(|G|)$, $G tilde.equiv ZZ_(|G|)$.
+By Lagrange's theorem, $G$ can only have the two trivial subgroups ${e}$ and $G$. Since we can always construct orbits $Gamma_g$ for all elements $g in G$, which by the closure axiom are subgroups of $G$, we have $Gamma_e = {e}$ and $Gamma_g = G$ for all $g != e$. Since $Gamma_g$ is isomorphic to $ZZ_(|G|)$, $Gamma_g tilde.equiv ZZ_(|G|)$, we have that $G$ is isomorphic to $ZZ_(|G|)$, $G tilde.equiv ZZ_(|G|)$.
 
 #task(label: "b")[Write the multiplication table of $ZZ_3$ and the respective embedding $ZZ_3 arrow.r.hook S_3$ into the symmetric group.]
 
@@ -89,7 +92,7 @@ By Lagrange's theorem, $G$ can only have the two trivial subgroups ${e}$ and $G$
 
 $ pi = (1 thin 3 thin 5 thin 4 thin 2)(6) $
 
-#task(label: "b")[What is the order of $S_3$? How many conjugacy classes does $S_3$ have? Determine their sizes, and give a representation of each one.]
+#task(label: "b")[What is the order of $S_3$? How many conjugacy classes does $S_3$ have? Determine their sizes, and give a representative of each one.]
 
 $|S_3| = 3! = 6$. $S_3$ has $p(3) = 3$ conjugacy classes, where $p(n)$ is the number of partitions of $n$. Conjugacy class sizes can be calculated using
 $ |C_((k_1, ..., k_n))| = n! / (product_i i^(k_i) k_i !), $
@@ -139,11 +142,11 @@ by definition of $[G, G]$.
 #task(label: "b")[Show that it is a normal subgroup $[G, G] lt.closed G$.]
 
 $ [G, G] lt.closed G "is a normal subgroup" quad <==> quad forall g in G: g [G, G] g^(-1) = [G, G]. $
-We prove the above equality by showing that each is a subgroup of the other.
+We prove the above equality by showing that each is a subset of the other.
 
 $g [G, G] g^(-1) subset [G, G]$: $forall g in G$, $[k, l] in [G, G]$, we have
 $ [k, l]^(-1) g [k, l] g^(-1) = [[k, l], g^(-1)] in [G, G]. $
-From this it follows, since $[G, G] subset G$ is a subgroup fulfilling closure w.r.t. the group action, that
+From this it follows, since $[G, G] subset G$ is a subgroup fulfilling closure w.r.t. the group operation, that
 $ [k, l][k, l]^(-1) g [k, l] g^(-1) = g [k, l] g^(-1) in [G, G]. $
 
 $g [G, G] g^(-1) supset [G, G]$: $forall [k, l] in [G, G]$ $exists m, n in G$: $g m g^(-1) = k and g n g^(-1) = l$, where we used that conjugation is a homomorphism on $G$

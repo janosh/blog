@@ -3,7 +3,7 @@
 #show: notes.with(
   title: [General Relativity -- Exercise Sheet 6],
   subtitle: [Exercise sheet 6, General Relativity, Prof. Björn Schäfer],
-  date: [Solutions by Janosh Riebesell, 13.07.2015],
+  date: [Solutions by Janosh Riebesell, 22.05.2015],
 )
 
 = Problem 1 (Density evolution) [15 points]
@@ -27,7 +27,9 @@ $
   & = -(4 pi G)/3 rho' (1 + (3 p')/(c^2 rho')) = -(4 pi G)/3 rho' (1 + 3 w').
 $
 
-*c)* Taking the derivative w.r.t. time of the first Friedmann eq., we get
+#task(label: "c")[Find a continuity equation ($dot(rho) = dots$).]
+
+Taking the derivative w.r.t. time of the first Friedmann eq., we get
 $ (2 dot(a) dot.double(a))/a^2 - (2 dot(a)^3)/a^3 = (8 pi G)/3 dot(rho) + (2 k c^2 dot(a))/a^3 quad <==> quad dot.double(a)/a - dot(a)^2/a^2 = (4 pi G)/3 a/dot(a) dot(rho) + (k c^2)/a^2. $
 The left side is the difference of the two Friedmann equations, i.e.
 $ (4 pi G)/3 a/dot(a) dot(rho) + (k c^2)/a^2 = -(4 pi G)/3 (rho + 3 p/c^2) + (c^2 Lambda)/3 - (8 pi G)/3 rho - (c^2 Lambda)/3 + (k c^2)/a^2. $
@@ -68,7 +70,7 @@ Radiation, on the other hand, has a faster $a^(-4)$-fall-off since its density a
 The first Friedmann equation reads
 $ H^2 = 8/3 pi G rho - (k c^2)/a^2. $
 Thus for $k = 0$,
-$ rho'_"crit" = (3 H^2)/(8 pi G) approx 10^(-26) "kg"/"m"^3 quad "for" quad H_0 = 68 "km"/("s Mpc"). $
+$ rho_"crit" = (3 H^2)/(8 pi G) approx 8.7 dot 10^(-27) "kg"/"m"^3 quad "for" quad H_0 = 68 "km"/("s Mpc"). $
 
 #task(label: "b")[
   Now we define the relative matter contribution $Omega$,
@@ -104,7 +106,7 @@ $
   using $w_m = 0$ and $w_Lambda = -1$. Integrate from $a = 0$ to $a = a_0 = 1$ in order to find out the age of the Universe in the following cases:
   - $Omega_(0,Lambda) = 0.7$, $Omega_(0,m) = 0.3$,
   - $Omega_(0,Lambda) = 0$, $Omega_(0,m) = 1$.
-  Given that the oldest globular clusters are about 13.6 Gyr old, what does that say about the two toy models?
+  Given that the oldest globular clusters are about 13 Gyr old, what does that say about the two toy models?
 ]
 
 $ H^2 (a) = dot(a)^2/a^2 = 1/a^2 ((dif a)/(dif t))^2 = H_0^2 sum_i Omega_(0,i) a^(-3(1 + w_i)), $
@@ -114,11 +116,11 @@ Reinsertion gives
 $ dif t = (dif a)/(a H_0) (Omega_(0,Lambda) + (1 - Omega_(0,Lambda))/a^3)^(-1/2). $
 Integrating,
 $
-  t_0 & = integral_0^(t_0) dd(t) = integral_0^(a_0 = 1) (dif a)/(a H_0) (Omega_(0,Lambda) + (1 - Omega_(0,Lambda))/a^3)^(-1/2) \
+  t_0 & = integral_0^(t_0) dif t = integral_0^(a_0 = 1) (dif a)/(a H_0) (Omega_(0,Lambda) + (1 - Omega_(0,Lambda))/a^3)^(-1/2) \
   & = 1/H_0 integral_0^1 (dif a)/a (0.7 + 0.3/a^3)^(-1/2) = 0.9641 1/H_0 & "for" Omega_(0,Lambda) = 0.7, \
   & = 1/H_0 integral_0^1 (dif a)/a (1/a^3)^(-1/2) = 1/H_0 integral_0^1 dd(a) sqrt(a) = 1/H_0 lr(2/3 a^(3/2) |)_0^1 = 2/(3 H_0) & "for" Omega_(0,Lambda) = 0.
 $
-For $Omega_(0,Lambda) = 0.7$, we get an age for the universe of 13.1 Gyr. For $Omega_(0,Lambda) = 0$, this number reduces to 9 Gyr. Given what we know about the age of our Universe, $Omega_(0,Lambda) = 0.7$ is a much more realistic choice than $Omega_(0,Lambda) = 0$.
+With $1 \/ H_0 approx 14.4 "Gyr"$, we get an age for the universe of 13.9 Gyr for $Omega_(0,Lambda) = 0.7$. For $Omega_(0,Lambda) = 0$, this number reduces to 9.6 Gyr, younger than the oldest globular clusters. Only $Omega_(0,Lambda) = 0.7$ leaves room for 13 Gyr old globular clusters, so it is a much more realistic choice than $Omega_(0,Lambda) = 0$.
 
 = Problem 3 (Distance measurements) [10 points]
 
@@ -130,14 +132,14 @@ For $Omega_(0,Lambda) = 0.7$, we get an age for the universe of 13.1 Gyr. For $O
 #task(label: "a")[Assume $Omega = Omega_m = 1$. What does $H(a') = H_0 E(a')$ look like now? Solve the integral analytically, and rename $c/H_0 = chi_H$.]
 
 For $Omega = Omega_m = 1$, $H(a)$ takes the form
-$ H(a') = H_0 E(a') = H_0 a'^(-3). $
+$ H(a') = H_0 E(a') = H_0 a'^(-3\/2). $
 With this, the comoving distance becomes
-$ chi(a) = c integral_a^1 (dif a')/(a'^2 H_0 a'^(-3)) = c/H_0 integral_a^1 a' dif a' = chi_H 1/2 (1 - a^2). $
+$ chi(a) = c integral_a^1 (dif a')/(a'^2 H_0 a'^(-3\/2)) = c/H_0 integral_a^1 a'^(-1\/2) dif a' = 2 chi_H (1 - sqrt(a)). $
 
 #task(label: "b")[
-  The transverse comoving distance $d_k$ is defined as
+  The transverse comoving distance $d_M$ is defined as
   $
-    d_k = cases(
+    d_M = cases(
       chi_H \/ sqrt(Omega_k) sinh(sqrt(Omega_k) chi(a)/chi_H) & "if" k > 0,
       chi(a) & "if" k = 0,
       chi_H \/ sqrt(-Omega_k) sin(sqrt(-Omega_k) chi(a)/chi_H) & "if" k < 0.
@@ -154,7 +156,7 @@ Because it has to account for the fact that spacetime is curved for $k != 0$.
   and therefore $d_L = chi(a) \/ a$. Give an argument why $L(chi) = L a^2$!
 ]
 
-The comoving luminosity $L(chi)$ increases quadratically with scale.
+Each photon's energy is redshifted by a factor $a$ on its way to us, and cosmological time dilation reduces the rate at which photons arrive by another factor $a$. Hence the received luminosity is $L(chi) = L a^2$.
 
 #task(label: "d")[
   The angular diameter distance $d_A$ of a structure that appears under the angle $alpha$ and has spatial extension $l_0$ is defined as
@@ -162,11 +164,11 @@ The comoving luminosity $L(chi)$ increases quadratically with scale.
   where $l_0$ is also stretched along with the cosmic expansion, such that the comoving size is $l(a) = l_0 \/ a$, i.e. $alpha = l_0/(a chi(a))$, and thus $d_A = a chi$. Argue why $l(a) = l_0 \/ a$!
 ]
 
-The spatial extension decreases linearly with scale.
+The structure has the fixed physical size $l_0$ at emission, when the scale factor was $a$. Comoving lengths are physical lengths divided by the scale factor, so its comoving size is $l(a) = l_0 \/ a$.
 
 = Problem 4 (Extra: Redshift galore) [5 points]
 
-#task[The cosmological redshift $z$ i.t.o. the scale factor is $z = 1/a - 1$. How can one distinguish between redshift, e.g. in a far-away galaxy, from peculiar motion (rel. Doppler effect) $z_m$ and redshift coming from the cosmic expansion $z_c$?]
+#task[The cosmological redshift $z$ i.t.o. the scale factor is $z = 1/a - 1$. How can one distinguish between redshift, e.g. in a far-away galaxy, from peculiar motion (rel. Doppler effect) $z_"pec"$ and redshift coming from the cosmic expansion $z_c$?]
 
 If the distance $d$ to the redshifted object, say a galaxy, is known, the cosmological redshift can be calculated using Hubble's law, i.e. $z_c = (H_0 d)/c$.
 

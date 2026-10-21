@@ -17,14 +17,13 @@
   body
 }))
 #let ph(a, b) = decorations.wave(draw.line(a, b), amplitude: 0.13, segment-length: 0.3)
-// fermion line with an arrow in the middle
-#let fe(a, b) = {
-  let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
-  draw.line(a, m, mark: (end: ">", fill: black, scale: 0.6))
-  draw.line(m, b)
-}
+// fermion line with its arrowhead centred on the midpoint (tip half a head length past it), so
+// it stays clear of blobs and counterterm insertions at either end
+#let fe(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.6, pos: 50%, anchor: "center", shorten-to: none))
 #let hatch = tiling(size: (3pt, 3pt), line(start: (0%, 100%), end: (100%, 0%), stroke: 0.4pt))
 #let blob(pt, r: 0.32, label: none) = {
+  // white underlay: the hatching alone is see-through and lets the lines ending at pt show inside
+  draw.circle(pt, radius: r, fill: white, stroke: none)
   draw.circle(pt, radius: r, fill: if label == none { hatch } else { white })
   if label != none { draw.content(pt, text(size: 6pt, label)) }
 }
@@ -37,7 +36,7 @@
   cross(pt, d: r * 0.7)
 }
 #let mom(a, b, label, dy: 0.38, dx: 0) = {
-  draw.line(a, b, mark: (end: ">", fill: black, scale: 0.5), stroke: 0.45pt)
+  draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
   draw.content(((a.at(0) + b.at(0)) / 2 + dx, (a.at(1) + b.at(1)) / 2 + dy), text(size: 7pt, label))
 }
 #let lab(pt, body) = draw.content(pt, text(size: 7pt, body))
@@ -65,14 +64,15 @@
     // incoming external momentum arrow beside the photon leg
     let n = if ang == 90deg { (0.3, 0) } else { (0.15 * calc.cos(ang) / calc.abs(calc.cos(ang)), 0.26) }
     let at(t) = ((r + t) * calc.cos(ang) + n.at(0), (r + t) * calc.sin(ang) + n.at(1))
-    draw.line(at(0.95), at(0.4), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.45pt)
+    draw.line(at(0.95), at(0.4), mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
   }
   for (i, ang) in (150deg, 30deg, 270deg).enumerate() {
     let p = (r * calc.cos(ang), r * calc.sin(ang))
     let t = (dir * calc.sin(ang) * 0.08, -dir * calc.cos(ang) * 0.08)
-    draw.line((p.at(0) - t.at(0), p.at(1) - t.at(1)), (p.at(0) + t.at(0), p.at(1) + t.at(1)), mark: (end: ">", fill: black, scale: 0.6))
-    let lp = (1.55 * r * calc.cos(ang), 1.45 * r * calc.sin(ang))
-    lab(lp, labels.at(i))
+    draw.line((p.at(0) - t.at(0), p.at(1) - t.at(1)), (p.at(0) + t.at(0), p.at(1) + t.at(1)), mark: (end: "stealth", fill: black, scale: 0.6))
+    // anchor each label on the side facing the loop so long momenta grow away from it
+    let anchor = if ang == 150deg { "east" } else if ang == 30deg { "west" } else { "north" }
+    draw.content((1.22 * r * calc.cos(ang), 1.22 * r * calc.sin(ang)), text(size: 7pt, labels.at(i)), anchor: anchor, padding: 1pt)
   }
 }, length: 0.55cm)
 
@@ -90,7 +90,8 @@
 #let tadpole-prop = fd({
   draw.line((0, 0), (3, 0))
   draw.circle((1.5, 0.55), radius: 0.55)
-  draw.line((1.45, 1.1), (1.55, 1.1), mark: (end: ">", fill: black, scale: 0.5))
+  // heads on loops span a chord of the circle centered on its apex, so they hug the curve
+  draw.line((1.356, 1.081), (1.644, 1.081), mark: (end: "stealth", fill: black, scale: 0.5))
   lab((1.5, 0.55), $k$)
   mom((0.2, 0.35), (0.7, 0.35), $p$)
   mom((2.3, 0.35), (2.8, 0.35), $p$)
@@ -104,12 +105,13 @@
   if labels {
     // momentum arrows: p_1, p_2 incoming, p_3, p_4 outgoing
     for (a, b) in (((-0.85, -0.85), (-0.55, -0.55)), ((0.85, -0.85), (0.55, -0.55)), ((-0.55, 0.55), (-0.85, 0.85)), ((0.55, 0.55), (0.85, 0.85))) {
-      draw.line(a, b, mark: (end: ">", fill: black, scale: 0.5))
+      draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.5))
     }
-    lab((-1.2, -0.75), $p_1$)
-    lab((1.2, -0.75), $p_2$)
-    lab((-1.2, 0.75), $p_3$)
-    lab((1.2, 0.75), $p_4$)
+    // labels sit clear of the leg ends and the outgoing arrowheads
+    lab((-1.35, -0.75), $p_1$)
+    lab((1.35, -0.75), $p_2$)
+    lab((-1.35, 0.75), $p_3$)
+    lab((1.35, 0.75), $p_4$)
   }
 })
 // one-loop "fish" diagrams in the s-, t- and u-channel
@@ -138,12 +140,12 @@
 #task(label: "a")[Renormalization of the scalar propagator #sprop(kind: "blob") $= i/(p^2 - m^2 - M^2 (p^2))$ up to one-loop order.]
 
 Renormalization condition:
-$ #sprop(kind: "blob") |_(p^2 = m^2) = i/(p^2 - m^2). $
+$ lr(#sprop(kind: "blob") |)_(p^2 = m^2) = i/(p^2 - m^2). $
 This requirement is equivalent to
-$ "i)" M^2 (p^2)|_(p^2 = m^2) = 0, #h(4em) "ii)" dif/(dif p^2) M^2 (p^2)|_(p^2 = m^2) = 0. $
+$ "i)" M^2 (p^2)|_(p^2 = m^2) = 0, #h(4em) "ii)" lr(dif/(dif p^2) M^2 (p^2) |)_(p^2 = m^2) = 0. $
 At one-loop order, #sprop(kind: "blob") receives contributions from
 $
-  #sprop(kind: "blob") |_"1-loop" & = #sprop() + #tadpole-prop + #sprop(kind: "cross") \
+  lr(#sprop(kind: "blob") |)_"1-loop" & = #sprop() + #tadpole-prop + #sprop(kind: "cross") \
   & = i/(p^2 - m^2) + (-i lambda)/underbrace(2, "symmetry factor") integral (dd(4, k))/(2 pi)^4 i/(k^2 - m^2) + i (p^2 delta_Z - delta_m).
 $
 This follows from the Feynman rules obtained by splitting up the $lambda phi^4$ theory Lagrangian like so
@@ -152,10 +154,10 @@ $
   & = 1/2 (partial phi)^2 - 1/2 m^2 phi^2 - lambda/4! phi^4 + 1/2 delta_Z (partial phi)^2 - 1/2 delta_m phi^2 - delta_lambda/4! phi^4,
 $
 where $phi = Z^(-1\/2) phi_0$, $delta_Z = Z - 1$, $delta_m = Z m_0^2 - m^2$, $delta_lambda = Z^2 lambda_0 - lambda$. We know that
-$ -i M^2 (p^2)|_"1-loop" = #fd({ draw.line((0, 0), (2.4, 0)); blob((1.2, 0), r: 0.42, label: [1PI]) }) |_"1-loop" = #tadpole-prop + #sprop(kind: "cross"), $
+$ -i M^2 (p^2)|_"1-loop" = lr(#fd({ draw.line((0, 0), (2.4, 0)); blob((1.2, 0), r: 0.42, label: [1PI]) }) |)_"1-loop" = #tadpole-prop + #sprop(kind: "cross"), $
 thus i) and ii) imply
 $
-  dif/(dif p^2) M^2 (p^2)|_(p^2 = m^2) & = -delta_Z = 0, \
+  lr(dif/(dif p^2) M^2 (p^2) |)_(p^2 = m^2) & = -delta_Z = 0, \
   M^2 (p^2)|_(p^2 = m^2) & = lambda/2 integral (dd(4, k))/(2 pi)^4 i/(k^2 - m^2) + delta_m = 0.
 $
 Thus to complete the renormalization of the propagator of $lambda phi^4$ theory at one-loop order, we simply need to calculate
@@ -165,10 +167,10 @@ $
 where $integral dd(Omega_d) = (2 pi^(d\/2))/Gamma(d/2)$. We substitute $x = m^2/(k_E^2 + m^2)$, $dif x = -(2 m^2 k_E)/(k_E^2 + m^2)^2 dif k_E$, $k_E = m (1/x - 1)^(1\/2)$:
 $
   delta_m & = -(2 pi^(d\/2) lambda)/(2 (2 pi)^d Gamma(d/2)) integral (-(k_E^2 + m^2)^2/(2 m^2 k_E) dif x) k_E^(d-1)/(k_E^2 + m^2) \
-  & = lambda/(2 (4 pi)^(d\/2) Gamma(d/2)) integral dd(x) 1/x k_E^(d-2) = (m^(d-2) lambda)/(2 (4 pi)^(d\/2) Gamma(d/2)) integral dd(x) underbrace(1/x (1/x - 1)^(d/2 - 1), x^(-d\/2) (1 - x)^(d/2 - 1)) \
-  & = (m^(d-2) lambda)/(2 (4 pi)^(d\/2) Gamma(d/2)) (Gamma(1 - d/2) Gamma(d/2))/Gamma(1 - d/2 + d/2) = (lambda m^(d-2))/(2 (4 pi)^(d\/2)) underbrace(Gamma(1 - d/2), Gamma(2 - d\/2)/(1 - d\/2)) \
-  & = (lambda m^(2 - epsilon))/(2 (4 pi)^(2 - epsilon\/2)) Gamma(epsilon/2)/(-(1 - epsilon/2)) = -(lambda m^(2 - epsilon))/(2 (4 pi)^(2 - epsilon\/2)) (1 + epsilon/2 + cal(O)(epsilon^2)) (2/epsilon - gamma + cal(O)(epsilon)) \
-  & stretch(->)^(epsilon -> 0) -(m^2 lambda)/(2 (4 pi)^2) (2/epsilon - gamma + 1) = -(m^2 lambda)/(32 pi^2) (2/epsilon - gamma + 1).
+  & = -lambda/(2 (4 pi)^(d\/2) Gamma(d/2)) integral_0^1 dd(x) 1/x k_E^(d-2) = -(m^(d-2) lambda)/(2 (4 pi)^(d\/2) Gamma(d/2)) integral_0^1 dd(x) underbrace(1/x (1/x - 1)^(d/2 - 1), x^(-d\/2) (1 - x)^(d/2 - 1)) \
+  & = -(m^(d-2) lambda)/(2 (4 pi)^(d\/2) Gamma(d/2)) (Gamma(1 - d/2) Gamma(d/2))/Gamma(1 - d/2 + d/2) = -(lambda m^(d-2))/(2 (4 pi)^(d\/2)) underbrace(Gamma(1 - d/2), Gamma(2 - d\/2)/(1 - d\/2)) \
+  & = -(lambda m^(2 - epsilon))/(2 (4 pi)^(2 - epsilon\/2)) Gamma(epsilon/2)/(-(1 - epsilon/2)) = (lambda m^(2 - epsilon))/(2 (4 pi)^(2 - epsilon\/2)) (1 + epsilon/2 + cal(O)(epsilon^2)) (2/epsilon - gamma + cal(O)(epsilon)) \
+  & stretch(->)^(epsilon -> 0) (m^2 lambda)/(2 (4 pi)^2) (2/epsilon - gamma + 1) = (m^2 lambda)/(32 pi^2) (2/epsilon - gamma + 1).
 $
 In the end, we found $M^2 (p^2) = 0 thick forall p$, at least to one-loop order. This is a surprising result and a specialty of $phi^4$ theory in $d = 4$ dimensions.
 
@@ -179,15 +181,15 @@ $
   & = -i lambda + (-i lambda)^2 (i V(s) + i V(t) + i V(u)) - i delta_lambda.
 $
 Our renormalization condition is
-$ i cal(M)(p_1 p_2 -> p_3 p_4)|_(s = 4 m^2, t = u = 0) = #four-point(kind: "blob") |_(s = 4 m^2, t = u = 0) = -i lambda. $
+$ i cal(M)(p_1 p_2 -> p_3 p_4)|_(s = 4 m^2, t = u = 0) = lr(#four-point(kind: "blob") |)_(s = 4 m^2, t = u = 0) = -i lambda. $
 This amounts to $delta_lambda = (-i lambda)^2 (V(4 m^2) + 2 V(0))$, so all we need to do here is calculate $V(p^2)$, whose structure is irrespective of whether the diagram is $s$-, $t$- or $u$-channel.
 $
   #fd({
     draw.circle((0, 0), radius: 0.7)
     fe((-1.1, -1.3), (0, -0.7)); fe((1.1, -1.3), (0, -0.7))
     fe((0, 0.7), (-1.1, 1.3)); fe((0, 0.7), (1.1, 1.3))
-    draw.line((-0.7, 0.05), (-0.7, -0.05), mark: (end: ">", fill: black, scale: 0.5))
-    draw.line((0.7, -0.05), (0.7, 0.05), mark: (end: ">", fill: black, scale: 0.5))
+    draw.line((-0.685, 0.144), (-0.685, -0.144), mark: (end: "stealth", fill: black, scale: 0.5))
+    draw.line((0.685, -0.144), (0.685, 0.144), mark: (end: "stealth", fill: black, scale: 0.5))
     lab((-1.0, 0), $k$); lab((1.5, 0), $p + k$)
     mom((0, -1.75), (0, -1.15), $p$, dx: 0.25, dy: 0)
   }) & = 1/2 (-i lambda)^2 integral (dd(d, k))/(2 pi)^d i/(k^2 - m^2) i/((p + k)^2 - m^2) = (-i lambda)^2 i V(p^2), \
@@ -195,23 +197,24 @@ $
 $
 $
   x ((p + k)^2 - m^2) + (1 - x)(k^2 - m^2) & = x p^2 + 2 x p k + x (k^2 - m^2) + k^2 - m^2 - x (k^2 - m^2) \
-  & = k^2 + 2 x p k + x^2 p^2 - x^2 p^2 + x p^2 - m^2 = (underbrace(k + x p, l))^2 + underbrace(x (1 - x) p^2 - m^2, Delta^2),
+  & = k^2 + 2 x p k + x^2 p^2 - x^2 p^2 + x p^2 - m^2 = (underbrace(k + x p, l))^2 + underbrace(x (1 - x) p^2 - m^2, -Delta),
 $
 $
-  V(p^2) & = i/2 integral_0^1 dd(x) integral (dd(d, l))/(2 pi)^d 1/(l^2 + Delta^2)^2 = -1/2 integral_0^1 dd(x) integral (dd(d, l_E))/(2 pi)^d 1/(l_E^2 - Delta^2)^2 = -1/2 integral_0^1 dd(x) integral (dif Omega_d)/(2 pi)^d integral_0^oo dd(l_E) l_E^(d-1)/(l_E^2 - Delta^2)^2 \
-  & = -1/2 integral_0^1 dd(x) (2 pi^(d\/2))/((2 pi)^d Gamma(d/2)) integral_1^0 (l_E^2 - Delta^2)^2/(-2 Delta^2 l_E) l_E^(d-1)/(l_E^2 - Delta^2)^2 dif z, quad z = Delta^2/(l_E^2 - Delta^2), thick l_E = Delta (1/z - 1)^(1\/2), thick dif z = (-2 Delta^2 l_E)/(l_E^2 - Delta^2)^2 dif l_E \
-  & = -1/(2 (4 pi)^(d\/2) Gamma(d/2)) integral_0^1 dd(x) underbrace(integral_0^1 dd(z) z^(1 - d/2) (1 - z)^(d/2 - 1), Gamma(2 - d\/2) Gamma(d\/2) \/ Gamma(2 - d\/2 + d\/2)) Delta^(d-4) = -Gamma(2 - d/2)/(2 (4 pi)^(d\/2)) integral_0^1 dd(x) Delta^(d-4).
+  V(p^2) & = i/2 integral_0^1 dd(x) integral (dd(d, l))/(2 pi)^d 1/(l^2 - Delta)^2 = -1/2 integral_0^1 dd(x) integral (dd(d, l_E))/(2 pi)^d 1/(l_E^2 + Delta)^2 = -1/2 integral_0^1 dd(x) integral (dif Omega_d)/(2 pi)^d integral_0^oo dd(l_E) l_E^(d-1)/(l_E^2 + Delta)^2 \
+  & = -1/2 integral_0^1 dd(x) (2 pi^(d\/2))/((2 pi)^d Gamma(d/2)) integral_1^0 (l_E^2 + Delta)^2/(-2 Delta l_E) l_E^(d-1)/(l_E^2 + Delta)^2 dif z, quad z = Delta/(l_E^2 + Delta), thick l_E = Delta^(1\/2) (1/z - 1)^(1\/2), thick dif z = (-2 Delta l_E)/(l_E^2 + Delta)^2 dif l_E \
+  & = -1/(2 (4 pi)^(d\/2) Gamma(d/2)) integral_0^1 dd(x) underbrace(integral_0^1 dd(z) z^(1 - d/2) (1 - z)^(d/2 - 1), Gamma(2 - d\/2) Gamma(d\/2) \/ Gamma(2 - d\/2 + d\/2)) Delta^(d/2 - 2) = -Gamma(2 - d/2)/(2 (4 pi)^(d\/2)) integral_0^1 dd(x) Delta^(d/2 - 2),
 $
+where $Delta = m^2 - x (1 - x) p^2$ and we Wick rotated, $l^0 = i l_E^0$, $l^2 = -l_E^2$.
 Using $Gamma(2 - d/2) = Gamma(epsilon/2) = 2/epsilon - gamma + cal(O)(epsilon)$, $X^(-epsilon\/2) = e^(ln X^(-epsilon\/2)) = e^(-epsilon/2 ln X) = 1 - epsilon/2 ln X + cal(O)(epsilon^2)$, we get
 $
-  V(p^2) & = -Gamma(epsilon/2)/(2 (4 pi)^2) (4 pi)^(epsilon\/2) integral_0^1 dd(x) (x (1 - x) p^2 - m^2)^(-epsilon\/2) \
-  & = -1/(32 pi^2) (2/epsilon - gamma + cal(O)(epsilon)) (1 + epsilon/2 ln(4 pi) + cal(O)(epsilon^2)) integral_0^1 dd(x) [1 - epsilon/2 ln(x (1 - x) p^2 - m^2) + cal(O)(epsilon^2)] \
-  & = -1/(32 pi^2) integral_0^1 dd(x) [2/epsilon - gamma + ln(4 pi) - ln(x (1 - x) p^2 - m^2) + cal(O)(epsilon)].
+  V(p^2) & = -Gamma(epsilon/2)/(2 (4 pi)^2) (4 pi)^(epsilon\/2) integral_0^1 dd(x) (m^2 - x (1 - x) p^2)^(-epsilon\/2) \
+  & = -1/(32 pi^2) (2/epsilon - gamma + cal(O)(epsilon)) (1 + epsilon/2 ln(4 pi) + cal(O)(epsilon^2)) integral_0^1 dd(x) [1 - epsilon/2 ln(m^2 - x (1 - x) p^2) + cal(O)(epsilon^2)] \
+  & = -1/(32 pi^2) integral_0^1 dd(x) [2/epsilon - gamma + ln(4 pi) - ln(m^2 - x (1 - x) p^2) + cal(O)(epsilon)].
 $
 So the divergent counterterm $delta_lambda$ is given by
-$ delta_lambda = (-i lambda)^2 (V(4 m^2) + 2 V(0)) = lambda^2/(32 pi^2) integral_0^1 dd(x) [6/epsilon - 3 gamma + 3 ln(4 pi) - ln(x (1 - x) 4 m^2 - m^2) - 2 ln(m^2)] $
+$ delta_lambda = (-i lambda)^2 (V(4 m^2) + 2 V(0)) = lambda^2/(32 pi^2) integral_0^1 dd(x) [6/epsilon - 3 gamma + 3 ln(4 pi) - ln(m^2 - x (1 - x) 4 m^2) - 2 ln(m^2)] $
 and for the two-particle scattering amplitude, we obtain the lengthy but finite result of
-$ i cal(M)(p_1 p_2 -> p_3 p_4) = -i lambda - (i lambda^2)/(32 pi^2) integral_0^1 dd(x) [ln((x (1 - x) s - m^2)/(x (1 - x) 4 m^2 - m^2)) + ln((x (1 - x) t - m^2)/m^2) + ln((x (1 - x) u - m^2)/m^2)]. $
+$ i cal(M)(p_1 p_2 -> p_3 p_4) = -i lambda - (i lambda^2)/(32 pi^2) integral_0^1 dd(x) [ln((m^2 - x (1 - x) s)/(m^2 - x (1 - x) 4 m^2)) + ln((m^2 - x (1 - x) t)/m^2) + ln((m^2 - x (1 - x) u)/m^2)]. $
 
 = Problem 8.1 (Superficial degree of divergence)
 
@@ -272,21 +275,25 @@ $
 
 Aim: Show that the two diagrams contributing to the photon three-point function at one-loop order cancel.
 
-The contributions to $Gamma^((3))$ at one-loop order are given by fermionic loops that differ only in their direction of momentum flow. Using the fermion propagator $S_F (k) = i/(fsl(k) - m)$, we write
+The contributions to $Gamma^((3))$ at one-loop order are given by fermionic loops that differ only in their direction of momentum flow. Using the fermion propagator $S_F (k) = i/(fsl(k) - m)$ and following each fermion line backwards from the vertex $mu$, we write
 $
   Gamma^((3))|_"1-loop" & = #triangle(1, ($k$, $k + p_1$, $k + p_1 + p_2$)) + #triangle(-1, ($-k$, $-k - p_1$, $-k - p_1 - p_2$)) \
-  & = (-i e)^3 integral (dd(4, k))/(2 pi)^4 [-tr(S_F (k) gamma^mu S_F (k + p_1) gamma^nu S_F (k + p_1 + p_2) gamma^lambda) \
-    & #h(8em) - tr(S_F (-k) gamma^mu S_F (-k - p_1) gamma^nu S_F (-k - p_1 - p_2) gamma^lambda)].
+  & = (-i e)^3 integral (dd(4, k))/(2 pi)^4 [-tr(gamma^mu S_F (k) gamma^lambda S_F (k + p_1 + p_2) gamma^nu S_F (k + p_1)) \
+    & #h(8em) - tr(gamma^mu S_F (-k - p_1) gamma^nu S_F (-k - p_1 - p_2) gamma^lambda S_F (-k))],
 $
-The only thing in a fermionic propagator $S_F (k)$ affected by charge conjugation is the $gamma$-matrix. By requiring that charge conjugation of the Dirac equation for a field $Psi$ with charge $e$ gives the Dirac equation for a field $Psi^c$ with charge $-e$, we obtain the condition $hat(C) gamma^mu hat(C) = -(gamma^mu)^T$. Thus
-$ hat(C) S_F (-k) hat(C) = hat(C) i/(-fsl(k) - m) hat(C) = hat(C) (i (-fsl(k) + m))/(k^2 - m^2) hat(C) = (i ((gamma^mu)^T k_mu + m))/(k^2 - m^2) = (i (fsl(k)^T + m))/(k^2 - m^2) = S_F^T (k). $
-Applying this to $i Gamma^((3))|_"1-loop"$, we find
+where the minus signs stem from the fermion loops. The $gamma$-matrices appear in opposite cyclic order in the two traces. The only thing in a fermionic propagator $S_F (k)$ affected by charge conjugation is the $gamma$-matrix. By requiring that charge conjugation of the Dirac equation for a field $Psi$ with charge $e$ gives the Dirac equation for a field $Psi^c$ with charge $-e$, we obtain the condition $C gamma^mu C^(-1) = -(gamma^mu)^T$ for the charge-conjugation matrix $C$ acting on spinor indices. Thus
+$ C S_F (-k) C^(-1) = C i/(-fsl(k) - m) C^(-1) = C (i (-fsl(k) + m))/(k^2 - m^2) C^(-1) = (i ((gamma^mu)^T k_mu + m))/(k^2 - m^2) = (i (fsl(k)^T + m))/(k^2 - m^2) = S_F^T (k). $
+Inserting $C^(-1) C = bb(1)$ between all factors of the second trace and using $"tr"(A_1^T dots.c A_6^T) = "tr"(A_6 dots.c A_1)$, we find
 $
-  i Gamma^((3))|_"1-loop" & = (-i e)^3 integral (dd(4, k))/(2 pi)^4 [-tr(S_F (k) gamma^mu S_F (k + p_1) gamma^nu S_F (k + p_1 + p_2) gamma^lambda) \
-    & #h(8em) - tr(hat(C)^2 S_F (-k) hat(C)^2 gamma^mu hat(C)^2 S_F (-k - p_1) hat(C)^2 gamma^nu hat(C)^2 S_F (-k - p_1 - p_2) hat(C)^2 gamma^lambda)] \
-  & = (-i e)^3 integral (dd(4, k))/(2 pi)^4 [-tr(S_F (k) gamma^mu S_F (k + p_1) gamma^nu S_F (k + p_1 + p_2) gamma^lambda) \
-    & #h(8em) + tr(S_F^T (k) (gamma^mu)^T S_F^T (k + p_1) (gamma^nu)^T S_F^T (k + p_1 + p_2) (gamma^lambda)^T)] = 0.
+  i Gamma^((3))|_"1-loop" & = (-i e)^3 integral (dd(4, k))/(2 pi)^4 [-tr(gamma^mu S_F (k) gamma^lambda S_F (k + p_1 + p_2) gamma^nu S_F (k + p_1)) \
+    & #h(8em) - tr(C gamma^mu C^(-1) C S_F (-k - p_1) C^(-1) C gamma^nu C^(-1) \
+    & #h(10em) C S_F (-k - p_1 - p_2) C^(-1) C gamma^lambda C^(-1) C S_F (-k) C^(-1))] \
+  & = (-i e)^3 integral (dd(4, k))/(2 pi)^4 [-tr(gamma^mu S_F (k) gamma^lambda S_F (k + p_1 + p_2) gamma^nu S_F (k + p_1)) \
+    & #h(8em) + tr((gamma^mu)^T S_F^T (k + p_1) (gamma^nu)^T S_F^T (k + p_1 + p_2) (gamma^lambda)^T S_F^T (k))] \
+  & = (-i e)^3 integral (dd(4, k))/(2 pi)^4 [-tr(gamma^mu S_F (k) gamma^lambda S_F (k + p_1 + p_2) gamma^nu S_F (k + p_1)) \
+    & #h(8em) + tr(S_F (k) gamma^lambda S_F (k + p_1 + p_2) gamma^nu S_F (k + p_1) gamma^mu)] = 0,
 $
+where the last trace equals the first by cyclicity.
 
 Aim: Show that the diagrams contributing to any $n$-point photon amplitude, for $n$ odd, cancel in pairs.
 
@@ -321,13 +328,13 @@ $
   & quad + 1/2 delta_phi (partial phi)^2 - 1/2 delta_m phi^2 + overline(Psi) (i delta_Psi fsl(partial) - delta_M) Psi - i delta_g phi overline(Psi) gamma^5 Psi - delta_lambda/4! phi^4
 $
 into renormalized fields, $phi = Z_phi^(-1\/2) phi_0$, and parameters $m$, $M$, $g$, and the counterterms,
-$ delta_phi = Z_phi - 1, quad delta_m = m_0 Z - m, quad delta_Psi = Z_Psi - 1, quad delta_M = M_0 Z - M, quad delta_g = g Z_phi^(1\/2) Z_Psi, quad delta_lambda = lambda_0 Z^2 - lambda: $
+$ delta_phi = Z_phi - 1, quad delta_m = m_0^2 Z_phi - m^2, quad delta_Psi = Z_Psi - 1, quad delta_M = M_0 Z_Psi - M, quad delta_g = g_0 Z_phi^(1\/2) Z_Psi - g, quad delta_lambda = lambda_0 Z_phi^2 - lambda: $
 #align(center, grid(
   columns: 3,
   column-gutter: 1em,
   row-gutter: 0.9em,
   align: (right + horizon, center + horizon, left + horizon),
-  $1/2 (partial phi)^2 - 1/2 m^2 phi^2 hat(=)$, fd({ sc((0, 0), (2.4, 0)); mom((0.9, -0.35), (1.5, -0.35), $k$, dy: -0.3) }), $= i/(k^2 - m^2)$,
+  $1/2 (partial phi)^2 - 1/2 m^2 phi^2 hat(=)$, fd({ sc((0, 0), (2.4, 0)); mom((0.9, -0.35), (1.5, -0.35), $k$, dy: -0.45) }), $= i/(k^2 - m^2)$,
   $overline(Psi) (i fsl(partial) - M) Psi hat(=)$, fd({ fe((0, 0), (2.4, 0)); lab((1.2, -0.4), $p$) }), $= i/(fsl(p) - M) = (i (fsl(p) + M))/(p^2 - M^2)$,
   $-i g phi overline(Psi) gamma^5 Psi hat(=)$, fd({ draw.line((-1.1, 0.7), (0, 0)); draw.line((0, 0), (-1.1, -0.7)); sc((0, 0), (1.4, 0)) }), $= g gamma^5,$,
   $-lambda/4! phi^4 hat(=)$, fd({ sc((-0.8, -0.6), (0.8, 0.6)); sc((-0.8, 0.6), (0.8, -0.6)) }), $= -i lambda$,
@@ -345,52 +352,49 @@ $ delta_phi = Z_phi - 1, quad delta_m = m_0 Z - m, quad delta_Psi = Z_Psi - 1, q
 #let scalar-tadpole = fd({
   sc((0, 0), (3, 0))
   draw.circle((1.5, 0.55), radius: 0.55, stroke: (thickness: 0.65pt, dash: "dashed"))
-  draw.line((1.55, 1.1), (1.45, 1.1), mark: (end: ">", fill: black, scale: 0.5))
-  lab((1.5, 1.4), $k$)
+  draw.line((1.644, 1.081), (1.356, 1.081), mark: (end: "stealth", fill: black, scale: 0.5))
+  lab((1.5, 1.5), $k$)
 })
 #let fermion-bubble(top: $p + k$, bottom: $k$) = fd({
   sc((0, 0), (1, 0))
   sc((2.6, 0), (3.6, 0))
   draw.circle((1.8, 0), radius: 0.8)
-  draw.line((1.75, 0.8), (1.85, 0.8), mark: (end: ">", fill: black, scale: 0.6))
-  draw.line((1.85, -0.8), (1.75, -0.8), mark: (end: ">", fill: black, scale: 0.6))
+  draw.line((1.636, 0.783), (1.964, 0.783), mark: (end: "stealth", fill: black, scale: 0.6))
+  draw.line((1.964, -0.783), (1.636, -0.783), mark: (end: "stealth", fill: black, scale: 0.6))
   lab((1.8, 1.15), top)
   lab((1.8, -1.15), bottom)
-  lab((0.3, 0.3), $p$)
-  lab((3.3, 0.3), $p$)
+  lab((0.3, 0.4), $p$)
+  lab((3.3, 0.4), $p$)
 })
 $
-  #fd({ sc((0, 0), (2.4, 0)); blob((1.2, 0)) }) |_"1-loop" & = #fd({ sc((0, 0), (2.4, 0)) }) + #scalar-tadpole + #fermion-bubble() + #fd({ sc((0, 0), (2.4, 0)); cross((1.2, 0)) }) \
+  lr(#fd({ sc((0, 0), (2.4, 0)); blob((1.2, 0)) }) |)_"1-loop" & = #fd({ sc((0, 0), (2.4, 0)) }) + #scalar-tadpole + #fermion-bubble() + #fd({ sc((0, 0), (2.4, 0)); cross((1.2, 0)) }) \
   & = #fd({ sc((0, 0), (2.4, 0)) }) + overbrace(i M^2 (p^2)|_"1-loop", = 0 "at" p^2 = m^2),
 $
 $
-  #scalar-tadpole & = -i/2 lambda integral (dd(4, k))/(2 pi)^4 i/(k^2 - m^2) = -(i m^2 lambda)/(32 pi^2) (2/epsilon - gamma + 1 + ln(4 pi)), \
-  #fermion-bubble() & = -g^2 integral (dd(4, k))/(2 pi)^4 tr(gamma^5 (fsl(k) + M) gamma^5 (fsl(k) + fsl(p) + M))/((k^2 - M^2)((k + p)^2 - M^2)),
+  #scalar-tadpole & = -i/2 lambda integral (dd(4, k))/(2 pi)^4 i/(k^2 - m^2) = (i m^2 lambda)/(32 pi^2) (2/epsilon - gamma + 1 + ln(4 pi)), \
+  #fermion-bubble() & = -g^2 integral (dd(4, k))/(2 pi)^4 tr(gamma^5 (i (fsl(k) + M))/(k^2 - M^2) gamma^5 (i (fsl(k) + fsl(p) + M))/((k + p)^2 - M^2)) = g^2 integral (dd(4, k))/(2 pi)^4 tr(gamma^5 (fsl(k) + M) gamma^5 (fsl(k) + fsl(p) + M))/((k^2 - M^2)((k + p)^2 - M^2)),
 $
 $ tr(gamma^5 (fsl(k) + M) gamma^5 (fsl(k) + fsl(p) + M)) = tr(-fsl(k)^2 - fsl(k) fsl(p) + fsl(p) M + M^2) = 4 (M^2 - k^2 - k dot p). $
 For the denominator, we use a Feynman parametrization,
 $
   (k^2 - M^2)^(-1) ((k + p)^2 - M^2)^(-1) & = integral_0^1 dd(x) 1/[x ((k + p)^2 - M^2) + (1 - x)(k^2 - M^2)]^2, \
-  x ((k + p)^2 - M^2) + (1 - x)(k^2 - M^2) & = x p^2 + 2 x k p + k^2 - M^2 = (underbrace(k + x p, l))^2 underbrace(- x (1 - x) p^2 - M^2, -Delta),
+  x ((k + p)^2 - M^2) + (1 - x)(k^2 - M^2) & = x p^2 + 2 x k p + k^2 - M^2 = (underbrace(k + x p, l))^2 underbrace(+ x (1 - x) p^2 - M^2, -Delta),
 $
 $
-  #fermion-bubble(top: $k$, bottom: $p + k$) & = 4 g^2 integral (dd(d, k))/(2 pi)^d integral_0^1 dd(x) (k^2 - M^2 + k p)/(l^2 - Delta)^2 = 4 g^2 integral (dd(d, l))/(2 pi)^d integral_0^1 dd(x) (l^2 - overbrace(2 x l p, 0) + x^2 p^2 - M^2 + overbrace(l p, 0) - x p^2)/(l^2 - Delta)^2 \
-  & = 4 g^2 integral (dd(d, l))/(2 pi)^d integral_0^1 dd(x) (l^2 - x (1 - x) p^2 - M^2)/(l^2 - Delta)^2.
+  #fermion-bubble() & = -4 g^2 integral (dd(d, k))/(2 pi)^d integral_0^1 dd(x) (k^2 - M^2 + k p)/(l^2 - Delta)^2 = -4 g^2 integral (dd(d, l))/(2 pi)^d integral_0^1 dd(x) (l^2 - overbrace(2 x l p, 0) + x^2 p^2 - M^2 + overbrace(l p, 0) - x p^2)/(l^2 - Delta)^2 \
+  & = -4 g^2 integral (dd(d, l))/(2 pi)^d integral_0^1 dd(x) (l^2 - x (1 - x) p^2 - M^2)/(l^2 - Delta)^2.
 $
 Using the formulae of dimensional regularization,
 $
   integral (dd(d, l))/(2 pi)^d 1/(l^2 - Delta)^n & = (i (-1)^n)/(4 pi)^(d\/2) Gamma(n - d/2)/Gamma(n) Delta^(d/2 - n), \
-  integral (dd(d, l))/(2 pi)^d l^2/(l^2 - Delta)^n & = (i (-1)^(n-1))/(4 pi)^(d\/2) Gamma(n - d/2 - 1)/Gamma(n) Delta^(1 + d/2 - n),
+  integral (dd(d, l))/(2 pi)^d l^2/(l^2 - Delta)^n & = (i (-1)^(n-1))/(4 pi)^(d\/2) d/2 Gamma(n - d/2 - 1)/Gamma(n) Delta^(1 + d/2 - n),
 $
 we get
 $
-  #fermion-bubble(top: $k$, bottom: $p + k$) & = 4 g^2 integral_0^1 dd(x) ((-i Gamma(1 - d/2))/(4 pi)^(d\/2) Delta^(d/2 - 1) - (i Gamma(2 - d/2))/(4 pi)^(d\/2) Delta^(d/2 - 2) (x (1 - x) p^2 + M^2)) \
-  & = -(4 i g^2)/(4 pi)^(d\/2) integral_0^1 dd(x) Gamma(underbrace(2 - d/2, epsilon\/2)) underbrace((1 - 1/(1 - epsilon\/2)), epsilon\/2 + cal(O)(epsilon^2)) Delta^(d/2 - 1) \
-  & = -(4 i g^2)/(16 pi^2) (4 pi)^(epsilon\/2) (2/epsilon - gamma + cal(O)(epsilon)) (epsilon/2 + cal(O)(epsilon^2)) integral_0^1 dd(x) (x (1 - x) p^2 + M^2)^(1 - epsilon\/2) \
-  & = -(i g^2)/(4 pi^2) (1 + epsilon/2 ln(4 pi) + cal(O)(epsilon^2)) (2/epsilon - gamma + 1 + cal(O)(epsilon)) integral_0^1 dd(x) [x (1 - x) p^2 + M^2] [1 - epsilon/2 (x (1 - x) p^2 + M^2) + cal(O)(epsilon^2)] \
-  & = -(i g^2)/(4 pi^2) (2/epsilon - gamma + 1 + ln(4 pi) + cal(O)(epsilon)) integral_0^1 dd(x) [x (1 - x) p^2 + M^2 - epsilon/2 (x (1 - x) p^2 + M^2)^2 + cal(O)(epsilon^2)] \
-  & = -(i g^2)/(4 pi^2) (2/epsilon - gamma + 1 + ln(4 pi)) [p^2/6 + M^2 - epsilon/2 (p^4/30 + p^2/3 M^2 + M^4) + cal(O)(epsilon^2)] \
-  & = -(i g^2)/(4 pi^2) [(2/epsilon - gamma + 1 + ln(4 pi)) (p^2/6 + M^2) - (p^4/30 + p^2/3 M^2 + M^4)].
+  #fermion-bubble() & = -4 g^2 integral_0^1 dd(x) ((-i d/2 Gamma(1 - d/2))/(4 pi)^(d\/2) Delta^(d/2 - 1) - (i Gamma(2 - d/2))/(4 pi)^(d\/2) Delta^(d/2 - 2) (x (1 - x) p^2 + M^2)) \
+  & = -(4 i g^2)/(4 pi)^(d\/2) integral_0^1 dd(x) Gamma(2 - d/2) Delta^(d/2 - 2) ((d/2)/(d/2 - 1) Delta - x (1 - x) p^2 - M^2) \
+  & stretch(->)^(epsilon -> 0) -(8 i g^2)/(16 pi^2 epsilon) integral_0^1 dd(x) (2 Delta - x (1 - x) p^2 - M^2) + "finite" = -(8 i g^2)/(16 pi^2 epsilon) integral_0^1 dd(x) (M^2 - 3 x (1 - x) p^2) + "finite" \
+  & = (i g^2)/(4 pi^2) (p^2 - 2 M^2)/epsilon + "finite terms".
 $
 
 = Problem 10.1 (One-loop $beta$-function in QED)
@@ -409,9 +413,9 @@ $
   m (partial delta_1)/(partial m) & = m partial/(partial m) [-e^2/(4 pi)^(d\/2) integral_0^1 dd(z) (1 - z) [Gamma(epsilon/2)/((1 - z) m)^epsilon (2 - epsilon)^2/2 + Gamma(1 + epsilon/2)/((1 - z)^(2 + epsilon) m^epsilon) (2 (1 - 4 z + z^2) - epsilon (1 - z)^2)]] \
   & = (epsilon e^2)/((4 pi)^(d\/2) m^epsilon) integral_0^1 dd(z) [(2/epsilon - gamma + cal(O)(epsilon))/(2 (1 - z)^(epsilon - 1)) (4 - 4 epsilon + epsilon^2) + (epsilon/2 (2/epsilon - gamma + cal(O)(epsilon)))/(1 - z)^(1 + epsilon) (2 (1 - 4 z + z^2) - epsilon (1 - z)^2)] \
   & stretch(->)^(epsilon -> 0) e^2/(4 pi)^2 integral_0^1 dd(z) 4 (1 - z) = e^2/(8 pi^2), \
-  m (partial delta_2)/(partial m) & = m partial/(partial m) (-e^2/(4 pi)^(d\/2) integral_0^1 dd(z) Gamma(epsilon/2)/((1 - z) m)^epsilon [(2 - epsilon) z - epsilon/2 2 z (4 - 2 z - epsilon (1 - z))]) \
-  & = (epsilon e^2)/((4 pi)^(d\/2) m^epsilon) integral_0^1 dd(z) (2/epsilon - gamma + cal(O)(epsilon))/(1 - z)^epsilon [(2 - epsilon) z - epsilon (4 - 2 z - epsilon (1 - z))] \
-  & stretch(->)^(epsilon -> 0) e^2/(4 pi)^2 integral_0^1 dd(z) 2 = e^2/(8 pi^2), \
+  m (partial delta_2)/(partial m) & = m partial/(partial m) (-e^2/(4 pi)^(d\/2) integral_0^1 dd(z) Gamma(epsilon/2)/((1 - z) m)^epsilon [(2 - epsilon) z - epsilon/2 (2 z)/(1 - z) (4 - 2 z - epsilon (1 - z))]) \
+  & = (epsilon e^2)/((4 pi)^(d\/2) m^epsilon) integral_0^1 dd(z) (2/epsilon - gamma + cal(O)(epsilon))/(1 - z)^epsilon [(2 - epsilon) z - epsilon z/(1 - z) (4 - 2 z - epsilon (1 - z))] \
+  & stretch(->)^(epsilon -> 0) e^2/(4 pi)^2 integral_0^1 dd(z) 4 z = e^2/(8 pi^2), \
   m (partial delta_3)/(partial m) & = m partial/(partial m) (-e^2/(4 pi)^(d\/2) integral_0^1 dd(z) Gamma(epsilon/2)/m^epsilon 8 z (1 - z)) = (epsilon e^2)/((4 pi)^(d\/2) m^epsilon) integral_0^1 dd(z) (2/epsilon - gamma + cal(O)(epsilon)) 8 z (1 - z) \
   & stretch(->)^(epsilon -> 0) e^2/(4 pi)^2 integral_0^1 dd(z) 16 z (1 - z) = e^2/(6 pi^2).
 $
@@ -431,8 +435,8 @@ $ alpha(mu) = 1/(1/alpha^* - 2/(3 pi) ln(mu/mu^*)) = alpha^* /(1 - (2 alpha^*)/(
 #align(center, canvas(length: 1cm, {
   import draw: *
   set-style(stroke: 0.7pt)
-  line((-0.3, 0), (6, 0), mark: (end: ">", fill: black))
-  line((0, -0.3), (0, 4), mark: (end: ">", fill: black))
+  line((-0.3, 0), (6, 0), mark: (end: "stealth", fill: black))
+  line((0, -0.3), (0, 4), mark: (end: "stealth", fill: black))
   content((6.3, 0), $mu$)
   content((-0.6, 3.9), $alpha(mu)$)
   content((-0.25, -0.3), $0$)
@@ -445,7 +449,7 @@ $ alpha(mu) = 1/(1/alpha^* - 2/(3 pi) ln(mu/mu^*)) = alpha^* /(1 - (2 alpha^*)/(
   line((pole, 0), (pole, 4), stroke: (thickness: 0.5pt, dash: "dashed"))
   content((pole, -0.45), $mu^* e^((3 pi)/(2 alpha^*))$)
   content((5.8, 1.5), [Landau pole], name: "lp")
-  line((5.4, 1.2), (pole + 0.1, 0.15), mark: (end: ">", fill: black, scale: 0.6), stroke: 0.5pt)
+  line((5.4, 1.2), (pole + 0.1, 0.15), mark: (end: "stealth", fill: black, scale: 0.6), stroke: 0.5pt)
 }))
 $e(mu)$ ceases to be perturbative if it is of the order $e(mu) approx 1$, i.e.
 $ 1/(4 pi) = 1/(1/alpha^* - 2/(3 pi) ln(mu/mu^*)) quad ==> quad ln(mu/mu^*) = (3 pi)/2 (1/alpha^* - 4 pi), quad mu = mu^* e^((3 pi)/2 (1/alpha^* - 4 pi)). $
@@ -467,9 +471,10 @@ $ 1/(4 pi) = 1/(1/alpha^* - 2/(3 pi) ln(mu/mu^*)) quad ==> quad ln(mu/mu^*) = (3
   lab((-1.3, -0.75), $p_1$)
   lab((3.5, -0.75), $p_2$)
   // momentum arrows: p_1, p_2 towards the vertices, k_1, k_2 out along the gluons, q along the propagator
-  let arr(a, b) = draw.line(a, b, mark: (end: ">", fill: black, scale: 0.5), stroke: 0.45pt)
-  arr((-0.86, -0.46), (-0.475, -0.075))
-  arr((3.06, -0.46), (2.675, -0.075))
+  let arr(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
+  // shifted outward so their heads clear the fermion arrowheads beside them
+  arr((-0.945, -0.46), (-0.56, -0.075))
+  arr((3.145, -0.46), (2.76, -0.075))
   if crossed {
     arr((1.5, -0.3), (0.7, -0.3))
     lab((1.1, -0.6), $q$)
@@ -523,9 +528,10 @@ $
   lab((-1.35, -1.8), $p_1$)
   lab((1.35, -1.8), $p_2$)
   // momentum arrows: p_1, p_2 towards the vertex, k_3 down the propagator, k_1, k_2 out along the gluons
-  let arr(a, b) = draw.line(a, b, mark: (end: ">", fill: black, scale: 0.5), stroke: 0.45pt)
-  arr((-0.99, -2.17), (-0.5, -1.71))
-  arr((0.99, -2.17), (0.5, -1.71))
+  let arr(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
+  // offset far enough from the fermion lines that the two heads don't touch
+  arr((-1.05, -2.11), (-0.56, -1.65))
+  arr((1.05, -2.11), (0.56, -1.65))
   arr((0.32, -0.35), (0.32, -1.25))
   arr((-0.55, 0.12), (-1.09, 0.62))
   lab((-1.1, 0.05), $k_1$)
@@ -533,33 +539,41 @@ $
   lab((1.1, 0.05), $k_2$)
 }, length: 0.55cm)
 $
-  i cal(M)_3^(a b) & = #s-diagram = overline(v)(p_1) (i g gamma^sigma T^c) u(p_2) (-i eta_(rho sigma))/k_3^2 g f^(a b c) [eta^(mu nu) (k_1 - k_2)^rho \
-    & #h(12em) + eta^(nu rho) (k_2 - k_3)^mu + eta^(rho mu) (k_3 - k_1)^nu] epsilon_mu^* (k_1) epsilon_nu^* (k_2) \
-  & = g^2 overline(v)(p_1) gamma_rho u(p_2) 1/k_3^2 f^(a b c) T^c [eta^(mu nu) (k_1 - k_2)^rho + eta^(nu rho) (k_2 - k_3)^mu + eta^(rho mu) (k_3 - k_1)^nu] epsilon_mu^* (k_1) epsilon_nu^* (k_2).
+  i cal(M)_3^(a b) & = #s-diagram = overline(v)(p_1) (i g gamma^sigma T^c) u(p_2) (-i eta_(rho sigma))/k_3^2 g f^(a b c) [eta^(mu nu) (k_2 - k_1)^rho \
+    & #h(12em) + eta^(nu rho) (k_3 - k_2)^mu + eta^(rho mu) (k_1 - k_3)^nu] epsilon_mu^* (k_1) epsilon_nu^* (k_2) \
+  & = g^2 overline(v)(p_1) gamma_rho u(p_2) 1/k_3^2 f^(a b c) T^c [eta^(mu nu) (k_2 - k_1)^rho + eta^(nu rho) (k_3 - k_2)^mu + eta^(rho mu) (k_1 - k_3)^nu] epsilon_mu^* (k_1) epsilon_nu^* (k_2).
 $
-Again assuming longitudinal polarization, $epsilon_nu^* (k_2) = k_(2 nu)$, for one outgoing photon and transverse polarization, $epsilon_mu^* (k_1) k_1^mu = 0$, for the other, we get
-$ i cal(M)_3^(a b) = g^2 overline(v)(p_1) gamma_rho u(p_2) 1/k_3^2 f^(a b c) T^c [k_2^mu (k_1 - k_2)^rho + k_2^rho (k_2 - k_3)^mu + eta^(mu rho) (k_3 - k_1) dot k_2] epsilon_mu^* (k_1), $
+Here we used the three-gluon vertex rule $g f^(a b c) [eta^(mu nu) (q_1 - q_2)^rho + eta^(nu rho) (q_2 - q_3)^mu + eta^(rho mu) (q_3 - q_1)^nu]$, which holds for all momenta $q_i$ pointing into the vertex. Since $k_1$, $k_2$ and $k_3 = -(p_1 + p_2)$ all point away from it, we inserted $q_i = -k_i$, with $k_1 + k_2 + k_3 = 0$. Again assuming longitudinal polarization, $epsilon_nu^* (k_2) = k_(2 nu)$, for one outgoing gauge boson and transverse polarization, $epsilon_mu^* (k_1) k_1^mu = 0$, for the other, we get
+$ i cal(M)_3^(a b) = g^2 overline(v)(p_1) gamma_rho u(p_2) 1/k_3^2 f^(a b c) T^c [k_2^mu (k_2 - k_1)^rho + k_2^rho (k_3 - k_2)^mu + eta^(mu rho) (k_1 - k_3) dot k_2] epsilon_mu^* (k_1), $
 $
-  & [k_2^mu (k_1 - k_2)^rho + k_2^rho (k_2 - k_3)^mu + eta^(mu rho) (k_3 - k_1) dot k_2] epsilon_mu^* (k_1) \
-  & = [-(k_1 + k_3)^mu (2 k_1 + k_3)^rho + (k_1 + k_3)^rho (k_1 + 2 k_3)^mu - eta^(mu rho) (k_3 - k_1) dot (k_1 + k_3)] epsilon_mu^* (k_1) \
-  & attach(=, t: k_2 = -k_1 - k_3) [-2 k_1^mu k_1^rho - cancel(k_1^mu k_3^rho) - cancel(2 k_1^rho k_3^mu) - k_3^mu k_3^rho + k_1^mu k_1^rho + cancel(2 k_1^rho k_3^mu) + cancel(k_1^mu k_3^rho) + 2 k_3^mu k_3^rho + eta^(mu rho) (underbrace(k_1^2, 0) - k_3^2)] epsilon_mu^* (k_1) \
-  & = [-k_1^mu k_1^rho + k_3^mu k_3^rho - eta^(mu rho) k_3^2] epsilon_mu^* (k_1) = (k_3^mu k_3^rho - eta^(mu rho) k_3^2) epsilon_mu^* (k_1)
+  & [k_2^mu (k_2 - k_1)^rho + k_2^rho (k_3 - k_2)^mu + eta^(mu rho) (k_1 - k_3) dot k_2] epsilon_mu^* (k_1) \
+  & attach(=, t: k_2 = -k_1 - k_3) [(k_1 + k_3)^mu (2 k_1 + k_3)^rho - (k_1 + k_3)^rho (k_1 + 2 k_3)^mu - eta^(mu rho) (k_1 - k_3) dot (k_1 + k_3)] epsilon_mu^* (k_1) \
+  & = [2 k_1^mu k_1^rho + cancel(k_1^mu k_3^rho) + cancel(2 k_1^rho k_3^mu) + k_3^mu k_3^rho - k_1^mu k_1^rho - cancel(2 k_1^rho k_3^mu) - cancel(k_1^mu k_3^rho) - 2 k_3^mu k_3^rho - eta^(mu rho) (underbrace(k_1^2, 0) - k_3^2)] epsilon_mu^* (k_1) \
+  & = [k_1^mu k_1^rho - k_3^mu k_3^rho + eta^(mu rho) k_3^2] epsilon_mu^* (k_1) = (eta^(mu rho) k_3^2 - k_3^mu k_3^rho) epsilon_mu^* (k_1)
 $
 $
-  ==> i cal(M)_3^(a b) & = g^2 overline(v)(p_1) gamma_rho u(p_2) 1/k_3^2 f^(a b c) T^c (k_3^mu k_3^rho - eta^(mu rho) k_3^2) epsilon_mu^* (k_1) \
-  & = -g^2 overline(v)(p_1) gamma^mu u(p_2) f^(a b c) T^c epsilon_mu^* (k_1),
+  ==> i cal(M)_3^(a b) & = g^2 overline(v)(p_1) gamma_rho u(p_2) 1/k_3^2 f^(a b c) T^c (eta^(mu rho) k_3^2 - k_3^mu k_3^rho) epsilon_mu^* (k_1) \
+  & = g^2 overline(v)(p_1) gamma^mu u(p_2) f^(a b c) T^c epsilon_mu^* (k_1),
 $
 where the first term vanishes because
 $
   overline(v)(p_1) gamma_rho u(p_2) k_3^rho & = overline(v)(p_1) fsl(k)_3 u(p_2) = overline(v)(p_1) (underbrace(fsl(k)_3 + fsl(p)_1, -fsl(p)_2) - fsl(p)_1 - m + m) u(p_2) \
   & = underbrace(overline(v)(p_1) (-fsl(p)_1 - m), 0) u(p_2) + overline(v)(p_1) underbrace((-fsl(p)_2 + m) u(p_2), 0) = 0.
 $
+With $[T^a, T^b] = i f^(a b c) T^c$, the result of part a) reads
+$ i cal(M)_(1+2)^(a b) = (i g)^2 (-i) (i f^(a b c)) overline(v)(p_1) gamma^mu T^c u(p_2) epsilon_mu^* (k_1) = -g^2 overline(v)(p_1) gamma^mu u(p_2) f^(a b c) T^c epsilon_mu^* (k_1), $
+so that $i cal(M)_(1+2)^(a b) + i cal(M)_3^(a b) = 0$ for these polarizations.
 
 #task(label: "c")[Aim: Compute $i cal(M)_3^(a b)$ for $epsilon_mu^* (k_1) = epsilon_mu^+ (k_1)$, $epsilon_nu^* (k_2) = epsilon_nu^- (k_2)$ with $epsilon^(plus.minus) (k) = 1/(sqrt(2) |arrow(k)|) (k^0, plus.minus arrow(k))$.]
 
-In this setup, the polarization vector $epsilon_nu^* (k_2)$ is still longitudinal, just of different length than in part b). We may thus quote our result from b) as it was just before using that $epsilon_mu (k_1)$ is transverse:
+Unlike in part b), neither polarization is transverse and $epsilon^- (k_2)$ is not longitudinal either, since it is not proportional to $k_2$: $k_2 dot epsilon^- (k_2) = ((k_2^0)^2 + |arrow(k)_2|^2) \/ (sqrt(2) |arrow(k)_2|) = sqrt(2) |arrow(k)_2| != 0$. We work in the centre-of-mass frame of the annihilating pair, $arrow(p)_1 + arrow(p)_2 = 0$, so that $arrow(k)_2 = -arrow(k)_1$ and $k_1^0 = k_2^0 = |arrow(k)_1| = |arrow(k)_2|$. Both polarization vectors are then real and equal,
+$ epsilon^+ (k_1) = k_1/(sqrt(2) |arrow(k)_1|), quad epsilon^- (k_2) = 1/(sqrt(2) |arrow(k)_2|) (k_2^0, -arrow(k)_2) = k_1/(sqrt(2) |arrow(k)_1|). $
+Contracting the bracket of $i cal(M)_3^(a b)$ from part b) with them and using $k_1^2 = 0$, $k_3 = -k_1 - k_2$ and $k_1 dot k_2 = k_1^0 k_2^0 - arrow(k)_1 dot arrow(k)_2 = 2 |arrow(k)_1|^2$ gives
 $
-  i cal(M)_3^(a b) & = g^2 overline(v)(p_1) gamma_rho u(p_2) 1/k_3^2 f^(a b c) T^c [-k_1^mu k_1^rho + k_3^mu k_3^rho - eta^(mu rho) k_3^2] 1/(sqrt(2) |arrow(k)_2|) epsilon_mu^+ (k_1) \
-  & = 1/(sqrt(2) |arrow(k)_2|) i cal(M)_(3, "b)")^(a b)|_(epsilon_mu^* (k_1) = epsilon_mu^+ (k_1)) - g^2 overline(v)(p_1) gamma_rho u(p_2) 1/k_3^2 f^(a b c) T^c underbrace((k_1^mu k_1^rho)/(sqrt(2) |arrow(k)_2|) k_(1 mu)/(sqrt(2) |arrow(k)_1|), k_1^rho |arrow(k)_1| \/ |arrow(k)_2|", since" k_1^2 = 0),
+  & [eta^(mu nu) (k_2 - k_1)^rho + eta^(nu rho) (k_3 - k_2)^mu + eta^(rho mu) (k_1 - k_3)^nu] k_(1 mu) k_(1 nu) \
+  & = k_1^2 (k_2 - k_1)^rho + k_1^rho (k_3 - k_2) dot k_1 + k_1^rho (k_1 - k_3) dot k_1 \
+  & = k_1^rho [(-k_1 - 2 k_2) dot k_1 + (2 k_1 + k_2) dot k_1] = -(k_1 dot k_2) k_1^rho = -2 |arrow(k)_1|^2 k_1^rho,
 $
-where the $k_3^mu k_3^rho$-term again vanishes by the same argument and the $-eta^(mu rho) k_3^2$-term gives just a scaled version of the result of part b).
+so that
+$ i cal(M)_3^(a b) = g^2 overline(v)(p_1) gamma_rho u(p_2) 1/k_3^2 f^(a b c) T^c (-2 |arrow(k)_1|^2 k_1^rho)/(2 |arrow(k)_1|^2) = -i g overline(v)(p_1) gamma_rho T^c u(p_2) (-i)/k_3^2 g f^(a b c) k_1^rho (|arrow(k)_1|)/(|arrow(k)_2|), $
+where the last factor equals one in the centre-of-mass frame. This is non-zero for generic spinors, i.e. the non-abelian vertex produces unphysical null polarization states.
