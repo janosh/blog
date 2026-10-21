@@ -21,7 +21,8 @@ export function typst_text(src: string): string {
   }
   // skip a balanced (...), {...} or [...] group starting at src[idx]
   const skip_group = () => {
-    const [open, close] = [src[idx], closing[src[idx]]]
+    const open = src.charAt(idx)
+    const close = closing[open]
     let depth = 0
     do {
       if (src[idx] === open) depth++
@@ -38,7 +39,7 @@ export function typst_text(src: string): string {
       if ([`import`, `include`, `let`, `set`, `show`].includes(name)) {
         // a rule runs to the end of its line, including groups that span lines
         while (idx < src.length && src[idx] !== `\n`) {
-          if (src[idx] in closing) skip_group()
+          if (src.charAt(idx) in closing) skip_group()
           else idx++
         }
       } else {
@@ -58,12 +59,12 @@ export function typst_text(src: string): string {
 }
 
 // Split a Typst note at its headings (`= Title` markup, `#heading(...)[Title]` calls or the
-// `#part[Title]` helper of atomic-physics/sheet.typ) into
-// the text before the first heading and one { title, text } per heading, in document order.
+// `#part[Title]` helper of atomic-physics/sheet.typ) into the text before the first heading
+// and one { title, text } per heading, in document order.
 export function typst_sections(src: string) {
-  const [intro, ...chunks] = src.split(/^(?==+\s|#heading\(|#part\[)/mu)
+  const [intro = ``, ...chunks] = src.split(/^(?==+\s|#heading\(|#part\[)/mu)
   const sections = chunks.map((chunk) => {
-    const [line, ...rest] = chunk.split(`\n`)
+    const [line = ``, ...rest] = chunk.split(`\n`)
     const title = /^=+\s+(?<eq>.+)$|^#(?:heading\([^)]*\)|part)\[(?<call>.+)\]/u.exec(
       line,
     )?.groups
@@ -80,11 +81,14 @@ async function outline_pages(path: string): Promise<number[]> {
   const task = getDocument({ data: new Uint8Array(readFileSync(path)) })
   const doc = await task.promise
   const pages: number[] = []
-  const walk = async (items: Awaited<ReturnType<typeof doc.getOutline>>) => {
+  type Outline = Awaited<ReturnType<typeof doc.getOutline>>
+  // null without an outline, which pdf.js's types leave out
+  const walk = async (items: Outline | null) => {
     for (const { dest, items: children } of items ?? []) {
-      const ref = (typeof dest === `string` ? await doc.getDestination(dest) : dest)?.[0]
+      const target = typeof dest === `string` ? await doc.getDestination(dest) : dest
+      const ref = target?.[0] as Parameters<typeof doc.getPageIndex>[0] | undefined
       pages.push(ref ? (await doc.getPageIndex(ref)) + 1 : 1)
-      await walk(children)
+      await walk(children as Outline)
     }
   }
   await walk(await doc.getOutline())

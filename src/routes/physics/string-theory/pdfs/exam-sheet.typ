@@ -1,7 +1,7 @@
-#import "/notes.typ": cheatsheet, notes, vb, eps, ev, ket
-#import "/string-theory/sheet.typ": SP, NO
+#import "/notes.typ": cheatsheet, eps, ev, ket, notes, vb
+#import "/string-theory/sheet.typ": NO, SP
 #import "/string-theory/worldsheets.typ": ws-topologies
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": arc-pts, curve-arrow
 
 #show: notes.with(title: [String Theory -- Exam Sheet], date: [Janosh Riebesell, April 2016])
@@ -21,7 +21,13 @@
     ([Type I], -90),
     ([heterotic\ $S O(32)$], 198),
   )
-  let edges = ([M-theory], [T-duality], [orientifold\ action $Omega$], [S-duality], [compac-\ tification])
+  let edges = (
+    [M-theory],
+    [T-duality],
+    [orientifold\ action $Omega$],
+    [S-duality],
+    [compac-\ tification],
+  )
   let pt(angle, rad) = (rad * calc.cos(angle * 1deg), rad * calc.sin(angle * 1deg))
   let cusps = names.map(((_, a)) => pt(a, r))
   // concave edges bend towards the center
@@ -38,17 +44,38 @@
       let (rad, start) = (0.14 + 0.07 * k, angle + 180 - 30)
       // arcs are positioned by their start point, so offset the cusp by the start direction
       let from = pt(angle, r)
-      let first = (from.at(0) + rad * calc.cos(start * 1deg), from.at(1) + rad * calc.sin(start * 1deg))
-      arc(first, start: start * 1deg, delta: 60deg, radius: rad, stroke: (paint: blue.darken(30%), thickness: 0.3pt))
+      let first = (
+        from.at(0) + rad * calc.cos(start * 1deg),
+        from.at(1) + rad * calc.sin(start * 1deg),
+      )
+      arc(first, start: start * 1deg, delta: 60deg, radius: rad, stroke: (
+        paint: blue.darken(30%),
+        thickness: 0.3pt,
+      ))
     }
     // labels are wider than tall, so push those beside a cusp further out than those above or below
-    content(pt(angle, r + 0.3 + 0.38 * calc.abs(calc.cos(angle * 1deg))), text(size: 5.5pt, align(center, name)))
+    content(pt(angle, r + 0.3 + 0.38 * calc.abs(calc.cos(angle * 1deg))), text(size: 5.5pt, align(
+      center,
+      name,
+    )))
     // outer arc to the next cusp, labelled with the relation between them
     let next = names.at(calc.rem(i + 1, 5)).at(1)
     let stop = if next > angle { next - 360 } else { next }
     // the arcs run from one theory's label to the next, as each relation works both ways
-    curve-arrow(arc-pts((0, 0), (angle - 16) * 1deg, (stop + 16) * 1deg, r + 0.6), both: true, head: (scale: 0.35), stroke: 0.35pt)
-    content(pt((angle + stop) / 2, r + 0.6), text(size: 5.5pt, align(center, edges.at(i))), fill: white, frame: "rect", stroke: none, padding: 1pt)
+    curve-arrow(
+      arc-pts((0, 0), (angle - 16) * 1deg, (stop + 16) * 1deg, r + 0.6),
+      both: true,
+      head: (scale: 0.35),
+      stroke: 0.35pt,
+    )
+    content(
+      pt((angle + stop) / 2, r + 0.6),
+      text(size: 5.5pt, align(center, edges.at(i))),
+      fill: white,
+      frame: "rect",
+      stroke: none,
+      padding: 1pt,
+    )
   }
   content((0, 0.15), text(size: 5.5pt)[parameter space of])
   content((0, -0.12), text(size: 6pt, weight: "bold")[M-Theory])

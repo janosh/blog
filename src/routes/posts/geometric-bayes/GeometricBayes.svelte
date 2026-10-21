@@ -15,8 +15,7 @@
   id="container"
   bind:this={container}
   bind:clientHeight={size.height}
-  bind:clientWidth={size.width}
->
+  bind:clientWidth={size.width}>
   <FullscreenButton placement="corner" wrapper={container} />
   <ProbabilityRegion
     {size}
@@ -24,16 +23,14 @@
     bind:probability={p_h}
     label="p(H)"
     style="top: 0; left: 0; width: {p_h}%; height: {100 - p_e_given_h}%; background: teal"
-    label_style="left: 50%; top: 0; transform: translate(-50%, calc(-100% - 1ex))"
-  />
+    label_style="left: 50%; top: 0; transform: translate(-50%, calc(-100% - 1ex))" />
   <ProbabilityRegion
     {size}
     dimension="height"
     bind:probability={p_e_given_h}
     label="p(E|H)"
     style="bottom: 0; left: 0; width: {p_h}%; height: {p_e_given_h}%; background: DeepSkyBlue"
-    label_style="left: 0; top: 50%; transform: translate(calc(-100% - 1ex), -50%)"
-  />
+    label_style="left: 0; top: 50%; transform: translate(calc(-100% - 1ex), -50%)" />
   <ProbabilityRegion
     {size}
     dimension="height"
@@ -41,8 +38,7 @@
     label="p(E|¬H)"
     style="bottom: 0; right: 0; width: {100 -
       p_h}%; height: {p_e_given_not_h}%; background: SteelBlue"
-    label_style="right: 0; top: 50%; transform: translate(calc(100% + 1ex), -50%)"
-  />
+    label_style="right: 0; top: 50%; transform: translate(calc(100% + 1ex), -50%)" />
 </div>
 <div id="result">
   <div style:width="{posterior}%">
@@ -85,11 +81,11 @@
     box-sizing: border-box;
     background: SteelBlue;
     border: 2px solid white;
-  }
-  #result div {
-    background: DeepSkyBlue;
-    height: 100%;
-    border-right: 2px solid white;
-    position: relative;
+    div {
+      background: DeepSkyBlue;
+      height: 100%;
+      border-right: 2px solid white;
+      position: relative;
+    }
   }
 </style>

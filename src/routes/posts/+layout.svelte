@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Cover } from '#lib'
+  import Cover from '#lib/Cover.svelte'
   import { heading_anchors, Icon, PrevNext } from 'svelte-widgets'
   import { Calendar } from 'svelte-widgets/icons'
   import type { LayoutProps } from './$types'
@@ -22,10 +22,9 @@
   <br />
   <PrevNext
     items={data.posts.map((post) => ({ ...post, href: post.slug, label: post.title }))}
-    current={slug}
-  >
+    current={slug}>
     {#snippet children({ item, kind })}
-      {@const { href, label, date } = item}
+      {const { href, label, date } = $derived(item)}
       <h3 class="toc-exclude">
         <a {href}>
           {kind === `next` ? `Next →` : `← Previous`}

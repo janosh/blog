@@ -1,6 +1,6 @@
-#import "/notes.typ": note, task, vb, kB, unit
-#import "/numerical-simulations/sheet.typ": fig, panels, sheet, cO
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "/notes.typ": kB, note, task, unit, vb
+#import "/numerical-simulations/sheet.typ": cO, fig, panels, sheet
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": arc-pts, curve-arrow
 
 #show: sheet.with(2, [October 6th, 2015], [Integration of ordinary differential equations])
@@ -42,8 +42,8 @@
   $ (dif y)/(dif t) = f(y) $ <eq:ode>
   for the function $y(t)$ and a general right hand side $f(y)$. This may be integrated discretely with a Runge-Kutta scheme of the form
   $
-       k_1 & = f(y_n), \
-       k_2 & = f(y_n + k_1 Delta t), \
+        k_1 & = f(y_n), \
+        k_2 & = f(y_n + k_1 Delta t), \
     y_(n+1) & = y_n + 1/2 (k_1 + k_2) Delta t.
   $ <eq:rk2>
   Show that the truncation error per step $cO_s$ is of third-order in the step-size $Delta t$, i.e. $cO_s (Delta t^3)$, or in other words, that the scheme is second-order accurate for the global integration error, $cO_T (Delta t^2)$. \
@@ -67,7 +67,7 @@ $
 Inserting this into $y_(n+1)$ as given in eq. @eq:rk2 and using $k_1 = f(y_n)$ yields
 $
   y_(n+1) & = y_n + 1/2 (k_1 + k_2) Delta t \
-          & = y_n + f(y_n) Delta t + 1/2 f'(y_n) f(y_n) Delta t^2 + 1/4 f''(y_n) [f(y_n)]^2 Delta t^3 + cO_s (Delta t^4).
+  & = y_n + f(y_n) Delta t + 1/2 f'(y_n) f(y_n) Delta t^2 + 1/4 f''(y_n) [f(y_n)]^2 Delta t^3 + cO_s (Delta t^4).
 $
 By contrast, when expanding $y_(n+1) = y(t_(n+1)) = y(t_n + Delta t)$ directly, we obtain#footnote[As always, dots indicate derivatives w.r.t. time. Derivatives w.r.t. $y(t)$ are marked by primes.]
 $
@@ -92,7 +92,9 @@ $
   Consider an ionized plasma of hydrogen gas that radiatively cools. Its temperature evolution is governed by the equation
   $ (dif T)/(dif t) = -2/(3 kB) n_upright(H) Lambda(T), $ <eq:cooling>
   where $Lambda(T)$ describes the cooling rate as a function of temperature, $kB = 1.38 times 10^(-16) unit("erg") unit("K")^(-1)$ is Boltzmann's constant, and $n_upright(H)$ is the number density of hydrogen atoms. The cooling rate is a strong function of temperature $T$, which we here approximate by
-  $ Lambda(T) = cases(Lambda_0 (T/T_0)^alpha\, quad & "for" T <= T_0, Lambda_0 (T/T_0)^beta\, & "for" T > T_0), $
+  $
+    Lambda(T) = cases(Lambda_0 (T/T_0)^alpha\, quad & "for" T <= T_0, Lambda_0 (T/T_0)^beta\, & "for" T > T_0),
+  $
   with $Lambda_0 = 10^(-22) unit("erg") unit("cm")^3 unit("s")^(-1)$, $T_0 = 20 thin 000 unit("K")$, $alpha = 10.0$, and $beta = -0.5$. We consider isochoric cooling of gas at density $n_upright(H) = 1.0 unit("cm")^(-3)$, with an initial temperature of $T_upright(i) = 10^7 unit("K")$.
   + Determine the temperature evolution $T(t)$ by integrating eq. @eq:cooling with a second-order explicit Runge-Kutta scheme and a fixed timestep of $Delta t = 10^10 unit("s")$, until the temperature has dropped below 6000~K. Make a plot of the time evolution of the temperature, with a logarithmic scale for temperature and a linear scale for the time.
   + How many steps do you roughly need in part (a) to reach the final temperature? Try to play with the timestep size and see whether you can significantly enlarge the timestep without becoming unstable.
@@ -100,7 +102,10 @@ $
 ]
 
 + A plot of the temperature evolution of the system described by eq. @eq:cooling is shown in @fig:cooling.
-  #figure(fig("cooling-rk2", width: 50%), caption: [Second-order Runge-Kutta temperature evolution]) <fig:cooling>
+  #figure(
+    fig("cooling-rk2", width: 50%),
+    caption: [Second-order Runge-Kutta temperature evolution],
+  ) <fig:cooling>
 + Starting from an initial temperature $T_upright(i) = 10^7 unit("K")$, it took our simulation roughly $54 thin 000$ timesteps to reach the final temperature of $T_upright(f) = 6000 unit("K")$.
 
   As expected, the simulation remains stable upon shrinking of the stepsize by a factor of 10 (see @fig:stepsizes (a)). For comparison, the original simulation is shown in @fig:stepsizes (b). The output also remains invariant when increasing the stepsize by factors of 2 and 4 as shown in @fig:stepsizes (c) and (d), respectively. Upon increasing $Delta t$ by a factor of 6, we introduce the first numerical artifacts (@fig:stepsizes (e)), and when going as far as a factor of 10, the simulation aborts prematurely, i.e. before reaching the final temperature $T_upright(f) = 6000 unit("K")$ (@fig:stepsizes (f)).
@@ -140,10 +145,12 @@ $
   The Lagrangian of this system is given by the expression
   $
     L = & m_1/2 l_1^2 dot(phi.alt)_1^2 + m_2/2 [l_1^2 dot(phi.alt)_1^2 + l_2^2 dot(phi.alt)_2^2 + 2 l_1 l_2 pd1 pd2 cos(p1 - p2)] \
-        & - m_1 g l_1 (1 - cos p1) - m_2 g [l_1 (1 - cos p1) + l_2 (1 - cos p2)]
+    & - m_1 g l_1 (1 - cos p1) - m_2 g [l_1 (1 - cos p1) + l_2 (1 - cos p2)]
   $
   + Derive the Lagrangian equations of motion,
-    $ dif/(dif t) (partial L)/(partial dot(phi.alt)_i) - (partial L)/(partial phi.alt_i) = 0, #h(3em) i in {1, 2} $
+    $
+      dif/(dif t) (partial L)/(partial dot(phi.alt)_i) - (partial L)/(partial phi.alt_i) = 0, #h(3em) i in {1, 2}
+    $
     for the angles $p1$ and $p2$. \
     _Hint_: Declare conjugate momenta $q_i = partial L \/ partial dot(phi.alt)_i$ and _do not_ explicitly carry out the absolute time derivative; it is sufficient if you give $dif q_1 \/ dif t$ and $dif q_2 \/ dif t$.
   + Cast the system of equations into first-order form, such that the dynamics is described by the ODE
@@ -166,13 +173,19 @@ $
 ]
 
 + The conjugate momenta are
-  $ q_1 equiv (partial L)/(partial pd1) = (m_1 + m_2) l_1^2 pd1 + m_2 l_1 l_2 pd2 cos(p1 - p2) $ <eq:q1>
+  $
+    q_1 equiv (partial L)/(partial pd1) = (m_1 + m_2) l_1^2 pd1 + m_2 l_1 l_2 pd2 cos(p1 - p2)
+  $ <eq:q1>
   $ q_2 equiv (partial L)/(partial pd2) = m_2 l_2^2 pd2 + m_2 l_1 l_2 pd1 cos(p1 - p2) $ <eq:q2>
   By the Euler-Lagrange equations, their time derivatives have to equal
-  $ dot(q)_1 = (partial L)/(partial p1) = -m_2 l_1 l_2 pd1 pd2 sin(p1 - p2) - (m_1 + m_2) g l_1 sin p1 $
+  $
+    dot(q)_1 = (partial L)/(partial p1) = -m_2 l_1 l_2 pd1 pd2 sin(p1 - p2) - (m_1 + m_2) g l_1 sin p1
+  $
   $ dot(q)_2 = (partial L)/(partial p2) = m_2 l_1 l_2 pd1 pd2 sin(p1 - p2) - m_2 g l_2 sin p2 $
 + By rewriting eqs. @eq:q1 and @eq:q2 for the conjugate momenta in a vector notation, we obtain
-  $ vec(q_1, q_2) = mat((m_1 + m_2) l_1^2, m_2 l_1 l_2 cos(p1 - p2); m_2 l_1 l_2 cos(p1 - p2), m_2 l_2^2) vec(pd1, pd2) equiv A vec(pd1, pd2). $ <eq:matrix>
+  $
+    vec(q_1, q_2) = mat((m_1 + m_2) l_1^2, m_2 l_1 l_2 cos(p1 - p2); m_2 l_1 l_2 cos(p1 - p2), m_2 l_2^2) vec(pd1, pd2) equiv A vec(pd1, pd2).
+  $ <eq:matrix>
   Since,
   $
     det(A) & = (m_1 + m_2) l_1^2 dot m_2 l_2^2 - m_2^2 l_1^2 l_2^2 cos^2 (p1 - p2) \
@@ -182,7 +195,9 @@ $
   $A$ is invertible and we can easily find an expression for $pd1$, $pd2$ by multiplying eq. @eq:matrix from the left with $A^(-1)$:
   $ vec(pd1, pd2) = A^(-1) vec(q_1, q_2), $ <eq:inverted>
   where the inverse of $A$ is given by
-  $ A^(-1) = 1/det(A) "adj"(A) = 1/det(A) mat(m_2 l_2^2, -m_2 l_1 l_2 cos(p1 - p2); -m_2 l_1 l_2 cos(p1 - p2), (m_1 + m_2) l_1^2). $ <eq:inverse>
+  $
+    A^(-1) = 1/det(A) "adj"(A) = 1/det(A) mat(m_2 l_2^2, -m_2 l_1 l_2 cos(p1 - p2); -m_2 l_1 l_2 cos(p1 - p2), (m_1 + m_2) l_1^2).
+  $ <eq:inverse>
   By inserting eq. @eq:inverse into eq. @eq:inverted, we can read off the angular velocities,
   $ pd1 = inv(1, 1) q_1 + inv(1, 2) q_2, $ <eq:phi1-dot>
   $ pd2 = inv(2, 1) q_1 + inv(2, 2) q_2. $ <eq:phi2-dot>

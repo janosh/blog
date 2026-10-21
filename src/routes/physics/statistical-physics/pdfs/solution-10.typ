@@ -1,6 +1,6 @@
-#import "/notes.typ": task, vb, kB, tr, one, ev, bra, ket, braket, eqby
-#import "/statistical-physics/sheet.typ": points, sheet, cH
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "/notes.typ": bra, braket, eqby, ev, kB, ket, one, task, tr, vb
+#import "/statistical-physics/sheet.typ": cH, points, sheet
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": arc-pts, curve-arrow, plot-axis-heads
 #import "@preview/cetz-plot:0.1.4": plot
 
@@ -34,7 +34,11 @@
   arc((0, 0.45), start: 90deg, stop: 55deg, radius: 0.45, stroke: luma(120) + 0.4pt)
   // inside its arc: above it the label would sit on the dashed equator
   content((0.13, 0.3), text(size: 8pt, fill: luma(100), $theta$))
-  curve-arrow(arc-pts((0.01, -0.006), 230deg, 330deg, 0.28), head: (scale: 0.4), stroke: luma(120) + 0.4pt)
+  curve-arrow(
+    arc-pts((0.01, -0.006), 230deg, 330deg, 0.28),
+    head: (scale: 0.4),
+    stroke: luma(120) + 0.4pt,
+  )
   // below its arc, clear of the x_1 axis it used to sit on
   content((0.07, -0.385), text(size: 8pt, fill: luma(100), $phi$))
 })
@@ -44,28 +48,44 @@
 #let energy-plots = grid(
   columns: 2,
   column-gutter: 1.5em,
-  canvas({ plot-axis-heads; plot.plot(
-    size: (5.5, 4),
-    x-label: $beta$,
-    y-label: $ev(E) \/ planck omega$,
-    x-tick-step: 2,
-    y-tick-step: 0.5,
-    axis-style: "school-book",
-    y-min: 0,
-    y-max: 2.2,
-    plot.add(b => 0.5 * (1 + 4 / (calc.exp(b) - 1)), domain: (0.85, 11), samples: 200, style: (stroke: blue + 0.8pt)),
-  ) }),
-  canvas({ plot-axis-heads; plot.plot(
-    size: (5.5, 4),
-    x-label: $omega$,
-    y-label: $ev(E) \/ kB T$,
-    x-tick-step: 2,
-    y-tick-step: 1,
-    axis-style: "school-book",
-    y-min: 0,
-    y-max: 5.5,
-    plot.add(w => if w == 0 { 2 } else { w / 2 * (1 + 4 / (calc.exp(w) - 1)) }, domain: (0, 11), samples: 200, style: (stroke: blue + 0.8pt)),
-  ) }),
+  canvas({
+    plot-axis-heads
+    plot.plot(
+      size: (5.5, 4),
+      x-label: $beta$,
+      y-label: $ev(E) \/ planck omega$,
+      x-tick-step: 2,
+      y-tick-step: 0.5,
+      axis-style: "school-book",
+      y-min: 0,
+      y-max: 2.2,
+      plot.add(
+        b => 0.5 * (1 + 4 / (calc.exp(b) - 1)),
+        domain: (0.85, 11),
+        samples: 200,
+        style: (stroke: blue + 0.8pt),
+      ),
+    )
+  }),
+  canvas({
+    plot-axis-heads
+    plot.plot(
+      size: (5.5, 4),
+      x-label: $omega$,
+      y-label: $ev(E) \/ kB T$,
+      x-tick-step: 2,
+      y-tick-step: 1,
+      axis-style: "school-book",
+      y-min: 0,
+      y-max: 5.5,
+      plot.add(
+        w => if w == 0 { 2 } else { w / 2 * (1 + 4 / (calc.exp(w) - 1)) },
+        domain: (0, 11),
+        samples: 200,
+        style: (stroke: blue + 0.8pt),
+      ),
+    )
+  }),
 )
 
 = Trace of linear operators #points(3)
@@ -91,7 +111,9 @@
     & = sum_i braket(b_i, A, b_i).
   $
 + By definition,
-  $ tr(A B) = sum_n braket(e_n, A B, e_n) = sum_(m,n) braket(e_n, A, e_m) braket(e_m, B, e_n) = sum_(m,n) braket(e_m, B, e_n) braket(e_n, A, e_m) = tr(B A). $ <eq:cyclic-two>
+  $
+    tr(A B) = sum_n braket(e_n, A B, e_n) = sum_(m,n) braket(e_n, A, e_m) braket(e_m, B, e_n) = sum_(m,n) braket(e_m, B, e_n) braket(e_n, A, e_m) = tr(B A).
+  $ <eq:cyclic-two>
   In the case of three operators, @eq:cyclic-two implies cyclicity of the trace, i.e.
   $ tr(A B C) = tr(C A B) = tr(B C A). $ <eq:cyclic>
 + $U$ unitary means $U^dagger = U^(-1)$. Thus, using @eq:cyclic,
@@ -99,7 +121,7 @@
 + The $2 times 2$-unit matrix and the Pauli matrices are linearly independent, so they form a basis of the four-dimensional space of complex $2 times 2$-matrices. We can thus write the density operator
   $
     rho & = sum_(i=0)^3 a_i sigma_i = a_0 mat(1, 0; 0, 1) + a_1 mat(0, 1; 1, 0) + a_2 mat(0, -i; i, 0) + a_3 mat(1, 0; 0, -1) \
-        & = mat(a_0 + a_3, a_1 - i a_2; a_1 + i a_2, a_0 - a_3).
+    & = mat(a_0 + a_3, a_1 - i a_2; a_1 + i a_2, a_0 - a_3).
   $ <eq:rho-pauli>
   Any density operator must satisfy
   #set enum(numbering: "i)")
@@ -110,7 +132,9 @@
   i) allows us to restrict the coefficients $a_i$ to the real numbers. ii) requires $a_0 = 1/2$, so @eq:rho-pauli becomes#footnote[In @eq:rho-bloch, we rescaled the $a_i -> a_i/2$ for $i in {1, 2, 3}$.]
   $ rho = 1/2 (one_2 + ba dot bsigma), $ <eq:rho-bloch>
   where $ba in RR^3$ is known as the Bloch vector. For a given density matrix, it can be calculated as the expectation value of the Pauli matrices,
-  $ ev(sigma_i) = tr(sigma_i rho) = 1/2 underbrace(tr(sigma_i), 0) + 1/2 sum_(j=1)^3 a_j underbrace(tr(sigma_i sigma_j), 2 delta_(i j)) = a_i, #h(3em) "i.e." ba = ev(bsigma). $ <eq:bloch-ev>
+  $
+    ev(sigma_i) = tr(sigma_i rho) = 1/2 underbrace(tr(sigma_i), 0) + 1/2 sum_(j=1)^3 a_j underbrace(tr(sigma_i sigma_j), 2 delta_(i j)) = a_i, #h(3em) "i.e." ba = ev(bsigma).
+  $ <eq:bloch-ev>
   Since $ba dot bsigma$ has eigenvalues $plus.minus |ba|$ (its square is $|ba|^2 one_2$ and it is traceless), $rho$ as in @eq:rho-bloch has eigenvalues
   $ lambda_plus.minus = 1/2 (1 plus.minus |ba|). $
   iii) requires that $lambda_plus.minus >= 0$, so $ba$ must satisfy $|ba| <= 1$. Thus all spin-$1/2$ density matrices lie on or within the so-called _Bloch sphere_ of radius $|ba| = 1$ and are fully determined by the Bloch vector $ba$.
@@ -131,7 +155,9 @@
 ]
 
 + Neutrons are spin-$1/2$ particles. As such, they occupy states in a Hilbert space $cH tilde.eq CC^2$, meaning all considerations concerning density operators and Bloch vectors from exercise 1.d) apply. The Bloch vector for a beam containing equal parts $x$- and $y$-polarized neutrons reads $ba = (1/2, 1/2, 0)$ which results in a density operator
-  $ rho eqby("eq:rho-bloch") 1/2 (one_2 + 1/2 sigma_1 + 1/2 sigma_2) = 1/2 mat(1, 1/2 - i/2; 1/2 + i/2, 1). $ <eq:rho-beam>
+  $
+    rho eqby("eq:rho-bloch") 1/2 (one_2 + 1/2 sigma_1 + 1/2 sigma_2) = 1/2 mat(1, 1/2 - i/2; 1/2 + i/2, 1).
+  $ <eq:rho-beam>
 + Recalling eq. @eq:bloch-ev, we can immediately state the spin operator's expectation value,
   $ ev(bs) = planck/2 ev(bsigma) = planck/2 ba = planck/4 vec(1, 1, 0). $
 + $rho$ as defined in @eq:rho-beam has eigenvalues
@@ -151,7 +177,9 @@ $ rho_m = sum_({n | E_n in I_Delta}) 1/Zm ket(n) bra(n) = 1/Zm P_Delta, $ <eq:rh
 where $P_Delta$ defined as
 $ P_Delta = sum_({n | E_n in I_Delta}) ket(n) bra(n) $
 projects onto the subspace of accessible microstates $cH_Delta subset cH$. It follows from the density operator's normalization condition $tr(rho) limits(=)^! 1$ that $Zm = tr[P_Delta]$. Inserting @eq:rho-micro into @eq:von-neumann yields
-$ S = -kB tr[1/Zm P_Delta ln(1/Zm P_Delta)] = kB 1/Zm ln(Zm) underbrace(tr[P_Delta], = Zm) - kB/Zm tr[P_Delta ln(P_Delta)]. $ <eq:s-micro>
+$
+  S = -kB tr[1/Zm P_Delta ln(1/Zm P_Delta)] = kB 1/Zm ln(Zm) underbrace(tr[P_Delta], = Zm) - kB/Zm tr[P_Delta ln(P_Delta)].
+$ <eq:s-micro>
 As we showed in exercise 1, the trace is basis independent. We may therefore evaluate the second term using an energy eigenbasis in which $P_Delta$ has diagonal form with eigenvalue one for every state that lies in $cH_Delta$ and zero else. The logarithm of a diagonal matrix is just the logarithm of the eigenvalues. Thus, $ln(P_Delta)$ vanishes wherever $P_Delta$ has unit entry, while the zero entries contribute $0 ln 0 = lim_(x -> 0) x ln x = 0$. Hence, the product $P_Delta ln(P_Delta)$ vanishes identically and the von Neumann entropy @eq:s-micro simplifies to
 $ S = kB ln(Zm). $
 
@@ -170,14 +198,22 @@ $ S = kB ln(Zm). $
   To form a complete#footnote[Completeness here means that the span of basis vectors includes (in fact coincides with) the whole space.] eigenbasis of $H$, we need $d$ eigenstates. In general, $d$ is not finite and then neither is the cardinality of the basis.#footnote[We are working with separable Hilbert spaces which contain countable dense subsets, meaning even if the number of basis states becomes infinite, they will always be countable.] Denoting the basis vectors $ket(psi_(m j))$, where $m in {0, ..., n} subset NN_0$ counts the eigenvalues and $j in {1, ..., m + 1}$ their degeneracy, @eq:z-trace can be written
   $
     Z_c & = sum_(m=0)^n sum_(j=1)^(m+1) bra(psi_(m j)) underbrace(e^(-beta H) ket(psi_(m j)), e^(-beta E_m) ket(psi_(m j))) = sum_(m=0)^n e^(-beta E_m) sum_(j=1)^(m+1) underbrace(chevron.l psi_(m j)|psi_(m j) chevron.r, 1) \
-        & = sum_(m=0)^n (m + 1) e^(-beta E_m).
+    & = sum_(m=0)^n (m + 1) e^(-beta E_m).
   $ <eq:z-sum>
 + For $E_m = planck omega (m + 1/2)$, $omega > 0$ and $n -> infinity$, @eq:z-sum becomes
-  $ Z_c = sum_(m=0)^infinity (m + 1) e^(-beta planck omega (m + 1/2)) = e^(-epsilon/2) sum_(m=0)^infinity (m + 1) e^(-m epsilon) = e^(-epsilon/2) (1 - partial_epsilon) sum_(m=0)^infinity e^(-m epsilon), $
+  $
+    Z_c = sum_(m=0)^infinity (m + 1) e^(-beta planck omega (m + 1/2)) = e^(-epsilon/2) sum_(m=0)^infinity (m + 1) e^(-m epsilon) = e^(-epsilon/2) (1 - partial_epsilon) sum_(m=0)^infinity e^(-m epsilon),
+  $
   where we defined the ratio of oscillatory and thermal energy $epsilon = (planck omega)/(kB T) > 0$. Since $e^(-epsilon) < 1$, by the geometric series we have
-  $ Z_c = e^(-epsilon/2) (1 - partial_epsilon) 1/(1 - e^(-epsilon)) = e^(-epsilon/2) (1/(1 - e^(-epsilon)) + e^(-epsilon)/(1 - e^(-epsilon))^2) = e^(3/2 epsilon)/(e^epsilon - 1)^2. $
+  $
+    Z_c = e^(-epsilon/2) (1 - partial_epsilon) 1/(1 - e^(-epsilon)) = e^(-epsilon/2) (1/(1 - e^(-epsilon)) + e^(-epsilon)/(1 - e^(-epsilon))^2) = e^(3/2 epsilon)/(e^epsilon - 1)^2.
+  $
   The expected energy follows immediately from the partition function,
-  $ ev(E) = -1/Z_c partial_beta Z_c = -1/Z_c (3/2 planck omega - 2 planck omega e^epsilon/(e^epsilon - 1)) Z_c = (planck omega)/2 (1 + 4/(e^(beta omega planck) - 1)), $
+  $
+    ev(E) = -1/Z_c partial_beta Z_c = -1/Z_c (3/2 planck omega - 2 planck omega e^epsilon/(e^epsilon - 1)) Z_c = (planck omega)/2 (1 + 4/(e^(beta omega planck) - 1)),
+  $
   which approaches the ground state energy of the harmonic oscillator $1/2 planck omega$ for $beta -> infinity$, i.e. $T -> 0$. Interestingly, as can be seen from the right-hand plot below, the expected energy is not a monotonic function of $omega$ but rather decreases at first for increasing angular frequency before approaching a linear relation. In the static case $omega -> 0$, we find
-  $ lim_(omega -> 0) ev(E) = lim_(omega -> 0) (2 planck omega)/(e^(beta omega planck) - 1) = 2 kB T. $
+  $
+    lim_(omega -> 0) ev(E) = lim_(omega -> 0) (2 planck omega)/(e^(beta omega planck) - 1) = 2 kB T.
+  $
   #align(center, energy-plots)

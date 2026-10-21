@@ -1,6 +1,6 @@
-#import "/notes.typ": task, vb, kB, eqby, pd
+#import "/notes.typ": eqby, kB, pd, task, vb
 #import "/statistical-physics/sheet.typ": points, sheet
-#import "@preview/cetz:0.5.2": canvas
+#import "@preview/cetz:0.5.3": canvas
 #import "/curve-arrow.typ": plot-axis-heads
 #import "@preview/cetz-plot:0.1.4": plot
 
@@ -25,9 +25,26 @@
     legend: "inner-north-east",
     legend-style: (item: (spacing: 0.15)),
     {
-      plot.add(t => calc.sqrt(1 / t - 1), domain: (0.12, 1), samples: 200, style: (stroke: blue + 0.8pt), label: text(size: 7pt, $(T_c \/ T - 1)^(1\/2)$))
-      plot.add(t => calc.sqrt(3) * calc.pow(t, 1.5), domain: (0, 1.1), style: (stroke: red + 0.8pt), label: text(size: 7pt, $sqrt(3) (T \/ T_c)^(3\/2)$))
-      plot.add(t => calc.sqrt(3) * calc.pow(t, 1.5) * calc.sqrt(1 / t - 1), domain: (0.001, 1), samples: 200, style: (stroke: rgb("#ff8000") + 0.8pt), label: text(size: 7pt, $m_c (T)$))
+      plot.add(
+        t => calc.sqrt(1 / t - 1),
+        domain: (0.12, 1),
+        samples: 200,
+        style: (stroke: blue + 0.8pt),
+        label: text(size: 7pt, $(T_c \/ T - 1)^(1\/2)$),
+      )
+      plot.add(
+        t => calc.sqrt(3) * calc.pow(t, 1.5),
+        domain: (0, 1.1),
+        style: (stroke: red + 0.8pt),
+        label: text(size: 7pt, $sqrt(3) (T \/ T_c)^(3\/2)$),
+      )
+      plot.add(
+        t => calc.sqrt(3) * calc.pow(t, 1.5) * calc.sqrt(1 / t - 1),
+        domain: (0.001, 1),
+        samples: 200,
+        style: (stroke: rgb("#ff8000") + 0.8pt),
+        label: text(size: 7pt, $m_c (T)$),
+      )
     },
   )
 })
@@ -59,7 +76,9 @@
 #task[Calculate the canonical partition function for a system of $N$ classical harmonic oscillators, and determine the thermodynamics of this system.]
 
 The Hamiltonian for a single classical harmonic oscillator in $n$ dimensions with isotropic potential and continuous degrees of freedom $bq$ and $bp$ reads $H_1 (bp, bq) = bp^2/(2 m) + k/2 bq^2$ with $omega = sqrt(k \/ m)$. Its canonical partition function can be computed using Gaussian integrals,
-$ Z_1 (T) = 1/h^n integral_(RR^n) integral_(RR^n) e^(-beta H_1 (bp, bq)) dif^n q dif^n p = 1/h^n (2 pi m \/ beta)^(n/2) (2 pi \/ beta k)^(n/2) = 1/(beta planck omega)^n. $
+$
+  Z_1 (T) = 1/h^n integral_(RR^n) integral_(RR^n) e^(-beta H_1 (bp, bq)) dif^n q dif^n p = 1/h^n (2 pi m \/ beta)^(n/2) (2 pi \/ beta k)^(n/2) = 1/(beta planck omega)^n.
+$
 Assuming the oscillators to be both distinguishable and non-interacting, the partition function for a system of $N$ such oscillators is just a product of single-oscillator partition functions,
 $ Z(T, N) = Z_1 (T)^N = 1/(beta planck omega)^(n N). $
 This results in the Helmholtz free energy
@@ -123,15 +142,17 @@ $ F = -1/beta ln(Z_c). $ <eq:free-energy>
 We will leave $h != 0$ for now and take $h = 0$ only in the end. Inserting @eq:ising into @eq:partition, we get
 $
   Z_c & = sum_(s_1, ..., s_N in {plus.minus 1}) e^(beta (J sum_(i=1)^N s_i s_(i+1) + h sum_(i=1)^N s_i)) \
-      & = sum_(s_1, ..., s_N in {plus.minus 1}) e^(beta (J s_1 s_2 + h s_1)) ... e^(beta (J s_N s_1 + h s_N)) \
-      & = sum_(s_1, ..., s_N in {plus.minus 1}) M_(s_1 s_2) M_(s_2 s_3) ... M_(s_N s_1),
+  & = sum_(s_1, ..., s_N in {plus.minus 1}) e^(beta (J s_1 s_2 + h s_1)) ... e^(beta (J s_N s_1 + h s_N)) \
+  & = sum_(s_1, ..., s_N in {plus.minus 1}) M_(s_1 s_2) M_(s_2 s_3) ... M_(s_N s_1),
 $
 where the $M_(s s')$ are matrix elements defined by
 $ M_(s s') = e^(beta J s s' + beta h s). $
 This allows us to write the partition function as:
 $ Z_c = sum_(s_1 in {plus.minus 1}) (M^N)_(s_1 s_1) = "tr"(M^N) = lambda_1^N + lambda_2^N, $
 where $lambda_i$ are the two eigenvalues of $M$ and we used that the trace is basis independent, so we may perform it in a basis in which $M$ takes diagonal form.#footnote[Note that $M$ has two distinct real eigenvalues (see below) and is therefore diagonalizable.] Let $lambda_1$ be the eigenvalue of larger magnitude. In the thermodynamic limit, we then get
-$ lim_(N -> infinity) Z_c = lim_(N -> infinity) lambda_1^N (1 + lambda_2^N \/ lambda_1^N) tilde lambda_1^N. $
+$
+  lim_(N -> infinity) Z_c = lim_(N -> infinity) lambda_1^N (1 + lambda_2^N \/ lambda_1^N) tilde lambda_1^N.
+$
 Hence, all we need to do to find $Z_c$ is to compute the larger of the two eigenvalues of
 $ M = mat(e^(beta (J + h)), e^(beta (-J + h)); e^(-beta (J + h)), e^(beta (J - h))). $
 The eigenvalues of a general $2 times 2$ matrix $A$ are
@@ -139,20 +160,22 @@ $ lambda_plus.minus = "tr"(A)/2 plus.minus sqrt("tr"(A)^2/4 - det(A)). $
 For $M$, we get
 $
   "tr"(M) & = e^(beta (J - h)) + e^(beta (h + J)) #h(3em) && det(M) = e^(beta (h + J) - beta (h - J)) - e^(beta (h - J) - beta (h + J)) \
-          & = 2 e^(beta J) cosh(beta h), && #h(4.4em) = 2 sinh(2 beta J).
+  & = 2 e^(beta J) cosh(beta h), && #h(4.4em) = 2 sinh(2 beta J).
 $
 Thus the larger eigenvalue reads
 $ lambda_1 = e^(beta J) cosh(beta h) + sqrt(e^(2 beta J) sinh^2 (beta h) + e^(-2 beta J)), $
 and the free energy per spin is
 $
   f(h, T) & = lim_(N -> infinity) F(h, T)/N eqby("eq:free-energy") -kB T lim_(N -> infinity) 1/N ln[Z_c (h, T)] \
-          & = -kB T ln[e^(beta J) cosh(beta h) + sqrt(e^(-2 beta J) + sinh^2 (beta h) e^(2 beta J))].
+  & = -kB T ln[e^(beta J) cosh(beta h) + sqrt(e^(-2 beta J) + sinh^2 (beta h) e^(2 beta J))].
 $
 For vanishing field $h = 0$ this result simplifies to
 $ f(0, T) = -kB T ln(e^(beta J) + e^(-beta J)) = -kB T ln(2 cosh(beta J)). $
 
 *$d = 2$* #h(0.5em) In two dimensions, the Ising model is still solvable for vanishing external field. This is the Onsager solution, presented in Kerson Huang's "Statistical Mechanics" (pp. 268 - 293). Reproducing here the full derivation would be too lengthy. The final result, eq. (15.133), for the free energy per spin reads
-$ beta f(0, T) = -ln[2 cosh(2 beta J)] - 1/(2 pi) integral_0^pi dif phi ln[1/2 (1 + sqrt(1 - kappa^2 sin^2 (phi)))], $
+$
+  beta f(0, T) = -ln[2 cosh(2 beta J)] - 1/(2 pi) integral_0^pi dif phi ln[1/2 (1 + sqrt(1 - kappa^2 sin^2 (phi)))],
+$
 where $kappa = 2 tanh(2 beta J) \/ cosh(2 beta J)$. The interesting thing about this solution is that it displays a phase transition at a critical temperature. This can be seen simply from the fact that the elliptic integral has a singularity at $kappa = 1$. This divergence turns out to be a logarithmic one. The value of the critical temperature is found to be
 $ 2 tanh^2 ((2 J)/(kB T_c)) limits(=)^! 1 wide => wide T_c approx 2.27 J/kB. $
 The magnetization may also be computed (another tedious task). The deceptively simple result

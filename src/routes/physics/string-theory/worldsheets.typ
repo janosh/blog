@@ -1,6 +1,6 @@
 // Worldsheet topologies of the oriented open and closed string, shared by the string theory
 // exam sheet and exam solution.
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": arc-pts, bezier-pts, curve-arrow
 
 // Worldsheets of open and closed strings at tree level and one loop (top) and the compact
@@ -30,7 +30,12 @@
 
 #let shapes(size) = {
   import draw: *
-  let lbl(pt, body, anchor: "center") = content(pt, text(size: size, body), anchor: anchor, padding: 1.2pt)
+  let lbl(pt, body, anchor: "center") = content(
+    pt,
+    text(size: size, body),
+    anchor: anchor,
+    padding: 1.2pt,
+  )
   let tree-outline = {
     bezier((0, 0.8), (3, 0), (1, 0.8), (2, 0))
     bezier((0, 0), (3, -0.8), (1, 0), (2, -0.8))
@@ -74,7 +79,14 @@
     arc((0, 0.4), start: 90deg, stop: 270deg, radius: (0.14, 0.4), anchor: "origin")
     circle((3, -0.4), radius: (0.22, 0.4))
     for x in (1, 2) {
-      arc((x, strip-top(x) - 0.4), start: -90deg, stop: 90deg, radius: (0.13, 0.4), anchor: "origin", stroke: dashed)
+      arc(
+        (x, strip-top(x) - 0.4),
+        start: -90deg,
+        stop: 90deg,
+        radius: (0.13, 0.4),
+        anchor: "origin",
+        stroke: dashed,
+      )
     }
     curve-arrow(arc-pts((0, 0.4), 235deg, 125deg, (0.32, 0.52)), head: head, stroke: thin)
     lbl((-0.2, -0.05), $sigma$, anchor: "north")
@@ -113,7 +125,12 @@
       line((x, -0.7 - edge), (x, 0.7 - edge), stroke: dashed)
       lbl((x, -0.7 - edge), name, anchor: "north")
     }
-    curve-arrow(bezier-pts((-0.45, 1.05), (0.45, 1.05), (0, 1.22)), both: true, head: head, stroke: thin)
+    curve-arrow(
+      bezier-pts((-0.45, 1.05), (0.45, 1.05), (0, 1.22)),
+      both: true,
+      head: head,
+      stroke: thin,
+    )
     lbl((-0.5, 1.08), $tau$, anchor: "east")
     line((0.95, -0.7), (0.95, 0.7), mark: tip, stroke: thin)
     lbl((0.98, 0), $sigma$, anchor: "west")
@@ -158,10 +175,21 @@
     shape
   })
   let (open-tree, open-loop, disk, cylinder, closed-tree, closed-loop, sphere, torus) = shapes(size)
-  let (open-tree, open-loop, closed-tree, closed-loop) = (open-tree, open-loop, closed-tree, closed-loop).map(draw-shape)
-  let (disk, cylinder, sphere, torus) = (disk, cylinder, sphere, torus).map(draw-shape.with(zoom: 1.5))
+  let (open-tree, open-loop, closed-tree, closed-loop) = (
+    open-tree,
+    open-loop,
+    closed-tree,
+    closed-loop,
+  ).map(draw-shape)
+  let (disk, cylinder, sphere, torus) = (disk, cylinder, sphere, torus).map(
+    draw-shape.with(zoom: 1.5),
+  )
   // vertical equals sign linking a worldsheet to the surface it is equivalent to
-  let equals-down = box(inset: (y: 2pt), stack(dir: ltr, spacing: 0.22 * length, ..(line(angle: 90deg, length: 0.7 * length, stroke: 0.5pt),) * 2))
+  let equals-down = box(inset: (y: 2pt), stack(
+    dir: ltr,
+    spacing: 0.22 * length,
+    ..(line(angle: 90deg, length: 0.7 * length, stroke: 0.5pt),) * 2,
+  ))
   let panel(tree, loop, bottom-tree, bottom-loop) = grid(
     columns: (auto, auto, auto),
     align: center + horizon,

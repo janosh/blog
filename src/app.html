@@ -6,31 +6,16 @@
     <meta name="author" content="Janosh Riebesell" />
     <meta name="color-scheme" content="light dark" />
 
-    <!-- Theme switching (prevent flash before Svelte hydrates) -->
-    <script>
-      const mode = localStorage.theme
-      const theme =
-        mode === 'light' || mode === 'dark'
-          ? mode
-          : matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light'
-      document.documentElement.style.colorScheme = theme
-      document.documentElement.dataset.theme = theme
-    </script>
-
     <script
       defer
       data-domain="janosh.dev"
-      src="https://plausible.io/js/plausible.js"
-    ></script>
+      src="https://plausible.io/js/plausible.js"></script>
 
     <link
       rel="alternate"
       type="application/rss+xml"
       title="janosh.dev posts"
-      href="/rss.xml"
-    />
+      href="/rss.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
     %sveltekit.head%

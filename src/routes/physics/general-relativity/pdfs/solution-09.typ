@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [General Relativity -- Exercise Sheet 9],
@@ -65,7 +65,16 @@ As shown in problem 2 of the last assignment, $V_"eff" (r)$'s plot is of the for
   line((0, y-zero), (w + 0.2, y-zero), mark: (end: "stealth", fill: black))
   content((w + 0.35, y-zero), $r$, anchor: "west")
   content((0, h + 0.35), $V_"eff" (r)$, anchor: "south")
-  sketch-curve(r => -1 / r + 12.5 / (r * r) - 25 / (r * r * r), 0.01, 40, y0, y1, w, h, stroke: 0.9pt)
+  sketch-curve(
+    r => -1 / r + 12.5 / (r * r) - 25 / (r * r * r),
+    0.01,
+    40,
+    y0,
+    y1,
+    w,
+    h,
+    stroke: 0.9pt,
+  )
 }))
 
 So the question can be answered by checking if the spaceship's energy is large enough to traverse the black hole's potential barrier. Since the energy is constant, we can calculate it for all $r$ by looking at $E(r, dot(r)) = dot(r)^2/2 + V_"eff" (r)$ for $r = r_oo = oo$ and $dot(r) = dot(r)_oo = c/sqrt(2)$. Since $V_"eff" (r = r_oo) = 0$, we simply have
@@ -92,14 +101,18 @@ Therefore, the spaceship rebounds before reaching the top of the potential barri
   The linearized field equations can be written as
   $ partial^sigma partial_sigma h_(mu nu) = -(16 pi G)/c^4 (T_(mu nu) - T/2 eta_(mu nu)). $
   The solution for $h_(mu nu)$, known from electrodynamics, is
-  $ h_(mu nu) (vr, t) = -(4 G)/c^4 integral dd(3, r') (U_(mu nu) (vr', t - |vr - vr'| \/ c))/(|vr - vr'|), $
+  $
+    h_(mu nu) (vr, t) = -(4 G)/c^4 integral dd(3, r') (U_(mu nu) (vr', t - |vr - vr'| \/ c))/(|vr - vr'|),
+  $
   where $U_(mu nu) = T_(mu nu) - T/2 eta_(mu nu)$. The energy-momentum tensor reads
   $ T^(mu nu) = (rho + P/c^2) u^mu u^nu - P eta^(mu nu). $
   Assume the source of the gravitational field to be a sphere with radius $R$ and homogeneous mass density $rho$, rotating with angular frequency $omega$. Assume $P = 0$ and only keep terms linear in $v/c = (omega R)/c$. Calculate the static fields $h_(mu nu) (vr)$.
 ]
 
 In the static case of a time-independent gravitational field, the time derivatives vanish and the linearized field equations become
-$ partial^sigma partial_sigma h_(mu nu) = Delta h_(mu nu) - underbrace(partial_(c t)^2 h_(mu nu), 0) = Delta h_(mu nu) = -(16 pi G)/c^4 (T_(mu nu) - T/2 eta_(mu nu)), $
+$
+  partial^sigma partial_sigma h_(mu nu) = Delta h_(mu nu) - underbrace(partial_(c t)^2 h_(mu nu), 0) = Delta h_(mu nu) = -(16 pi G)/c^4 (T_(mu nu) - T/2 eta_(mu nu)),
+$
 which is just Poisson's equation, solved by
 $ h_(mu nu) (vr) = -(4 G)/c^4 integral dd(3, r') (U_(mu nu) (vr'))/(|vr - vr'|). $
 Now we turn our attention towards $U_(mu nu) (vr)$. Applying approximations as indicated by the exercise ($P = 0$, $v^2/c^2 = (omega^2 R^2)/c^2 approx 0$) we can specify
@@ -160,7 +173,9 @@ $
 Interestingly, due to $vw times ez$, the off-diagonal elements of $underline(h)(vr)$ vanish along the axis of rotation ($vw times ez$ has no component along $vw$), so as one would expect in the case of a perfect sphere, an observer sitting on the axis of rotation cannot (based on the gravitational field) distinguish between a rotating and a non-rotating field source.
 
 With $M = 4/3 pi rho R^3$ and $vw times ez = vw times vr \/ r$ for a general direction of $vr$, the exterior result reads
-$ h_(0 i) (vr) = (4 G M R^2)/(5 c^3 r^3) (vw times vr)_i = (4 G M R^2)/(5 c^3 r^3) epsilon_(i j k) omega^j x^k, quad r >= R. $
+$
+  h_(0 i) (vr) = (4 G M R^2)/(5 c^3 r^3) (vw times vr)_i = (4 G M R^2)/(5 c^3 r^3) epsilon_(i j k) omega^j x^k, quad r >= R.
+$
 Its contravariant components $h^(0 i) = eta^(00) eta^(i i) h_(0 i) = -h_(0 i)$ carry the opposite sign; they coincide with the expression quoted on sheet 11 (there labelled $h_(0 i)$), which would also follow from the covariant components if one used $u^mu$ instead of $u_mu$ in $T_(mu nu)$.
 
 = Problem 4 (Extra: Falling into a black hole) [5 points]

@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, tagged, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [General Relativity -- Exercise Sheet 8],
@@ -47,7 +47,9 @@ $ R_(mu nu) = 0. $
   Compute the entries $R_(00)$, $R_(11)$ and $R_(10)$ of the Ricci tensor.
 ]
 
-$ R_(mu nu) := chr(rho, mu rho\, nu) - chr(rho, mu nu\, rho) + chr(sigma, mu rho) chr(rho, sigma nu) - chr(sigma, mu nu) chr(rho, sigma rho). $
+$
+  R_(mu nu) := chr(rho, mu rho\, nu) - chr(rho, mu nu\, rho) + chr(sigma, mu rho) chr(rho, sigma nu) - chr(sigma, mu nu) chr(rho, sigma rho).
+$
 
 $
   R_(00) & = partial_0 chr(rho, 0 rho) - partial_rho chr(rho, 00) + chr(sigma, 0 rho) chr(rho, sigma 0) - chr(sigma, 00) chr(rho, sigma rho) \
@@ -87,10 +89,14 @@ Symmetries of a metric are characterized by the existence of Killing vectors. Si
 $ [V^((i)), V^((j))] = V^((k)), quad i, j, k in {1, 2, 3}, quad i != j != k != i $
 as those of the two-sphere $S^2$, we may conclude that our metric assumes spherical symmetry.
 
-#task(label: "d")[For each individual entry of the Ricci tensor eq. (1) holds. What does that say about $dot(A)$ if you consider $R_(10)$ in this vacuum?]
+#task(
+  label: "d",
+)[For each individual entry of the Ricci tensor eq. (1) holds. What does that say about $dot(A)$ if you consider $R_(10)$ in this vacuum?]
 
 Assuming $A(r, t) != 0 med forall r, t$, we infer
-$ 0 attach(=, t: !) R_(10) = -dot(A)/(A r) quad ==> quad dot(A) = 0, quad A(r, t) = A(r) "outside the origin, i.e." r != 0. $
+$
+  0 attach(=, t: !) R_(10) = -dot(A)/(A r) quad ==> quad dot(A) = 0, quad A(r, t) = A(r) "outside the origin, i.e." r != 0.
+$
 
 #task(label: "e")[Calculate $R_(00)/B + R_(11)/A$.]
 
@@ -99,9 +105,13 @@ $
   & quad + (B'' - dot.double(A))/(2A B) + (dot(A) dot(B) - B'^2)/(4A B^2) + (dot(A)^2 - A' B')/(4A^2 B) - A'/(A^2 r) = -B'/(A B r) - A'/(A^2 r).
 $
 
-#task(label: "f")[Using $R_(00)/B + R_(11)/A = 0$ and your previous result, show that $dif/(dif r) log(A B) = 0$, therefore $A B = "const"$ (w.r.t. change in $r$). What does that say about $dot(B)$ given your knowledge of $dot(A)$?]
+#task(
+  label: "f",
+)[Using $R_(00)/B + R_(11)/A = 0$ and your previous result, show that $dif/(dif r) log(A B) = 0$, therefore $A B = "const"$ (w.r.t. change in $r$). What does that say about $dot(B)$ given your knowledge of $dot(A)$?]
 
-$ 0 attach(=, t: !) R_(00)/B + R_(11)/A = -B'/(A B r) - A'/(A^2 r) quad attach(<==>, t: dot (-A r)) quad 0 = (A' B + A B')/(A B) = dif/(dif r) log(A B). $
+$
+  0 attach(=, t: !) R_(00)/B + R_(11)/A = -B'/(A B r) - A'/(A^2 r) quad attach(<==>, t: dot (-A r)) quad 0 = (A' B + A B')/(A B) = dif/(dif r) log(A B).
+$
 Since $A B$ does not depend on $r$, we have $A(r, t) B(r, t) = f(t)$, and with $dot(A) = 0$ from part d) this gives $B(r, t) = f(t)\/A(r)$. So $dot(B)$ need not vanish identically, but its time dependence is a mere factor $f(t)$ that can be absorbed into a new time coordinate $t'$ with $dif t' = sqrt(f(t)) dif t$, since $B dif t^2 = f(t) dif t^2 \/ A(r) = dif t'^2 \/ A(r)$. In these coordinates both metric functions are time-independent, i.e. $dot(B) = dot(A) = 0$: the field is static, which is Birkhoff's theorem.
 
 = Problem 2 (Piep piep kleiner Satellit) [15 points]
@@ -111,7 +121,9 @@ Since $A B$ does not depend on $r$, we have $A(r, t) B(r, t) = f(t)$, and with $
   $ "diag"(g) = (B(r), -A(r), -r^2, -r^2 sin^2 theta). $
 ]
 
-#task(label: "a")[Calculate $(dd(2, x)^0)/(dif lambda^2) = (dd(2, t))/(dif lambda^2)$ via the geodesic equation.]
+#task(
+  label: "a",
+)[Calculate $(dd(2, x)^0)/(dif lambda^2) = (dd(2, t))/(dif lambda^2)$ via the geodesic equation.]
 
 Since $A(r)$ and $B(r)$ are independent of $t$ now, we may use the dot notation to indicate differentiation w.r.t. $lambda$, i.e. $dot(x)^mu = (dif x^mu)/(dif lambda)$. The geodesic equation then reads
 $ dot.double(x)^mu + chr(mu, rho sigma) dot(x)^rho dot(x)^sigma = 0. $
@@ -129,7 +141,9 @@ $
   What are $f$ and $g$?
 ]
 
-$ B (dd(2, t))/(dif lambda^2) + underbrace((dif B)/(dif r) (dif r)/(dif lambda), dif B \/ dif lambda) (dif t)/(dif lambda) = B (dd(2, t))/(dif lambda^2) + (dif B)/(dif lambda) (dif t)/(dif lambda) = dif/(dif lambda) (B (dif t)/(dif lambda)) = 0. $
+$
+  B (dd(2, t))/(dif lambda^2) + underbrace((dif B)/(dif r) (dif r)/(dif lambda), dif B \/ dif lambda) (dif t)/(dif lambda) = B (dd(2, t))/(dif lambda^2) + (dif B)/(dif lambda) (dif t)/(dif lambda) = dif/(dif lambda) (B (dif t)/(dif lambda)) = 0.
+$
 Thus, we found $B (dif t)/(dif lambda) = B dot(t)$ to be constant w.r.t. $lambda$.
 
 #task(label: "c")[
@@ -146,7 +160,9 @@ The geodesic equation for $phi$ yields $r^2 (dif phi)/(dif lambda) equiv L$ to b
 
 #task(label: "d")[
   Show that the last interesting geodesic equation, the one for $r$, delivers
-  $ (dd(2, r))/(dif lambda^2) + (F^2 B')/(2A B^2) + A'/(2A) ((dif r)/(dif lambda))^2 - L^2/(A r^3) = 0. $
+  $
+    (dd(2, r))/(dif lambda^2) + (F^2 B')/(2A B^2) + A'/(2A) ((dif r)/(dif lambda))^2 - L^2/(A r^3) = 0.
+  $
 ]
 
 $
@@ -193,7 +209,9 @@ $
 $
 setting $epsilon = c^2$ and $dot(r) = 0$ for a circular orbit in the second step. Here $x^0 = c t$, since $g_(00) = B$ is dimensionless while $g_(mu nu) dot(x)^mu dot(x)^nu = epsilon = c^2$, so that $F = B dif x^0 \/ dif tau = B c dif t \/ dif tau$.
 
-#task(label: "i")[Now we want to get rid of the $L$-dependency. In order to do this, we impose $dif V_"eff" (r) \/ dif r = 0$. Solve this for $L^2\/(c^2 r^2)$ to arrive at an expression for $dif t\/dif tau$ free of $L$.]
+#task(
+  label: "i",
+)[Now we want to get rid of the $L$-dependency. In order to do this, we impose $dif V_"eff" (r) \/ dif r = 0$. Solve this for $L^2\/(c^2 r^2)$ to arrive at an expression for $dif t\/dif tau$ free of $L$.]
 
 $
   (dif V_"eff")/(dif r) & = (G M)/r^2 - L^2/r^3 + (3 G M L^2)/(c^2 r^4) = (G M)/r^2 + ((3 G M)/r^2 - c^2/r) L^2/(c^2 r^2) attach(=, t: !) 0 \
@@ -232,8 +250,28 @@ Plots of $V_"eff" (r)$ and $V'_"eff" (r)$ for different $L$:
 #align(center, grid(
   columns: 2,
   column-gutter: 1.5cm,
-  potential-sketch(veff(10), veff(25), 0.01, 40, -0.4, 0.25, $V_"eff" (r)$, (2.0, 3.2), (1.0, 2.45)),
-  potential-sketch(dveff(10), dveff(25), 0.01, 40, -0.06, 0.06, $V'_"eff" (r)$, (2.0, 2.6), (1.2, 1.45)),
+  potential-sketch(
+    veff(10),
+    veff(25),
+    0.01,
+    40,
+    -0.4,
+    0.25,
+    $V_"eff" (r)$,
+    (2.0, 3.2),
+    (1.0, 2.45),
+  ),
+  potential-sketch(
+    dveff(10),
+    dveff(25),
+    0.01,
+    40,
+    -0.06,
+    0.06,
+    $V'_"eff" (r)$,
+    (2.0, 2.6),
+    (1.2, 1.45),
+  ),
 ))
 
 These plots are very different from those drawn for Newtonian gravity. For one, the potential goes to $-oo$, rather than $+oo$, as $r -> 0$. Secondly, $V_"eff" (r)$ exhibits maxima (whereas $V_"Newt" (r)$ may only have minima or no extrema at all, depending on $L$), allowing for unstable circular orbits of e.g. a satellite around a black hole.
@@ -260,7 +298,7 @@ where $A'/A + B'/B = ln(A)' + ln(B)' = ln(A)' + ln(A^(-1))' = ln(A)' - ln(A)' = 
 We now use $B(r) = A^(-1)(r) = 1 - (2a)/r$, i.e. $A B = 1$ and $A' \/ A^2 = -B'$, to simplify
 $
   R & = -B'' - (4 B')/r + 2/r^2 (1 - B) = -(1 - (2a)/r)'' - 4/r (1 - (2a)/r)' + 2/r^2 (2a)/r \
-  & = (4a)/r^3 - (8a)/r^3 + (4a)/r^3 = 0.
+    & = (4a)/r^3 - (8a)/r^3 + (4a)/r^3 = 0.
 $
 As expected, $R = 0$ for all $r > 0$. Nothing happens at $r = R_s$: the curvature is perfectly regular there, so the apparent singularity of the metric at the Schwarzschild radius is merely an artifact of the coordinates.
 

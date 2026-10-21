@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Cover } from '#lib'
+  import Cover from '#lib/Cover.svelte'
   import { heading_anchors } from 'svelte-widgets'
   import type { LayoutProps } from './$types'
 

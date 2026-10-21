@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, nord, notes, tagged, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [Mid-Semester Exam on Quantum Field Theory I],
@@ -23,7 +23,9 @@
 #let k6 = rgb("#00838f")
 #let vertex(pt) = draw.circle(pt, radius: 0.045, fill: black, stroke: none)
 // optional vertex labels (x, y) as in the handwritten diagrams
-#let vlbl(pt, body, anchor) = if body != none { draw.content(pt, text(size: 7.5pt, body), anchor: anchor) }
+#let vlbl(pt, body, anchor) = if body != none {
+  draw.content(pt, text(size: 7.5pt, body), anchor: anchor)
+}
 #let figure-eight(s: 0.22, x: none) = bubble({
   draw.circle((0, s), radius: s)
   draw.circle((0, -s), radius: s)
@@ -52,7 +54,9 @@
 
 #task[
   Consider a free complex scalar field $phi(x)$ with action
-  #tagged(1, $ S = integral dd(4, x) (partial^mu phi^dagger partial_mu phi - m^2 phi^dagger phi), quad phi = phi(x) "and" phi^dagger = phi^dagger (x). $)
+  #tagged(1, $
+    S = integral dd(4, x) (partial^mu phi^dagger partial_mu phi - m^2 phi^dagger phi), quad phi = phi(x) "and" phi^dagger = phi^dagger (x).
+  $)
 ]
 
 #task(label: "a")[Derive the equation of motion for $phi(x)$.]
@@ -67,10 +71,14 @@ $ (partial cal(L))/(partial phi) - partial_mu (partial cal(L))/(partial(partial_
 Inserting the Lagrangian in brackets in (1) into this expression and varying with respect to $phi^dagger$, since we are tasked to find the equation of motion for $phi$, results in
 $ -m^2 phi - partial_mu (partial^mu phi) = 0 quad ==> quad (partial^2 + m^2) phi = 0. $
 
-#task(label: "b")[Derive the expression for the canonically conjugate momentum density to $phi(x)$ and compute the Hamiltonian density $cal(H)$.]
+#task(
+  label: "b",
+)[Derive the expression for the canonically conjugate momentum density to $phi(x)$ and compute the Hamiltonian density $cal(H)$.]
 
 The canonically conjugate momentum density is defined as
-$ pi(x) = (partial cal(L))/(partial(partial_t phi(x))) = partial_t phi^dagger (x) = dot(phi)^dagger (x). $
+$
+  pi(x) = (partial cal(L))/(partial(partial_t phi(x))) = partial_t phi^dagger (x) = dot(phi)^dagger (x).
+$
 The Hamiltonian density in turn is defined as
 $ cal(H) = sum_i pi_i (x) dot(phi)_i (x) - cal(L), $
 where the sum runs over all independent pairs of conjugate fields and momentum densities. Since the complex scalar field has two degrees of freedom, $phi(x)$ and $phi^dagger (x)$, this sum contributes two terms:
@@ -82,7 +90,9 @@ $
 
 #task(label: "c")[
   The mode expansion for $phi(x)$ takes the form
-  #tagged(2, $ phi(x) = integral (dd(3, p))/(2 pi)^3 1/sqrt(2 E_p) (a(p) e^(-i p x) + b^dagger (p) e^(i p x)). $)
+  #tagged(2, $
+    phi(x) = integral (dd(3, p))/(2 pi)^3 1/sqrt(2 E_p) (a(p) e^(-i p x) + b^dagger (p) e^(i p x)).
+  $)
   Make an ansatz for the commutation relations of the modes $a(p)$, $a^dagger (p)$, $b(p)$ and $b^dagger (p)$ such that when you explicitly compute the equal-time commutator $[phi(t, arrow(x)), dot(phi)^dagger (t, arrow(y))]$ you obtain the right result for canonical quantization.
 ]
 
@@ -115,7 +125,9 @@ $
   and derive the associated Noether current and the Noether charge $Q$ in terms of the fundamental fields. _Hint:_ $Q = integral dd(3, x) j^0 (x)$ and $j^mu (x) = (partial cal(L))/(partial(partial_mu phi)) delta phi - F^mu$.
 ]
 
-$ S' = integral dd(4, x) \(partial^mu phi^dagger (x) underbrace(e^(-i alpha) partial_mu e^(i alpha), partial_mu) phi(x) - m^2 phi^dagger (x) underbrace(e^(-i alpha) e^(i alpha), 1) phi(x)\) = S. $
+$
+  S' = integral dd(4, x) \(partial^mu phi^dagger (x) underbrace(e^(-i alpha) partial_mu e^(i alpha), partial_mu) phi(x) - m^2 phi^dagger (x) underbrace(e^(-i alpha) e^(i alpha), 1) phi(x)\) = S.
+$
 Since $alpha in RR$ generates a continuous symmetry, we can Taylor expand the transformed fields in terms of infinitesimal variations of the original fields, i.e.
 $
   phi(x) -> phi'(x, alpha) & = phi(x) + alpha delta phi(x) + alpha^2/2 delta^2 phi(x) + alpha^3/3! delta^3 phi(x) + dots.c \
@@ -131,7 +143,9 @@ $
 However, since we already know that the Lagrangian as well as the action remain unchanged by the transformation, it follows that
 $ delta^n cal(L) = 0 quad forall n in NN. $
 We now have all the necessary parts to assemble the Noether current $j^mu$ associated with this transformation:
-$ j^mu = sum_"d.o.f." (partial cal(L))/(partial(partial_mu phi)) delta phi - F^mu = (partial cal(L))/(partial(partial_mu phi)) delta phi + (partial cal(L))/(partial(partial_mu phi^dagger)) delta phi^dagger - F^mu = (partial^mu phi^dagger) i phi - (partial^mu phi) i phi^dagger - F^mu, $
+$
+  j^mu = sum_"d.o.f." (partial cal(L))/(partial(partial_mu phi)) delta phi - F^mu = (partial cal(L))/(partial(partial_mu phi)) delta phi + (partial cal(L))/(partial(partial_mu phi^dagger)) delta phi^dagger - F^mu = (partial^mu phi^dagger) i phi - (partial^mu phi) i phi^dagger - F^mu,
+$
 where $F^mu$, due to $partial_mu F^mu := delta cal(L) = 0$, is just a constant which can be set to zero, i.e.
 $ j^mu = i (phi partial^mu phi^dagger - phi^dagger partial^mu phi). $
 The charge then follows as
@@ -177,9 +191,13 @@ where we used $a(q) |0 chevron.r = b(q) |0 chevron.r = 0$ both times in the seco
 
 #task[This time consider the real scalar field $phi(x)$.]
 
-#task(label: "a")[Show that the time-ordered product $T phi(x_1) phi(x_2)$ and the normal-ordered product $nord(phi(x_1) phi(x_2))$ are both symmetric under the interchange of $x_1$ and $x_2$.]
+#task(
+  label: "a",
+)[Show that the time-ordered product $T phi(x_1) phi(x_2)$ and the normal-ordered product $nord(phi(x_1) phi(x_2))$ are both symmetric under the interchange of $x_1$ and $x_2$.]
 
-$ T phi(x_1) phi(x_2) = cases(phi(x_1) phi(x_2) & "if" x_1^0 > x_2^0, phi(x_2) phi(x_1) & "if" x_2^0 > x_1^0) = T phi(x_2) phi(x_1). $
+$
+  T phi(x_1) phi(x_2) = cases(phi(x_1) phi(x_2) & "if" x_1^0 > x_2^0, phi(x_2) phi(x_1) & "if" x_2^0 > x_1^0) = T phi(x_2) phi(x_1).
+$
 Splitting the field into its annihilation and creation parts, $phi = phi^+ + phi^-$, and moving all creation parts to the left,
 $
   nord(phi(x_1) phi(x_2)) & = nord([phi^+ (x_1) + phi^- (x_1)][phi^+ (x_2) + phi^- (x_2)]) \
@@ -189,14 +207,20 @@ $
 $
 which agree since $phi^+$ commutes with $phi^+$ and $phi^-$ with $phi^-$. #h(1fr) $square$
 
-#task(label: "b")[Deduce that the Feynman propagator, $D_F (x_1 - x_2)$, has the same symmetry property.]
+#task(
+  label: "b",
+)[Deduce that the Feynman propagator, $D_F (x_1 - x_2)$, has the same symmetry property.]
 
-$ D_F (x_1 - x_2) := chevron.l 0 | T phi(x_1) phi(x_2) | 0 chevron.r attach(=, t: "a)") chevron.l 0 | T phi(x_2) phi(x_1) | 0 chevron.r = D_F (x_2 - x_1). $
+$
+  D_F (x_1 - x_2) := chevron.l 0 | T phi(x_1) phi(x_2) | 0 chevron.r attach(=, t: "a)") chevron.l 0 | T phi(x_2) phi(x_1) | 0 chevron.r = D_F (x_2 - x_1).
+$
 
 #task(label: "c")[
   Check Wick's theorem for the case of three scalar fields,
-  #tagged(5, $ T phi(x_1) phi(x_2) phi(x_3) & = nord(phi(x_1) phi(x_2) phi(x_3)) + phi(x_1) D_F (x_2 - x_3) \
-    & quad + phi(x_2) D_F (x_3 - x_1) + phi(x_3) D_F (x_1 - x_2). $)
+  #tagged(5, $
+    T phi(x_1) phi(x_2) phi(x_3) & = nord(phi(x_1) phi(x_2) phi(x_3)) + phi(x_1) D_F (x_2 - x_3) \
+                                 & quad + phi(x_2) D_F (x_3 - x_1) + phi(x_3) D_F (x_1 - x_2).
+  $)
 ]
 
 For brevity, instead of $phi(x_1)$, $phi(x_2)$ and $phi(x_3)$ we write $phi_1$, $phi_2$ and $phi_3$. Now assuming $x_1^0 >= x_2^0 >= x_3^0$, we can write
@@ -212,9 +236,13 @@ $
   & quad + (phi_1^+ + phi_1^-)[phi_2^+, phi_3^-] + (phi_2^+ + phi_2^-)[phi_1^+, phi_3^-] + (phi_3^+ + phi_3^-)[phi_1^+, phi_2^-],
 $
 where we used
-$ D_F (x_1 - x_2) = chevron.l 0 | T phi(x_1) phi(x_2) | 0 chevron.r = cases([phi^+ (x_1), phi^- (x_2)] & "for" x_1^0 > x_2^0, [phi^+ (x_2), phi^- (x_1)] & "for" x_2^0 > x_1^0.) $
+$
+  D_F (x_1 - x_2) = chevron.l 0 | T phi(x_1) phi(x_2) | 0 chevron.r = cases([phi^+ (x_1), phi^- (x_2)] & "for" x_1^0 > x_2^0, [phi^+ (x_2), phi^- (x_1)] & "for" x_2^0 > x_1^0.)
+$
 Making use of the fact that the commutators of the free modes $phi^+ (x)$ and $phi^- (y)$ are simply c-numbers, i.e.
-$ [phi^+ (x), phi^- (y)] = integral (dd(3, p))/(2 pi)^3 e^(-i p x)/sqrt(2 E_p) integral (dd(3, q))/(2 pi)^3 e^(i q y)/sqrt(2 E_q) underbrace([a(p), a^dagger (q)], (2 pi)^3 delta^((3)) (arrow(p) - arrow(q))) = integral (dd(3, p))/(2 pi)^3 e^(-i p (x - y))/(2 E_p) = D(x - y), $
+$
+  [phi^+ (x), phi^- (y)] = integral (dd(3, p))/(2 pi)^3 e^(-i p x)/sqrt(2 E_p) integral (dd(3, q))/(2 pi)^3 e^(i q y)/sqrt(2 E_q) underbrace([a(p), a^dagger (q)], (2 pi)^3 delta^((3)) (arrow(p) - arrow(q))) = integral (dd(3, p))/(2 pi)^3 e^(-i p (x - y))/(2 E_p) = D(x - y),
+$
 we can move them past any free mode. Writing out each commutator, $[phi_i^+, phi_j^-] = phi_i^+ phi_j^- - phi_j^- phi_i^+$, the second terms cancel the normal-ordered products of the first line that have a creation part to the left of an annihilation part, and the first terms restore them in time order (cancelling pairs underlined in matching colors):
 $
   & = phi_1^+ phi_2^+ phi_3^+ + phi_3^- phi_1^+ phi_2^+ + phi_2^- phi_1^+ phi_3^+ + phi_2^- phi_3^- phi_1^+ + phi_1^- phi_2^+ phi_3^+ + phi_1^- phi_3^- phi_2^+ + phi_1^- phi_2^- phi_3^+ + phi_1^- phi_2^- phi_3^- \
@@ -233,12 +261,18 @@ Since we have shown in parts a) and b) that both the normal-ordered product and 
   $ cal(L) = 1/2 partial_mu phi partial^mu phi - 1/2 m^2 phi^2 - lambda/4! phi^4. $
 ]
 
-#task(label: "d")[Examine $chevron.l 0 | S | 0 chevron.r$ to order $lambda^2$ in this theory and identify the different diagrams that arise from an application of Wick's theorem. _Hint:_ $chevron.l 0 | S | 0 chevron.r = chevron.l 0 | T exp[-i integral_(-oo)^oo dd(t) H_I (t)] | 0 chevron.r$.]
+#task(
+  label: "d",
+)[Examine $chevron.l 0 | S | 0 chevron.r$ to order $lambda^2$ in this theory and identify the different diagrams that arise from an application of Wick's theorem. _Hint:_ $chevron.l 0 | S | 0 chevron.r = chevron.l 0 | T exp[-i integral_(-oo)^oo dd(t) H_I (t)] | 0 chevron.r$.]
 
 To expand the expression given as a hint to second order in the coupling constant $lambda$, we first need a relation between $H_I (t)$ and $cal(L)_"int" = -lambda/4! phi^4$. Differing from what one might expect from the definitions of interaction picture operators such as
-$ phi_I (t, arrow(x)) := e^(i H_0 (t - t_0)) phi(t_0, arrow(x)) e^(-i H_0 (t - t_0)) quad "and" quad pi_I (t, arrow(x)) := e^(i H_0 (t - t_0)) pi(t_0, arrow(x)) e^(-i H_0 (t - t_0)), $
+$
+  phi_I (t, arrow(x)) := e^(i H_0 (t - t_0)) phi(t_0, arrow(x)) e^(-i H_0 (t - t_0)) quad "and" quad pi_I (t, arrow(x)) := e^(i H_0 (t - t_0)) pi(t_0, arrow(x)) e^(-i H_0 (t - t_0)),
+$
 $H_I (t)$ is not equal to $e^(i H_0 (t - t_0)) H(t_0) e^(-i H_0 (t - t_0))$ but rather
-$ H_I (t) := e^(i H_0 (t - t_0)) H_"int" (t_0) e^(-i H_0 (t - t_0)), quad "where" quad H(t) = H_0 (t) + H_"int" (t). $
+$
+  H_I (t) := e^(i H_0 (t - t_0)) H_"int" (t_0) e^(-i H_0 (t - t_0)), quad "where" quad H(t) = H_0 (t) + H_"int" (t).
+$
 Now since $L = L_0 + L_"int"$ and $H = integral dd(3, x) pi(t, arrow(x)) dot(phi)(t, arrow(x)) - L_0 - L_"int" = H_0 + H_"int"$, we can see that $H_"int" = -L_"int"$, i.e. performing a Legendre transformation to move from the Lagrangian to the Hamiltonian does not introduce new interaction terms as long as the Lagrangian does not contain interactions with time derivatives of the field. Otherwise
 $ pi(t, arrow(x)) = (partial cal(L))/(partial dot(phi)(t, arrow(x))) $
 would contain higher powers of the field than just the first. We now have the necessary relation
@@ -252,7 +286,9 @@ $
   & = 1 - i lambda/4! integral dd(4, x) chevron.l 0 | T phi^4 (x) | 0 chevron.r - lambda^2/(2 dot 4!^2) integral dd(4, x) integral dd(4, y) chevron.l 0 | T phi^4 (x) phi^4 (y) | 0 chevron.r + cal(O)(lambda^3).
 $
 To find the Feynman diagrams these terms represent, we should be aware that we are looking at vacuum-to-vacuum processes without external particles. Therefore, when applying Wick's theorem, we need all fields to be contracted. We first look at $chevron.l 0 | T phi^4 (x) | 0 chevron.r$. Its normal-ordered part has vanishing vacuum expectation value, and the four fields can be fully contracted in 3 ways:
-$ chevron.l 0 | T phi^4 (x) | 0 chevron.r = underbrace(chevron.l 0 | nord(phi^4 (x)) | 0 chevron.r, 0) + 3 D_F (0)^2 = 3 #figure-eight(x: $x$), quad 1/S = 3/4! = 1/8. $
+$
+  chevron.l 0 | T phi^4 (x) | 0 chevron.r = underbrace(chevron.l 0 | nord(phi^4 (x)) | 0 chevron.r, 0) + 3 D_F (0)^2 = 3 #figure-eight(x: $x$), quad 1/S = 3/4! = 1/8.
+$
 The second-order term gives, with $9 + 72 + 24 = 105 = 7!!$ full contractions of eight fields,
 $
   chevron.l 0 | T phi^4 (x) phi^4 (y) | 0 chevron.r & = 9 D_F (0)^4 + 72 D_F (0)^2 D_F (x - y)^2 + 24 D_F (x - y)^4 \
@@ -266,5 +302,7 @@ with symmetry factors $1/S = 9/(2 dot 4!^2) = 1/128$, $72/(2 dot 4!^2) = 1/16$ a
 ]
 
 Combining all diagrams and their combinatorial factors found in d) into a sum,
-$ chevron.l 0 | S | 0 chevron.r = 1 + (-i lambda) (1/8 #figure-eight()) + (-i lambda)^2/2 (1/8 #figure-eight())^2 + (-i lambda)^2/2 (1/8 #double-eight()) + (-i lambda)^2/2 (1/24 #melon()) + cal(O)(lambda^3), $
+$
+  chevron.l 0 | S | 0 chevron.r = 1 + (-i lambda) (1/8 #figure-eight()) + (-i lambda)^2/2 (1/8 #figure-eight())^2 + (-i lambda)^2/2 (1/8 #double-eight()) + (-i lambda)^2/2 (1/24 #melon()) + cal(O)(lambda^3),
+$
 which agrees to order $lambda^2$ with the expansion of the exponential, $exp(X) = 1 + X + X^2/2 + dots.c$, where each bubble type $X$ carries its factor $(-i lambda)^V \/ S$ ($V$ the number of vertices) and the square of the first-order bubble reproduces the disconnected diagram.

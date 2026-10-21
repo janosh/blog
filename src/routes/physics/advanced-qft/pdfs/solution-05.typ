@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, tagged, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [Quantum Field Theory II -- Assignment 5],
@@ -9,19 +9,22 @@
 
 // One-loop diagram of phi^4 theory: a loop with a vertex at each of the given angles,
 // each vertex carrying two external legs.
-#let loop-diagram(..angles, r: 0.55, leg: 0.75) = box(baseline: 40%, inset: (y: 3pt), canvas(length: 1cm, {
-  import draw: *
-  set-style(stroke: 0.7pt)
-  circle((0, 0), radius: r)
-  let angles = angles.pos()
-  let spread = if angles.len() == 1 { 90deg } else { 42deg }
-  for a in angles {
-    let v = (r * calc.cos(a), r * calc.sin(a))
-    for s in (-spread, spread) {
-      line(v, (v.at(0) + leg * calc.cos(a + s), v.at(1) + leg * calc.sin(a + s)))
+#let loop-diagram(..angles, r: 0.55, leg: 0.75) = box(baseline: 40%, inset: (y: 3pt), canvas(
+  length: 1cm,
+  {
+    import draw: *
+    set-style(stroke: 0.7pt)
+    circle((0, 0), radius: r)
+    let angles = angles.pos()
+    let spread = if angles.len() == 1 { 90deg } else { 42deg }
+    for a in angles {
+      let v = (r * calc.cos(a), r * calc.sin(a))
+      for s in (-spread, spread) {
+        line(v, (v.at(0) + leg * calc.cos(a + s), v.at(1) + leg * calc.sin(a + s)))
+      }
     }
-  }
-}))
+  },
+))
 #let tadpole = loop-diagram(-90deg)
 #let two-vertex = loop-diagram(180deg, 0deg)
 #let three-vertex = loop-diagram(180deg, 0deg, 90deg)
@@ -30,32 +33,46 @@
 
 #task[
   On assignment sheet 4, we looked at how to compute the Coleman--Weinberg potential to one loop for a $phi.alt^4$ theory using path integral techniques. This week, we compare this result to that computed from only using Feynman diagrams. Recalling that
-  #tagged(1, $ S[phi.alt] = integral dd(4, x) (-1/2 phi.alt(x) (partial_x^2 + tilde(m)^2) phi.alt(x) - lambda/4! phi.alt^4 (x)). $)
+  #tagged(1, $
+    S[phi.alt] = integral dd(4, x) (-1/2 phi.alt(x) (partial_x^2 + tilde(m)^2) phi.alt(x) - lambda/4! phi.alt^4 (x)).
+  $)
 ]
 
-#task(label: "a")[Draw all 1-loop diagrams of $phi.alt^4$ theory (with an arbitrary number of legs), up to order $lambda^3$.]
+#task(
+  label: "a",
+)[Draw all 1-loop diagrams of $phi.alt^4$ theory (with an arbitrary number of legs), up to order $lambda^3$.]
 
 $ lambda: #tadpole #h(3em) lambda^2: #two-vertex #h(3em) lambda^3: #three-vertex $
 
 #task(label: "b")[
   Show that
-  #tagged(2, $ Gamma[phi.alt] approx S[phi.alt] - i ln integral cal(D) phi e^(-1/2 integral dd(x) dif y phi(x) G_0^(-1) (x, y; phi.alt) phi(y)) = S[phi.alt] + i/2 tr ln G_0^(-1) (phi.alt) $)
+  #tagged(2, $
+    Gamma[phi.alt] approx S[phi.alt] - i ln integral cal(D) phi e^(-1/2 integral dd(x) dif y phi(x) G_0^(-1) (x, y; phi.alt) phi(y)) = S[phi.alt] + i/2 tr ln G_0^(-1) (phi.alt)
+  $)
   with $G_0^(-1) (x, y; phi.alt) = i (partial_x^2 + m^2 + lambda/2 phi.alt^2 (x)) delta(x - y) equiv G_0^(-1) (x, y; phi.alt = 0) + i lambda/2 phi.alt^2 (x) delta(x - y)$.
 
   _Hint:_ You may recall that $ln(det A) = tr(ln A)$.
 ]
 
 To obtain the second equality, we only need to show
-$ -i ln integral cal(D) phi e^(-1/2 integral dd(x) dif y phi(x) G_0^(-1) (x, y; phi.alt) phi(y)) = i/2 tr ln(G_0^(-1) (phi.alt)). $
+$
+  -i ln integral cal(D) phi e^(-1/2 integral dd(x) dif y phi(x) G_0^(-1) (x, y; phi.alt) phi(y)) = i/2 tr ln(G_0^(-1) (phi.alt)).
+$
 We use the result of exercise 3.2 d) to perform the path integral
-$ integral cal(D) phi e^(-1/2 integral dd(x) dif y phi(x) G_0^(-1) (x, y; phi.alt) phi(y)) equiv integral cal(D) phi e^(-1/2 phi dot G_0^(-1) (phi.alt) dot phi) = sqrt(((2 pi)^n)/(det G_0^(-1) (phi.alt))), $
+$
+  integral cal(D) phi e^(-1/2 integral dd(x) dif y phi(x) G_0^(-1) (x, y; phi.alt) phi(y)) equiv integral cal(D) phi e^(-1/2 phi dot G_0^(-1) (phi.alt) dot phi) = sqrt(((2 pi)^n)/(det G_0^(-1) (phi.alt))),
+$
 where $n = dim(cal(D) phi)$ is the dimensionality of the path integral measure. Reinserting this expression into what we want to show gives
-$ -i ln sqrt(((2 pi)^n)/(det G_0^(-1) (phi.alt))) = i/2 ln(det G_0^(-1) (phi.alt)) - i/2 n ln(2 pi) = i/2 tr ln(G_0^(-1) (phi.alt)) - i/2 n ln(2 pi). $
+$
+  -i ln sqrt(((2 pi)^n)/(det G_0^(-1) (phi.alt))) = i/2 ln(det G_0^(-1) (phi.alt)) - i/2 n ln(2 pi) = i/2 tr ln(G_0^(-1) (phi.alt)) - i/2 n ln(2 pi).
+$
 Apparently, we obtain an extra term of $-i/2 n ln(2 pi)$ and thus cannot confirm eq. (2).
 
 #block(breakable: false)[#task(label: "c")[
   Writing $ln(G_0^(-1) (phi.alt)) = ln(G_0^(-1) (0)) + ln(G_0 (0) G_0^(-1) (phi.alt))$ with
-  #tagged(5, $ (G_0 (0) G_0^(-1) (phi.alt))(x, y) = delta(x - y) + G_0 (x, y; 0) i lambda/2 phi.alt^2 (y), $)
+  #tagged(5, $
+    (G_0 (0) G_0^(-1) (phi.alt))(x, y) = delta(x - y) + G_0 (x, y; 0) i lambda/2 phi.alt^2 (y),
+  $)
   expand the logarithm and identify your diagrams in part a) with the terms in your expansion.
 ]]
 
@@ -78,10 +95,14 @@ $
 $
 where the last equivalence holds only up to symmetry factors.
 
-#task(label: "d")[Verify that this indeed reproduces $V_"eff" = V^"tree" + V^"1-loop"$ of last week's assignment.]
+#task(
+  label: "d",
+)[Verify that this indeed reproduces $V_"eff" = V^"tree" + V^"1-loop"$ of last week's assignment.]
 
 In the referred-to problem 4.2, we were considering a constant background field, i.e. $phi.alt(x_i) = phi.alt_0 in RR thick forall i$. Inserting for the propagator
-$ G(x_1, x_2; 0) = integral (dd(4, p_1))/(2 pi)^4 i/(p_1^2 - m^2 + i epsilon) e^(-i p_1 (x_1 - x_2)), $
+$
+  G(x_1, x_2; 0) = integral (dd(4, p_1))/(2 pi)^4 i/(p_1^2 - m^2 + i epsilon) e^(-i p_1 (x_1 - x_2)),
+$
 #block(sticky: true)[we get]
 $
   #tadpole & = -lambda/4 integral dd(x_1) integral (dd(4, p_1))/(2 pi)^4 (i e^(-i p_1 (x_1 - x_1)))/(p_1^2 - m^2 + i epsilon) phi.alt_0^2 = -lambda/4 phi.alt_0^2 "Vol"_(RR^(1,3)) integral (dd(4, p_1))/(2 pi)^4 i/(p_1^2 - m^2 + i epsilon), \

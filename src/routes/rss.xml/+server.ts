@@ -1,19 +1,23 @@
+import favicon_png from '#lib/favicon.png'
+import { describe } from '#lib/server/excerpt.js'
 import { posts } from '#lib/server/posts.js'
 import { homepage } from '#root/package.json'
+import { escape_html } from 'svelte-widgets/utils'
 
 export const prerender = true
 
-const escape_xml = (text: string) =>
-  text.replaceAll(`&`, `&amp;`).replaceAll(`<`, `&lt;`).replaceAll(`>`, `&gt;`)
-
 export const GET = () => {
-  const items = posts.map(({ title, slug, date, tags }) => {
+  const items = posts.map((post) => {
+    const { title, slug, date, tags } = post
     const url = `${homepage}/posts/${slug}`
-    const categories = tags.map((tag) => `<category>${escape_xml(tag)}</category>`)
+    const description = describe(`posts`, post)
+    if (description === undefined) throw new Error(`post ${slug} has no description`)
+    const categories = tags.map((tag) => `<category>${escape_html(tag)}</category>`)
     return `<item>
-      <title>${escape_xml(title)}</title>
+      <title>${escape_html(title)}</title>
       <link>${url}</link>
       <guid>${url}</guid>
+      <description>${escape_html(description)}</description>
       <pubDate>${new Date(date).toUTCString()}</pubDate>
       ${categories.join(``)}
     </item>`
@@ -26,6 +30,11 @@ export const GET = () => {
     <link>${homepage}</link>
     <description>Posts by Janosh Riebesell on physics, machine learning, materials science and web development</description>
     <language>en</language>
+    <image>
+      <url>${new URL(favicon_png, homepage).href}</url>
+      <title>janosh.dev</title>
+      <link>${homepage}</link>
+    </image>
     <atom:link href="${homepage}/rss.xml" rel="self" type="application/rss+xml" />
     ${items.join(`\n`)}
   </channel>

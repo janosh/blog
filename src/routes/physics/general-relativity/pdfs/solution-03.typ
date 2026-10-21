@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, tagged, task
-#import "@preview/cetz:0.5.2": canvas, decorations, draw
+#import "@preview/cetz:0.5.3": canvas, decorations, draw
 
 #show: notes.with(
   title: [General Relativity -- Exercise Sheet 3],
@@ -24,15 +24,23 @@
 #task(label: "a")[Calculate $g_(mu nu)$.]
 
 As stated in lecture 5, $g_(mu nu)$ is simply the inverse of $g^(mu nu)$. Since $g^(mu nu)$ is diagonal, its inverse can be computed by inverting all entries.
-$ g_(mu nu) = (g^(mu nu))^(-1) quad ==> quad "diag"({g_(mu nu)}_(#idx($mu$, $nu$))) = (1/a, 1/b, -b, cot(c)). $
+$
+  g_(mu nu) = (g^(mu nu))^(-1) quad ==> quad "diag"({g_(mu nu)}_(#idx($mu$, $nu$))) = (1/a, 1/b, -b, cot(c)).
+$
 
-#task(label: "b")[Let's assume that we're in Cartesian coordinates $(t, x, y, z)$. What is the line element $dif s^2$?]
+#task(
+  label: "b",
+)[Let's assume that we're in Cartesian coordinates $(t, x, y, z)$. What is the line element $dif s^2$?]
 
-$ dif s^2 = dif arrow(s) dot dif arrow(s) = dif s_mu dif s^mu = g_(mu nu) dif s^mu dif s^nu = 1/a dif t^2 + 1/b dif x^2 - b dif y^2 + cot(c) dif z^2. $
+$
+  dif s^2 = dif arrow(s) dot dif arrow(s) = dif s_mu dif s^mu = g_(mu nu) dif s^mu dif s^nu = 1/a dif t^2 + 1/b dif x^2 - b dif y^2 + cot(c) dif z^2.
+$
 
 #task(label: "c")[Given ${x^mu}_(mu in {0, 1, 2, 3}) = (1, 0, 1, 0)^T$, what is $x_mu$?]
 
-$ {x_mu}_(mu in {0, 1, 2, 3}) = {g_(mu nu)}_(#idx($mu$, $nu$)) {x^nu}_(nu in {0, 1, 2, 3}) = (1/a, 0, -b, 0). $
+$
+  {x_mu}_(mu in {0, 1, 2, 3}) = {g_(mu nu)}_(#idx($mu$, $nu$)) {x^nu}_(nu in {0, 1, 2, 3}) = (1/a, 0, -b, 0).
+$
 
 #task(label: "d")[
   You're given the line element
@@ -41,7 +49,9 @@ $ {x_mu}_(mu in {0, 1, 2, 3}) = {g_(mu nu)}_(#idx($mu$, $nu$)) {x^nu}_(nu in {0,
 ]
 
 There is no unique answer to the above questions. Two obvious possibilities are
-$ dif arrow(s) = (c dif t, dif r, r dif phi)^T quad "and" quad dif arrow(s) = (dif t, dif r, dif phi)^T, $
+$
+  dif arrow(s) = (c dif t, dif r, r dif phi)^T quad "and" quad dif arrow(s) = (dif t, dif r, dif phi)^T,
+$
 in which cases the metric is given by
 $ g = mat(1, 0, 0; 0, -1, 0; 0, 0, -1) quad "and" quad g = mat(c^2, 0, 0; 0, -1, 0; 0, 0, -r^2), $
 respectively. There are more.
@@ -54,7 +64,9 @@ respectively. There are more.
   In three-dimensional Euclidean space, this is just a coordinate transformation.
 ]
 
-#task(label: "a")[Find $g_(mu nu)$ for polar coordinates $(r, theta, phi)$. Neglect the zero-components, i.e. $mu = i in I = {1, 2, 3}$.]
+#task(
+  label: "a",
+)[Find $g_(mu nu)$ for polar coordinates $(r, theta, phi)$. Neglect the zero-components, i.e. $mu = i in I = {1, 2, 3}$.]
 
 #grid(
   columns: (1fr, auto),
@@ -134,7 +146,9 @@ $
 _Remark:_ In the above formula, a shorthand notation is employed, in which nabla symbols and partial derivatives are dropped and instead the indices with respect to which a quantity is differentiated are separated by semicolons and commas, respectively. E.g. $g_(nu beta, mu)$ stands for $(partial g_(nu beta))/(partial x^mu)$.
 
 On a three-dimensional manifold, there are a total of $n^3 = 3^3 = 27$ Christoffel symbols. However, since $Gamma^alpha_(mu nu)$ is symmetric in its lower indices, i.e. $Gamma^alpha_(mu nu) = Gamma^alpha_(nu mu)$, a total of 9 symbols occur twice so that we only need to calculate 18 Christoffel symbols. In $RR^3$, we write the formula for $Gamma^alpha_(mu nu)$ as
-$ Gamma^a_(i j) = g^(a k)/2 ((partial g_(j k))/(partial x^i) + (partial g_(i k))/(partial x^j) - (partial g_(i j))/(partial x^k)), quad "where" a, i, j, k in I = {1, 2, 3} "and" x^i = cases(r & "for" i = 1, theta & "for" i = 2, phi & "for" i = 3). $
+$
+  Gamma^a_(i j) = g^(a k)/2 ((partial g_(j k))/(partial x^i) + (partial g_(i k))/(partial x^j) - (partial g_(i j))/(partial x^k)), quad "where" a, i, j, k in I = {1, 2, 3} "and" x^i = cases(r & "for" i = 1, theta & "for" i = 2, phi & "for" i = 3).
+$
 With this preparation, we calculate the following symbols ($*$ when limited to sphere, $r = "const"$):
 #wide[
   $
@@ -161,7 +175,9 @@ With this preparation, we calculate the following symbols ($*$ when limited to s
 
 #task(label: "c")[
   Write down the equation of motion by using the geodesic equation,
-  #tagged(1, $ dot.double(x)^mu + Gamma^mu_(alpha beta) dot(x)^alpha dot(x)^beta = 0 quad ("in" RR^3: dot.double(x)^i + Gamma^i_(a b) dot(x)^a dot(x)^b = 0 "with" i, a, b in I = {1, 2, 3}). $)
+  #tagged(1, $
+    dot.double(x)^mu + Gamma^mu_(alpha beta) dot(x)^alpha dot(x)^beta = 0 quad ("in" RR^3: dot.double(x)^i + Gamma^i_(a b) dot(x)^a dot(x)^b = 0 "with" i, a, b in I = {1, 2, 3}).
+  $)
 ]
 
 #wide[
@@ -172,13 +188,17 @@ With this preparation, we calculate the following symbols ($*$ when limited to s
   $
 ]
 When limited to the surface of a sphere, the e.o.m.s simplify to
-$ r: dot.double(r) = 0, quad theta: dot.double(theta) - sin theta cos theta dot(phi)^2 = 0, quad phi: dot.double(phi) + 2 cot theta dot(theta) dot(phi) = 0. $
+$
+  r: dot.double(r) = 0, quad theta: dot.double(theta) - sin theta cos theta dot(phi)^2 = 0, quad phi: dot.double(phi) + 2 cot theta dot(theta) dot(phi) = 0.
+$
 
 = Problem 3 (Weak field I: Equations of motion) [10 points]
 
 #task[
   Consider the weak-field limit of general relativity with a central potential $Phi(r) = -1/c^2 (G M)/r$. The line element reads
-  $ dif s^2 = (1 + 2 Phi(r)) dif t^2 - (1 - 2 Phi(r)) (dif r^2 + r^2 dif Omega^2), quad "with" dif Omega^2 = dif theta^2 + sin^2 theta dif phi^2. $
+  $
+    dif s^2 = (1 + 2 Phi(r)) dif t^2 - (1 - 2 Phi(r)) (dif r^2 + r^2 dif Omega^2), quad "with" dif Omega^2 = dif theta^2 + sin^2 theta dif phi^2.
+  $
 ]
 
 #task(label: "a")[Find the action $S = -m c integral dd(tau) sqrt(dot(x)_mu dot(x)^mu)$.]
@@ -191,18 +211,26 @@ $
 
 #task(label: "b")[
   You can now read off a Lagrangian $L$. Why could it also be given as
-  $ L = (1 + 2 Phi(r)) dot(t)^2 - (1 - 2 Phi(r)) (dot(r)^2 + r^2 dot(theta)^2 + r^2 sin^2 theta dot(phi)^2)? $
+  $
+    L = (1 + 2 Phi(r)) dot(t)^2 - (1 - 2 Phi(r)) (dot(r)^2 + r^2 dot(theta)^2 + r^2 sin^2 theta dot(phi)^2)?
+  $
 ]
 
 We read off $L = -m c [(1 + 2 Phi(r)) dot(t)^2 - (1 - 2 Phi(r)) (dot(r)^2 + r^2 dot(theta)^2 + r^2 sin^2 theta dot(phi)^2)]^(1/2)$.
 
 In exercise 2 of sheet 1, we showed that the e.o.m.s don't change under transformations of the type
-$ cal(L)(q, dot(q), t) -> cal(L)'(q, dot(q), t) = alpha cal(L)(q, dot(q), t) + dif/(dif t) f(q, t). $
+$
+  cal(L)(q, dot(q), t) -> cal(L)'(q, dot(q), t) = alpha cal(L)(q, dot(q), t) + dif/(dif t) f(q, t).
+$
 In our case, $alpha_1 = -m c$ can therefore be dropped. A square also has no effect on the e.o.m.s:
-$ 0 attach(=, t: !) delta S = delta integral dd(tau) L = integral dd(tau) delta L quad <==> quad 0 attach(=, t: !) delta S = delta integral dd(tau) sqrt(L) = integral dd(tau) (delta L)/underbrace(2 sqrt(L), alpha_2). $
+$
+  0 attach(=, t: !) delta S = delta integral dd(tau) L = integral dd(tau) delta L quad <==> quad 0 attach(=, t: !) delta S = delta integral dd(tau) sqrt(L) = integral dd(tau) (delta L)/underbrace(2 sqrt(L), alpha_2).
+$
 Applying a variation to $S$, the square root gives just another scaling factor $alpha_2$.
 
-#task(label: "c")[Compute the equations of motion from the Euler-Lagrange equations. (Hint: Only keep terms that are linear in $Phi$ or quadratic in $dot(q)_i$.)]
+#task(
+  label: "c",
+)[Compute the equations of motion from the Euler-Lagrange equations. (Hint: Only keep terms that are linear in $Phi$ or quadratic in $dot(q)_i$.)]
 
 #wide[
   $
@@ -222,22 +250,26 @@ Applying a variation to $S$, the square root gives just another scaling factor $
 ]
 In the above simplifications, we used that $(partial Phi(r))/(partial r) = partial/(partial r) (-(G M)/(c^2 r)) = (G M)/(c^2 r^2) = -Phi(r)/r$.
 
-#task(label: "d")[By identifying your equations of motion with the geodesic equation (1), find all non-trivial Christoffel symbols $Gamma^alpha_(mu nu)$.]
+#task(
+  label: "d",
+)[By identifying your equations of motion with the geodesic equation (1), find all non-trivial Christoffel symbols $Gamma^alpha_(mu nu)$.]
 
 #wide[
-$
-  x^0 = t: & quad Gamma^0_01 = Gamma^0_10 = -1/r Phi(r)/(1 + 2 Phi(r)), \
-  x^1 = r: & quad Gamma^1_00 = -Gamma^1_11 = -1/r Phi(r)/(1 - 2 Phi(r)), quad Gamma^1_22 = -r (1 + Phi(r)/(1 - 2 Phi(r))), quad Gamma^1_33 = -r sin^2 theta (1 + Phi(r)/(1 - 2 Phi(r))), \
-  x^2 = theta: & quad Gamma^2_12 = Gamma^2_21 = 1/r (1 - Phi(r))/(1 - 2 Phi(r)), quad Gamma^2_33 = -sin theta cos theta, \
-  x^3 = phi: & quad Gamma^3_13 = Gamma^3_31 = 1/r (1 - Phi(r))/(1 - 2 Phi(r)), quad Gamma^3_23 = Gamma^3_32 = cot theta, quad "all other Christoffel symbols zero."
-$
+  $
+    x^0 = t: & quad Gamma^0_01 = Gamma^0_10 = -1/r Phi(r)/(1 + 2 Phi(r)), \
+    x^1 = r: & quad Gamma^1_00 = -Gamma^1_11 = -1/r Phi(r)/(1 - 2 Phi(r)), quad Gamma^1_22 = -r (1 + Phi(r)/(1 - 2 Phi(r))), quad Gamma^1_33 = -r sin^2 theta (1 + Phi(r)/(1 - 2 Phi(r))), \
+    x^2 = theta: & quad Gamma^2_12 = Gamma^2_21 = 1/r (1 - Phi(r))/(1 - 2 Phi(r)), quad Gamma^2_33 = -sin theta cos theta, \
+    x^3 = phi: & quad Gamma^3_13 = Gamma^3_31 = 1/r (1 - Phi(r))/(1 - 2 Phi(r)), quad Gamma^3_23 = Gamma^3_32 = cot theta, quad "all other Christoffel symbols zero."
+  $
 ]
 
 = Problem 4 (Weak field II: Let's lens like it's 1999) [10 points]
 
 #task[
   We've seen that in a weak-field limit, the metric tensor can be written as
-  #tagged(2, $ g_(mu nu) = mat(1 + (2 Phi)/c^2, 0, 0, 0; 0, -(1 - (2 Phi)/c^2), 0, 0; 0, 0, -(1 - (2 Phi)/c^2), 0; 0, 0, 0, -(1 - (2 Phi)/c^2)), $)
+  #tagged(2, $
+    g_(mu nu) = mat(1 + (2 Phi)/c^2, 0, 0, 0; 0, -(1 - (2 Phi)/c^2), 0, 0; 0, 0, -(1 - (2 Phi)/c^2), 0; 0, 0, 0, -(1 - (2 Phi)/c^2)),
+  $)
   where $Phi$ is the Newtonian gravitational potential. From this, and from Fermat's principle, we're going to derive the correct gravitational lensing deflection angle after having seen the Newtonian case on practice sheet 1.
 ]
 
@@ -248,9 +280,13 @@ $ g_(mu nu) = eta_(mu nu) + h_(mu nu), quad "where" |h_(mu nu)| << 1. $
 
 #task[Write down the line element $dif s^2 = g_(mu nu) dif x^mu dif x^nu$ in Cartesian coordinates $(c t, x, y, z)$.]
 
-$ dif s^2 = (1 + 2 Phi\/c^2) c^2 dif t^2 - (1 - 2 Phi\/c^2) (dif x^2 + dif y^2 + dif z^2) = (1 + 2 Phi\/c^2) c^2 dif t^2 - (1 - 2 Phi\/c^2) dif arrow(x)^2. $
+$
+  dif s^2 = (1 + 2 Phi\/c^2) c^2 dif t^2 - (1 - 2 Phi\/c^2) (dif x^2 + dif y^2 + dif z^2) = (1 + 2 Phi\/c^2) c^2 dif t^2 - (1 - 2 Phi\/c^2) dif arrow(x)^2.
+$
 
-#task(label: "b")[What special sort of geodesics do light rays follow, i.e. what value does $dif s$ have for light?]
+#task(
+  label: "b",
+)[What special sort of geodesics do light rays follow, i.e. what value does $dif s$ have for light?]
 
 Light rays follow null geodesics, i.e. $dif s = sqrt(dif s^2) = 0$.
 
@@ -273,7 +309,9 @@ $
   What is the 'Lagrangian' $L(arrow(x), dot(arrow(x)), lambda)$ in our case?
 ]
 
-$ delta integral dd(l) thin n(arrow(x)(l)) = delta integral dd(lambda) |dot(arrow(x))| n(arrow(x)(lambda)) = 0 quad ==> quad L(arrow(x), dot(arrow(x)), lambda) = |dot(arrow(x))| n = |dot(arrow(x))(lambda)| n(arrow(x)(lambda)). $
+$
+  delta integral dd(l) thin n(arrow(x)(l)) = delta integral dd(lambda) |dot(arrow(x))| n(arrow(x)(lambda)) = 0 quad ==> quad L(arrow(x), dot(arrow(x)), lambda) = |dot(arrow(x))| n = |dot(arrow(x))(lambda)| n(arrow(x)(lambda)).
+$
 
 #task(label: "e")[
   Show that applying the Euler-Lagrange eqs.
@@ -290,10 +328,14 @@ $
 
 #task(label: "f")[
   Simplify eq. (3) to the form (Hint: $dif/(dif lambda) n = (partial n)/(partial arrow(x)) (dif arrow(x))/(dif lambda)$. Also use that $|dot(arrow(x))| = 1$, thus $dot(arrow(x)) = arrow(e)_(dot(x))$.)
-  $ n dot(arrow(e))_(dot(x)) = arrow(nabla) n - arrow(e)_(dot(x)) (arrow(nabla) n dot arrow(e)_(dot(x))). $
+  $
+    n dot(arrow(e))_(dot(x)) = arrow(nabla) n - arrow(e)_(dot(x)) (arrow(nabla) n dot arrow(e)_(dot(x))).
+  $
 ]
 
-$ dif/(dif lambda) (n arrow(e)_(dot(x))) = (dif n)/(dif lambda) arrow(e)_(dot(x)) + n (dif arrow(e)_(dot(x)))/(dif lambda) = ((partial n)/(partial arrow(x)) dot (dif arrow(x))/(dif lambda)) arrow(e)_(dot(x)) + n dot(arrow(e))_(dot(x)) = (arrow(nabla) n dot dot(arrow(x))) arrow(e)_(dot(x)) + n dot(arrow(e))_(dot(x)) = arrow(e)_(dot(x)) (arrow(nabla) n dot arrow(e)_(dot(x))) + n dot(arrow(e))_(dot(x)). $
+$
+  dif/(dif lambda) (n arrow(e)_(dot(x))) = (dif n)/(dif lambda) arrow(e)_(dot(x)) + n (dif arrow(e)_(dot(x)))/(dif lambda) = ((partial n)/(partial arrow(x)) dot (dif arrow(x))/(dif lambda)) arrow(e)_(dot(x)) + n dot(arrow(e))_(dot(x)) = (arrow(nabla) n dot dot(arrow(x))) arrow(e)_(dot(x)) + n dot(arrow(e))_(dot(x)) = arrow(e)_(dot(x)) (arrow(nabla) n dot arrow(e)_(dot(x))) + n dot(arrow(e))_(dot(x)).
+$
 Inserting this into the left-hand side of eq. (3) and subtracting the first product-rule term, we get $n dot(arrow(e))_(dot(x)) = arrow(nabla) n - arrow(e)_(dot(x)) (arrow(nabla) n dot arrow(e)_(dot(x)))$.
 
 #task(label: "g")[
@@ -302,11 +344,17 @@ Inserting this into the left-hand side of eq. (3) and subtracting the first prod
   Plug in $n$ from part c) and use $ln(1 - a) approx -a$. What do you get for $dot(arrow(e))_(dot(x))$?
 ]
 
-$ dot(arrow(e))_(dot(x)) = arrow(nabla)_perp ln n = arrow(nabla)_perp ln(1 - 2 Phi\/c^2) approx arrow(nabla)_perp (-2 Phi\/c^2) = -2/c^2 arrow(nabla)_perp Phi. $
+$
+  dot(arrow(e))_(dot(x)) = arrow(nabla)_perp ln n = arrow(nabla)_perp ln(1 - 2 Phi\/c^2) approx arrow(nabla)_perp (-2 Phi\/c^2) = -2/c^2 arrow(nabla)_perp Phi.
+$
 
-#task(label: "h")[The deflection angle is given by $hat(alpha) = integral dd(lambda) (-dot(arrow(e))_(dot(x)))$. What do you get if you use your knowledge of $dot(arrow(e))_(dot(x))$ from part g)?]
+#task(
+  label: "h",
+)[The deflection angle is given by $hat(alpha) = integral dd(lambda) (-dot(arrow(e))_(dot(x)))$. What do you get if you use your knowledge of $dot(arrow(e))_(dot(x))$ from part g)?]
 
-$ hat(alpha) = integral dd(lambda) (-dot(arrow(e))_(dot(x))) = integral dd(lambda) 2/c^2 arrow(nabla)_perp Phi = 2/c^2 integral dd(lambda) arrow(nabla)_perp Phi. $
+$
+  hat(alpha) = integral dd(lambda) (-dot(arrow(e))_(dot(x))) = integral dd(lambda) 2/c^2 arrow(nabla)_perp Phi = 2/c^2 integral dd(lambda) arrow(nabla)_perp Phi.
+$
 
 #task(label: "i")[
   Your resulting integral can be cumbersome, since we would have to continuously integrate over the light path. However, since we assume the deflection angle $hat(alpha)$ to be small, we can use the Born approximation from scattering theory, introducing the impact parameter $xi$, and integrating over the unperturbed path
@@ -317,13 +365,21 @@ $ hat(alpha) = integral dd(lambda) (-dot(arrow(e))_(dot(x))) = integral dd(lambd
 ]
 
 First we reproduce $arrow(nabla)_perp Phi$:
-$ arrow(nabla)_perp Phi = arrow(nabla)_perp (-(G M)/r) = (G M)/r^2 arrow(nabla)_perp r = (G M)/r^2 underbrace(arrow(nabla)_perp, hat(=) dif\/dif xi) sqrt(xi^2 + lambda^2) = (G M)/r^2 (2 xi)/(2 underbrace(sqrt(xi^2 + lambda^2), r)) = (G M)/r^3 xi. $
+$
+  arrow(nabla)_perp Phi = arrow(nabla)_perp (-(G M)/r) = (G M)/r^2 arrow(nabla)_perp r = (G M)/r^2 underbrace(arrow(nabla)_perp, hat(=) dif\/dif xi) sqrt(xi^2 + lambda^2) = (G M)/r^2 (2 xi)/(2 underbrace(sqrt(xi^2 + lambda^2), r)) = (G M)/r^3 xi.
+$
 We now move on to evaluate the integral using substitution,
-$ I := integral_(-oo)^oo dd(lambda) 1/r^3 = integral_(-oo)^oo dd(lambda) 1/(xi^2 + lambda^2)^(3\/2). $
+$
+  I := integral_(-oo)^oo dd(lambda) 1/r^3 = integral_(-oo)^oo dd(lambda) 1/(xi^2 + lambda^2)^(3\/2).
+$
 We know all occurring values to be positive so that we may substitute
-$ lambda = xi tan(u), quad dif lambda = xi/(cos^2 u) dif u, quad u(lambda = oo) = arctan(oo/xi) = pi/2, quad u(lambda = -oo) = arctan((-oo)/xi) = -pi/2, $
+$
+  lambda = xi tan(u), quad dif lambda = xi/(cos^2 u) dif u, quad u(lambda = oo) = arctan(oo/xi) = pi/2, quad u(lambda = -oo) = arctan((-oo)/xi) = -pi/2,
+$
 giving the integrand $(xi^2 + lambda^2)^(-3\/2) = (xi^2 + xi^2 tan^2 u)^(-3\/2) = 1/xi^3 (1 + tan^2 u)^(-3\/2) = 1/xi^3 cos^3 u$. Therefore,
-$ I = integral_(-oo)^oo dd(lambda) 1/(xi^2 + lambda^2)^(3\/2) = integral_(-pi\/2)^(pi\/2) dd(u) xi/(cos^2 u) 1/xi^3 cos^3 u = 1/xi^2 integral_(-pi\/2)^(pi\/2) cos u dif u = lr(1/xi^2 sin u |)_(-pi\/2)^(pi\/2) = 2/xi^2. $
+$
+  I = integral_(-oo)^oo dd(lambda) 1/(xi^2 + lambda^2)^(3\/2) = integral_(-pi\/2)^(pi\/2) dd(u) xi/(cos^2 u) 1/xi^3 cos^3 u = 1/xi^2 integral_(-pi\/2)^(pi\/2) cos u dif u = lr(1/xi^2 sin u |)_(-pi\/2)^(pi\/2) = 2/xi^2.
+$
 Consequently, the relativistic lensing deflection angle $hat(alpha)(xi)$ is given by
 $ hat(alpha)(xi) = (2 G M)/c^2 xi I = (2 G M)/c^2 xi 2/xi^2 = (4 G M)/(c^2 xi). $
 
@@ -332,4 +388,6 @@ $ hat(alpha)(xi) = (2 G M)/c^2 xi I = (2 G M)/c^2 xi 2/xi^2 = (4 G M)/(c^2 xi). 
 #task[Why does the metric tensor $g_(mu nu)$ necessarily have to be symmetric? What implications would asymmetry have on the equations of motion?]
 
 As soon as one has a concept of distance, one can define an inner product and from this the metric follows and inherits its symmetry. Since $x dot y = y dot x$, we can require
-$ x dot y = g_(mu nu) x^mu y^nu attach(=, t: !) g_(nu mu) y^nu x^mu = y dot x quad ==> quad g_(mu nu) = g_(nu mu). $
+$
+  x dot y = g_(mu nu) x^mu y^nu attach(=, t: !) g_(nu mu) y^nu x^mu = y dot x quad ==> quad g_(mu nu) = g_(nu mu).
+$

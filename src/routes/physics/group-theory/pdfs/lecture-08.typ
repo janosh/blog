@@ -1,5 +1,5 @@
 #import "/notes.typ": notes, tagged
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": bezier-pts, curve-arrow
 
 #show: notes.with(
@@ -33,12 +33,30 @@
 = Summary of last week's lecture
 
 #lie-table(
-  [(i)], [$G$], [$|->$], [$frak(g) tilde.equiv T_e G$],
-  [(ii)], [$phi.alt: G -> H$], [$|->$], [$phi = dif phi.alt_e: frak(g) -> frak(h)$],
-  [(iii)], [$H subset G$], [$|->$], [$frak(h) subset frak(g)$],
-  [(iv)], [$exists!$ simply connected Lie group $tilde(G)$ \ other: $G = tilde(G) \/ Gamma$, $Gamma subset Z(tilde(G))$], [$arrow.l.bar$], [$frak(g)$],
-  [(v)], [unique connected $H subset G$], [$arrow.l.bar$], [$frak(h) subset frak(g)$],
-  [(vi)], [$exists! phi.alt: G -> H$, $G$ simply connected, $H$ connected], [$arrow.l.bar$], [$phi: frak(g) -> frak(h)$],
+  [(i)],
+  [$G$],
+  [$|->$],
+  [$frak(g) tilde.equiv T_e G$],
+  [(ii)],
+  [$phi.alt: G -> H$],
+  [$|->$],
+  [$phi = dif phi.alt_e: frak(g) -> frak(h)$],
+  [(iii)],
+  [$H subset G$],
+  [$|->$],
+  [$frak(h) subset frak(g)$],
+  [(iv)],
+  [$exists!$ simply connected Lie group $tilde(G)$ \ other: $G = tilde(G) \/ Gamma$, $Gamma subset Z(tilde(G))$],
+  [$arrow.l.bar$],
+  [$frak(g)$],
+  [(v)],
+  [unique connected $H subset G$],
+  [$arrow.l.bar$],
+  [$frak(h) subset frak(g)$],
+  [(vi)],
+  [$exists! phi.alt: G -> H$, $G$ simply connected, $H$ connected],
+  [$arrow.l.bar$],
+  [$phi: frak(g) -> frak(h)$],
 )
 
 = Representations
@@ -54,8 +72,8 @@ where $tilde(G)$ is the simply connected Lie group with Lie algebra $frak(g)$. F
 $G$: Lie group, $"Lie"(G) = frak(g)$. For every $v in frak(g)$ we can define the subalgebra $frak(h) = "span"(v) subset frak(g)$. Using (v) from the above table $-->$ 1-parameter subgroup $H subset G$ (unique connected):
 $
   phi.alt_v: (RR, +) -> G quad & bar.v quad phi_v: frak(h) -> frak(g), quad v |-> v, \
-  phi.alt_v (s) phi.alt_v (t) & = phi.alt_v (s + t), \
-  (dif phi.alt_v)_e & = v.
+   phi.alt_v (s) phi.alt_v (t) & = phi.alt_v (s + t), \
+             (dif phi.alt_v)_e & = v.
 $
 
 #grid(
@@ -91,7 +109,8 @@ $
     #set enum(numbering: "(i)")
     + $exp(t v) exp(s v) = exp((s + t) v)$
     + $underbrace(dif (exp)_0, "id"_frak(g)): frak(g) -> frak(g)$, $v |-> v$
-    + $phi.alt: G -> H ==> phi.alt(exp(v)) = exp(dif phi.alt_e v)$],
+    + $phi.alt: G -> H ==> phi.alt(exp(v)) = exp(dif phi.alt_e v)$
+  ],
   sketch({
     import draw: *
     circle((0, 0), radius: 1.0)
@@ -99,14 +118,20 @@ $
     content((-0.72, 0.05), $e$)
     line((-0.5, 0.0), (-0.05, 0.45), mark: (end: "stealth"))
     content((0.1, 0.6), text(size: 9pt, $v$))
-    curve-arrow(bezier-pts((-0.45, 0.02), (0.4, -0.05), (0.0, 0.35)), head: (scale: 0.7), stroke: 0.5pt)
+    curve-arrow(
+      bezier-pts((-0.45, 0.02), (0.4, -0.05), (0.0, 0.35)),
+      head: (scale: 0.7),
+      stroke: 0.5pt,
+    )
     pt((0.4, -0.05))
     content((0.3, -0.4), text(size: 9pt, $exp(v)$))
   }),
 )
 
 *Matrix groups*
-$ exp = "Exp": "Mat"(n, n) -> "GL"(n), quad v |-> sum_(i >= 0) v^i / i! quad #aside[(matrix multiplication)] $
+$
+  exp = "Exp": "Mat"(n, n) -> "GL"(n), quad v |-> sum_(i >= 0) v^i / i! quad #aside[(matrix multiplication)]
+$
 
 *Baker--Campbell--Hausdorff formula*
 $ exp(v) exp(w) = exp(v + w + 1/2 [v, w] + 1/12 ([v, [v, w]] + [w, [w, v]]) + dots.c) $
@@ -115,8 +140,12 @@ $ exp(v) exp(w) = exp(v + w + 1/2 [v, w] + 1/12 ([v, [v, w]] + [w, [w, v]]) + do
 
 Minkowski space: $(RR^(1,3), eta = "diag"(1, -1, -1, -1))$,
 $ cal(L) = "O"(1, 3) = {Lambda in "Mat"(4, 4) | Lambda^t eta Lambda = eta}, $
-$ Lambda = bmat(lambda_(00), lambda_2^t; lambda_1, hat(Lambda)), quad lambda_(00) in RR; quad lambda_1, lambda_2 in RR^3; quad hat(Lambda) in "Mat"(3, 3), $
-#tagged($*$, $ Lambda^t eta Lambda = bmat(lambda_(00)^2 - lambda_1^t lambda_1, lambda_(00) lambda_2^t - lambda_1^t hat(Lambda); lambda_2 lambda_(00) - hat(Lambda)^t lambda_1, -hat(Lambda)^t hat(Lambda) + lambda_2 lambda_2^t) = bmat(1, 0; 0, -bb(1)_3). $)
+$
+  Lambda = bmat(lambda_(00), lambda_2^t; lambda_1, hat(Lambda)), quad lambda_(00) in RR; quad lambda_1, lambda_2 in RR^3; quad hat(Lambda) in "Mat"(3, 3),
+$
+#tagged($*$, $
+  Lambda^t eta Lambda = bmat(lambda_(00)^2 - lambda_1^t lambda_1, lambda_(00) lambda_2^t - lambda_1^t hat(Lambda); lambda_2 lambda_(00) - hat(Lambda)^t lambda_1, -hat(Lambda)^t hat(Lambda) + lambda_2 lambda_2^t) = bmat(1, 0; 0, -bb(1)_3).
+$)
 
 == Polar decomposition of $"O"(1, 3)$
 
@@ -128,9 +157,15 @@ $
   R^t R = (B^(-1))^t Lambda^t Lambda B^(-1) = bb(1)_4 ==> R in "O"(1, 3) inter "O"(4) \
   ==> R in "O"(1) times "O"(3), quad R = mat(epsilon, 0, 0, 0; 0, , , ; 0, , Q, ; 0, , , ; augment: #(hline: 1, vline: 1)), quad epsilon in "O"(1) = {plus.minus 1}, quad Q in "O"(3),
 $
-$ Lambda = bmat(epsilon, 0; 0, Q) B, quad B = bmat(lambda_(00), lambda^t; lambda, hat(Lambda)), quad hat(Lambda)^t = hat(Lambda) quad (B^t = B ==> lambda_1 = lambda_2 =: lambda). $
-$ (*) "for" B in "O"(1, 3) ==> lambda_(00) = sqrt(1 + lambda^t lambda), quad hat(Lambda) = sqrt(bb(1) + lambda lambda^t), $
-$ Lambda = underbrace(bmat(epsilon, 0; 0, Q), epsilon": time reversal, " Q": space transf.") dot underbrace(bmat(sqrt(1 + lambda^t lambda), lambda^t; lambda, sqrt(bb(1) + lambda lambda^t)), "boosts"), $
+$
+  Lambda = bmat(epsilon, 0; 0, Q) B, quad B = bmat(lambda_(00), lambda^t; lambda, hat(Lambda)), quad hat(Lambda)^t = hat(Lambda) quad (B^t = B ==> lambda_1 = lambda_2 =: lambda).
+$
+$
+  (*) "for" B in "O"(1, 3) ==> lambda_(00) = sqrt(1 + lambda^t lambda), quad hat(Lambda) = sqrt(bb(1) + lambda lambda^t),
+$
+$
+  Lambda = underbrace(bmat(epsilon, 0; 0, Q), epsilon": time reversal, " Q": space transf.") dot underbrace(bmat(sqrt(1 + lambda^t lambda), lambda^t; lambda, sqrt(bb(1) + lambda lambda^t)), "boosts"),
+$
 $ "O"(1, 3) attach(tilde.equiv, t: "homeo") "O"(1) times "O"(3) times RR^3 $
 $-->$ 4 components distinguished by
 $
@@ -138,16 +173,18 @@ $
   "sign"(Lambda_(00)) & = "sign"(epsilon lambda_(00)) = epsilon = plus.minus 1 quad && (+1: "orthochronous, time-direction preserved").
 $
 The connected component of $e in "O"(1, 3)$ is called $"O"(1, 3)_0 lt.closed "O"(1, 3)$,
-$ "O"(1, 3) \/ "O"(1, 3)_0 = ZZ_2 times ZZ_2 = {bb(1), P, T, P T}, quad P = bmat(1, 0; 0, -bb(1)_3) "parity reversal", quad T = bmat(-1, 0; 0, bb(1)_3) "time reversal", quad P T = -bb(1)_4. $
+$
+  "O"(1, 3) \/ "O"(1, 3)_0 = ZZ_2 times ZZ_2 = {bb(1), P, T, P T}, quad P = bmat(1, 0; 0, -bb(1)_3) "parity reversal", quad T = bmat(-1, 0; 0, bb(1)_3) "time reversal", quad P T = -bb(1)_4.
+$
 
 == Lie algebra $frak(o)(1, 3)$
 
 $"O"(1, 3)$ is a level set: $f(Lambda) = Lambda^t eta Lambda - eta$,
 $
-  dif f_e v & = v^t eta + eta v, \
+                                     dif f_e v & = v^t eta + eta v, \
   T_e "O"(1, 3) = frak(o)(1, 3) = ker(dif f_e) & = {v | v^t = -eta v eta}, \
-  v = bmat(v_0, c^t; d, hat(v)) & = bmat(-v_0, +d^t; +c, -hat(v)^t) \
-  ==> v_0 = 0, quad c = d, quad hat(v)^t & = -hat(v), quad v = bmat(0, c^t; c, hat(v)).
+                 v = bmat(v_0, c^t; d, hat(v)) & = bmat(-v_0, +d^t; +c, -hat(v)^t) \
+        ==> v_0 = 0, quad c = d, quad hat(v)^t & = -hat(v), quad v = bmat(0, c^t; c, hat(v)).
 $
 Basis:
 $
@@ -156,11 +193,9 @@ $
 $
 $ frak(o)(1, 3) = "span"{omega_i, K_i} quad <-- quad "6-dimensional real Lie algebra", $
 $
-  #rect(inset: 8pt)[$
-    [omega_i, omega_j] & = sum_k epsilon_(i j k) omega_k, \
-    [K_i, K_j] & = -sum_k epsilon_(i j k) omega_k, \
-    [omega_i, K_j] & = sum_k epsilon_(i j k) K_k
-  $]
+  #rect(inset: 8pt)[$ [omega_i, omega_j] & = sum_k epsilon_(i j k) omega_k, \
+          [K_i, K_j] & = -sum_k epsilon_(i j k) omega_k, \
+      [omega_i, K_j] & = sum_k epsilon_(i j k) K_k $]
 $
 
 $ "SL"_2 (CC) = {A in "Mat"(2, 2, CC) | det(A) = 1}, $
@@ -182,7 +217,9 @@ $ phi.alt: "SL"(2, CC) -> "O"(1, 3)_0, quad dif phi.alt_e = phi, $
 which is possibly a covering.
 
 Identify
-$ RR^(1,3) attach(-->, t: tilde.equiv) i frak(u)(2) #aside[(hermitian $2 times 2$ matrices)], quad x |-> sigma(x) = sum_i x_i sigma_i = mat(x_0 + x_3, x_1 - i x_2; x_1 + i x_2, x_0 - x_3), $
+$
+  RR^(1,3) attach(-->, t: tilde.equiv) i frak(u)(2) #aside[(hermitian $2 times 2$ matrices)], quad x |-> sigma(x) = sum_i x_i sigma_i = mat(x_0 + x_3, x_1 - i x_2; x_1 + i x_2, x_0 - x_3),
+$
 $ x^t eta x = det(sigma(x)). $
 Now $"SL"(2, CC)$ acts on $i frak(u)(2)$:
 $ sigma(x) |-> A sigma(x) A^dagger, quad A in "SL"(2, CC). $
@@ -192,7 +229,9 @@ $ ==> A sigma(x) A^dagger = sigma(Psi(A) dot x), quad "where" Psi: "SL"(2, CC) -
 Check: $dif Psi_e = phi ==> Psi = phi.alt$.
 
 $A(t)$ path in $"SL"(2, CC)$: $A(0) = bb(1)$, $dot(A)(0) = a$,
-$ lr(dif / (dif t) |)_(t=0) A(t) sigma(x) A^dagger (t) = a sigma(x) + sigma(x) a^dagger = sigma((dif Psi_e a) x), $
+$
+  lr(dif / (dif t) |)_(t=0) A(t) sigma(x) A^dagger (t) = a sigma(x) + sigma(x) a^dagger = sigma((dif Psi_e a) x),
+$
 $
   a = j_i = -i/2 sigma_i & ==> lr(dif / (dif t) |)_(t=0) A(t) sigma(x) A^dagger (t) = -i/2 [sigma_i, sigma(x)] = sum sigma_c (omega_i x)_c = sigma(omega_i x), \
   a = i j_i = 1/2 sigma_i & ==> lr(dif / (dif t) |)_(t=0) A(t) sigma(x) A^dagger (t) = sigma(K_i x),
@@ -204,7 +243,11 @@ $
 $
 
 *Remark:* complexification
-$ frak(o)(1, 3)_CC = frak(o)(1, 3) times.o_RR CC quad --> quad "6-dimensional, complex Lie algebra", $
+$
+  frak(o)(1, 3)_CC = frak(o)(1, 3) times.o_RR CC quad --> quad "6-dimensional, complex Lie algebra",
+$
 basis: $J_i^plus.minus := 1/2 (omega_i plus.minus i K_i)$, a complex basis of $frak(o)(1, 3)_CC$:
-$ [J_i^+, J_j^-] = 0 quad forall i, j, quad [J_i^plus.minus, J_j^plus.minus] = sum_k epsilon_(i j k) J_k^plus.minus quad ==> quad #rect(inset: 6pt)[$frak(o)(1, 3)_CC tilde.equiv frak(s l)_2 (CC) plus.o frak(s l)_2 (CC)$] $
+$
+  [J_i^+, J_j^-] = 0 quad forall i, j, quad [J_i^plus.minus, J_j^plus.minus] = sum_k epsilon_(i j k) J_k^plus.minus quad ==> quad #rect(inset: 6pt)[$frak(o)(1, 3)_CC tilde.equiv frak(s l)_2 (CC) plus.o frak(s l)_2 (CC)$]
+$
 as complex Lie algebras, via the isomorphism $J_i^+ |-> (j_i, 0)$, $J_i^- |-> (0, j_i)$.

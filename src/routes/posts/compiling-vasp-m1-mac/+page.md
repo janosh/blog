@@ -1,5 +1,6 @@
 ---
 title: Compile VASP on M1 Mac
+description: Step-by-step guide to compiling VASP on an Apple Silicon (M1) Mac, by Alex Ganose and Janosh Riebesell.
 date: 2022-03-28
 cover:
   img: compiling-vasp-m1-mac.svg
@@ -39,7 +40,7 @@ Follow these steps to compile [VASP](https://www.vasp.at/) on an M1 Mac:
    cp arch/makefile.include.gnu_omp makefile.include
    ```
 
-   Edit `makefile.include` in the VASP `src` directory:
+   Edit `makefile.include` in the VASP root directory:
    - Add to `CPP_OPTIONS`:
 
      ```make
@@ -47,19 +48,11 @@ Follow these steps to compile [VASP](https://www.vasp.at/) on an M1 Mac:
      -Dqd_emulate
      ```
 
-   - Change all instances of `gcc` to `gcc-13` and `g++` to `g++-13`
-
-   - Add after `LLIBS = -lstdc++` to emulate quad precision:
-
-     ```make
-     QD ?= /opt/homebrew/
-     LLIBS += -L$(QD)/lib -lqdmod -lqd
-     INCS += -I$(QD)/include/qd
-     ```
+   - Change all instances of `gcc` to `gcc-13` and `g++` to `g++-13` (or whatever major version `brew info gcc` installed)
 
    - Set `SCALAPACK_ROOT ?= /opt/homebrew`
 
-   - Set `OPENBLAS_ROOT ?= /opt/homebrew/Cellar/openblas/0.3.20` (Double check this is the path on your system)
+   - Set `OPENBLAS_ROOT ?= $(shell brew --prefix openblas)`
 
    - Set `FFTW_ROOT ?= /opt/homebrew`
 
@@ -98,7 +91,7 @@ Follow these steps to compile [VASP](https://www.vasp.at/) on an M1 Mac:
      void getshmem_C(size_t _size, int *_id)
      ```
 
-   - In `makefile.include`, update the parser section ([VASP forum](https://www.vasp.at/forum/viewtopic.php?f=2&t=17477)):
+   - In `makefile.include`, update the parser section and link the QD library to emulate quad precision ([VASP forum](https://www.vasp.at/forum/viewtopic.php?f=2&t=17477)):
 
      ```diff
      # For the parser library
@@ -106,9 +99,9 @@ Follow these steps to compile [VASP](https://www.vasp.at/) on an M1 Mac:
      - LLIBS = -lstdc++
      + LIBS += parser
      + LLIBS = -Lparser -lparser -lstdc++
-     QD ?= /opt/homebrew
-     LLIBS += -L$(QD)/lib -lqdmod -lqd
-     INCS += -I$(QD)/include/qd
+     + QD ?= /opt/homebrew
+     + LLIBS += -L$(QD)/lib -lqdmod -lqd
+     + INCS += -I$(QD)/include/qd
      ```
 
 4. Finally, run:
@@ -117,7 +110,7 @@ Follow these steps to compile [VASP](https://www.vasp.at/) on an M1 Mac:
    make all
    ```
 
-   If a previous compilation failed, remember to run `make veryclean` to start from a clean slate. Fixes `gfortran` errors like
+   If a previous compilation failed, remember to run `make veryclean` to start from a clean slate. This fixes `gfortran` errors like
 
    > Fatal Error: `string.mod` not found
 
@@ -138,8 +131,9 @@ Initial performance testing suggests optimal parameters for the M1 Pro chip with
 ```sh
 export OMP_NUM_THREADS=1 # important
 mpiexec -np 8 vasp_std
-NCORE = 4 # in INCAR
 ```
+
+with `NCORE = 4` in the `INCAR`.
 
 |     | n_proc | n_threads | n_core | elapsed (sec) |
 | --: | -----: | --------: | -----: | ------------: |
@@ -173,7 +167,7 @@ from pymatgen.core import Structure
 
 start = perf_counter()
 
-# FCC silicon structure
+# diamond-cubic silicon (2-atom FCC primitive cell)
 si_structure = Structure(
     lattice=[[0, 2.73, 2.73], [2.73, 0, 2.73], [2.73, 2.73, 0]],
     species=["Si", "Si"],

@@ -1,6 +1,6 @@
-#import "/notes.typ": task, vb, kB, ev
+#import "/notes.typ": ev, kB, task, vb
 #import "/statistical-physics/sheet.typ": points, sheet
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: sheet.with(5, [December 2nd, 2016])
 
@@ -29,7 +29,12 @@
 #let wall-potential = canvas(length: 1cm, {
   import draw: *
   set-style(stroke: 0.6pt)
-  rect((-0.4, 0), (0, 2.9), fill: tiling(size: (4pt, 4pt), std.line(start: (0%, 100%), end: (100%, 0%), stroke: 0.4pt)), stroke: 0.5pt)
+  rect(
+    (-0.4, 0),
+    (0, 2.9),
+    fill: tiling(size: (4pt, 4pt), std.line(start: (0%, 100%), end: (100%, 0%), stroke: 0.4pt)),
+    stroke: 0.5pt,
+  )
   line((0, -0.9), (0, 3.3), mark: (end: "stealth", fill: black, scale: 0.5))
   line((-0.4, 0), (5.2, 0), mark: (end: "stealth", fill: black, scale: 0.5))
   content((0, 3.3), $U(x)$, anchor: "south")
@@ -37,7 +42,10 @@
   for (a, paint, B, A) in ((4.5, rgb("#ff8000"), 6, 3), (1.6, blue, 7, 4)) {
     let U(x) = -A * calc.exp(-a * x) + B * calc.exp(-2 * a * x)
     // sample densely near the wall where the repulsion shoots up, and clip at the top of the frame
-    let pts = range(0, 301).map(i => 5 * calc.pow(i / 300, 2)).filter(x => U(x) <= 2.8).map(x => (x, U(x)))
+    let pts = range(0, 301)
+      .map(i => 5 * calc.pow(i / 300, 2))
+      .filter(x => U(x) <= 2.8)
+      .map(x => (x, U(x)))
     line(..pts, stroke: paint + 0.9pt)
   }
   content((4.2, 0.12), text(fill: rgb("#ff8000"), $1/alpha << ell$), anchor: "south")
@@ -53,7 +61,9 @@ $ F_p = (Delta p_x)/(Delta t) = (m v_x^2)/L. $
 Summing up the contributions from all $N$ particles in the container, the total average force is
 $ F = (N m ev(v_x^2))/L. $
 $ev(v_x^2)$ is the square of the velocity in $x$-direction averaged over all particles. The $x$-direction is in no way distinguished from $y$ or $z$, meaning $ev(v_x^2) = ev(v^2) \/ 3$. Thus the differential work required to move one of the container's walls by a distance $dif x$ is
-$ delta W = -F dif x = -(N m ev(v^2))/(3 L) dif x = -(2 N ev(Ekin))/(3 L^3) L^2 dif x = -(2 N ev(Ekin))/(3 V) dif V. $
+$
+  delta W = -F dif x = -(N m ev(v^2))/(3 L) dif x = -(2 N ev(Ekin))/(3 L^3) L^2 dif x = -(2 N ev(Ekin))/(3 V) dif V.
+$
 The sign above stems from the fact that if $dif V < 0$, we need to exert a force to squeeze the box, thereby increasing its energy, whereas for $dif V > 0$, the system itself is doing the work, thus decreasing its energy. Inserting $ev(Ekin) = 3/2 kB T$ and the ideal gas law $p V = N kB T$, we get
 $ delta W = -(N kB T)/V dif V = -p dif V. $
 
@@ -95,12 +105,21 @@ $
 #task[Consider the Boltzmann equation with external force $bF(bx) = -vb(nabla)_x V(bx)$. Find the stationary distribution $f_0 (bx, bp)$.]
 
 The Boltzmann equation describes the dynamical evolution of phase space densities for systems with a large number of constituents such as a gas. It is an integro-differential equation whose significance derives from its ability to describe out-of-equilibrium processes. It reads#footnote[Boltzmann assumed that the influence of the external force $bF$ on the collision rate is negligible to derive @eq:boltzmann.]
-$ (partial/(partial t) + bp/m dot vb(nabla)_x + bF dot vb(nabla)_p) f(bx, bp, t) = integral dif^3 k dif^3 p' dif^3 k' |chevron.l bp', bk'|T|bp, bk chevron.r|^2 [f_(p') f_(k') - f_p f_k]. $ <eq:boltzmann>
+$
+  (partial/(partial t) + bp/m dot vb(nabla)_x + bF dot vb(nabla)_p) f(bx, bp, t) = integral dif^3 k dif^3 p' dif^3 k' |chevron.l bp', bk'|T|bp, bk chevron.r|^2 [f_(p') f_(k') - f_p f_k].
+$ <eq:boltzmann>
 The above formulation already incorporates the Stosszahlansatz, also known as molecular chaos, which assumes that the collision term results solely from two-body collisions between particles that are uncorrelated prior to the collision.#footnote[Molecular chaos can also intuitively be interpreted as the assumption that the velocities of two particles about to collide are uncorrelated.] This was the key assumption by Boltzmann, as it allows to write the collision term as a momentum-space integral in which the two-particle correlator $F(bx, bp, bk, t)$ factorizes into two one-particle distribution functions $f(bx, bp, t) f(bx, bk, t)$. The term $[f_(p') f_(k') - f_p f_k]$ in @eq:boltzmann is a shorthand notation for $[f(bx, bp', t) f(bx, bk', t) - f(bx, bp, t) f(bx, bk, t)]$. \
 For a stationary system, the Boltzmann equation greatly simplifies in two ways. On the one hand, the particle distribution loses its explicit time-dependence, $f(bx, bp, cancel(t))$. On the other hand, stationarity implies that the Boltzmann $H$-function must be time-independent, since its time-dependence derives exclusively from $f(bx, bp, t)$,
 $ H(t) = integral dif^3 x integral dif^3 p f(bx, bp, t) ln[f(bx, bp, t)]. $
 A stationary $H$ results in a condition known as detailed balance (see lecture notes from November 22), in which the number of particles leaving a certain mode due to a given scattering process is exactly equal to the number of particles entering that mode by the reverse process. Conceptually:
-#align(center, box(scattering($p$, $k$, $p'$, $k'$)) + h(1em) + box(baseline: -0.6em, text(size: 14pt)[$=$]) + h(1em) + box(scattering($p'$, $k'$, $p$, $k$)))
+#align(
+  center,
+  box(scattering($p$, $k$, $p'$, $k'$))
+    + h(1em)
+    + box(baseline: -0.6em, text(size: 14pt)[$=$])
+    + h(1em)
+    + box(scattering($p'$, $k'$, $p$, $k$)),
+)
 Under these circumstances, the loss and gain terms $f_p f_k$ and $f_(p') f_(k')$ in @eq:boltzmann exactly cancel, meaning the r.h.s. of the Boltzmann equation vanishes. We are left with
 $
   bp/m dot vb(nabla)_x f_0 (bx, bp) & = -bF(bx) dot vb(nabla)_p f_0 (bx, bp) \
@@ -140,13 +159,19 @@ where $tau = ell \/ macron(v)_x$ is the characteristic scattering time inversely
 + In the weak scattering case where the range of the force $1 \/ alpha$ is much smaller than the mean free path $ell$, the velocity $dot(x)(t_0 plus.minus tau) approx dot(x)(ell)$ in @eq:momentum-transfer will be evaluated at a distance $ell$ from the wall. This is because $x(t_0) = 0$ and the particle moves towards/away from the wall with $macron(v)_x$ carrying it to a distance of approximately $macron(v)_x tau = ell$ within the scattering time $tau$. At $x approx ell$, the potential becomes negligible. Inserting @eq:velocity into @eq:momentum-transfer for $U(ell) approx 0$ gives
   $ Delta p_(x,a) = 2 sqrt(2 m E_n) $
 + In the strong scattering case, the scattering time $tau = ell \/ macron(v)_x$ is much shorter and the mean free path decreases, becoming of the order of the range of the force $1/alpha approx ell$. To compute the momentum transfer, the velocity will now be evaluated at a shorter distance $ell$ from the wall where the potential still exerts a significant attraction on the particle, $F_x = -partial_x U(ell) < 0$. This increases the momentum transfer onto the wall and thus the pressure,
-  $ Delta p_(x,b) = 2 sqrt(2 m [E_n - U(x)]) limits(approx)^(B e^(-alpha x) << A) 2 sqrt(2 m (E_n + A e^(-alpha x))) > 2 sqrt(2 m E_n) = Delta p_(x,a). $
+  $
+    Delta p_(x,b) = 2 sqrt(2 m [E_n - U(x)]) limits(approx)^(B e^(-alpha x) << A) 2 sqrt(2 m (E_n + A e^(-alpha x))) > 2 sqrt(2 m E_n) = Delta p_(x,a).
+  $
   To get a more quantitative result, rather than this rough approximation, we can separate variables in @eq:velocity to get
   $ (dif x)/(plus.minus sqrt(2/m [E_n - U(x)])) = dif t. $
   The solution to this differential equation is
-  $ x(t) = 1/alpha ln[xi cosh[alpha macron(v)_x (t - t_0)] - A/(2 E_n)], #h(3em) "where" xi = (B/E_n + A^2/(4 E_n^2))^(1/2). $ <eq:trajectory>
+  $
+    x(t) = 1/alpha ln[xi cosh[alpha macron(v)_x (t - t_0)] - A/(2 E_n)], #h(3em) "where" xi = (B/E_n + A^2/(4 E_n^2))^(1/2).
+  $ <eq:trajectory>
   Differentiating @eq:trajectory w.r.t. time results in the velocity
-  $ dot(x)(t) = (sinh[alpha macron(v)_x (t - t_0)])/(cosh[alpha macron(v)_x (t - t_0)] - A/(2 E_n xi)) macron(v)_x, $
+  $
+    dot(x)(t) = (sinh[alpha macron(v)_x (t - t_0)])/(cosh[alpha macron(v)_x (t - t_0)] - A/(2 E_n xi)) macron(v)_x,
+  $
   and the momentum transfer
   $
     Delta p_(x,b) & = m [dot(x)(t_0 + tau) - dot(x)(t_0 - tau)] \
@@ -154,5 +179,7 @@ where $tau = ell \/ macron(v)_x$ is the characteristic scattering time inversely
     & = Delta p_(x,a) (sinh[alpha macron(v)_x tau])/(cosh[alpha macron(v)_x tau] - A/(2 E_n xi)),
   $
   where we used $sinh(-x) = -sinh(x)$ and $cosh(-x) = cosh(x)$. With $alpha macron(v)_x tau = alpha ell$ and $A \/ (2 E_n xi) = (1 + E_n \/ |U_min|)^(-1\/2)$, where $U_min = -A^2 \/ (4 B)$ is the depth of the potential well, this ratio exceeds one exactly when $A \/ (2 E_n xi) > e^(-alpha ell)$, i.e. when at times $t_0 plus.minus tau$ the particle is still in the region $U(x) < 0$ where it moves faster than $macron(v)_x$. For $alpha ell approx 1$, this holds for all particles with $E_n < (e^2 - 1) |U_min|$, so slow particles transfer more momentum than in the weak scattering case, resulting in an increased pressure on the wall. As a check, for $alpha ell >> 1$ we may expand in $e^(-alpha ell)$ to get
-  $ Delta p_(x,b) = Delta p_(x,a) (1 + A/(E_n xi) e^(-alpha ell) + cal(O)(e^(-2 alpha ell))) limits(-->)^(alpha ell -> infinity) Delta p_(x,a), $
+  $
+    Delta p_(x,b) = Delta p_(x,a) (1 + A/(E_n xi) e^(-alpha ell) + cal(O)(e^(-2 alpha ell))) limits(-->)^(alpha ell -> infinity) Delta p_(x,a),
+  $
   which recovers the weak scattering result a).

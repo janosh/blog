@@ -1,6 +1,6 @@
 // Helpers and figures shared by the statistical physics notes.
 #import "/notes.typ": notes
-#import "@preview/cetz:0.5.2": canvas
+#import "@preview/cetz:0.5.3": canvas
 #import "/curve-arrow.typ": plot-axis-heads
 #import "@preview/cetz-plot:0.1.4": plot
 
@@ -26,22 +26,43 @@
 #let points(n) = h(1fr) + text(size: 9pt, weight: "regular")[(#n points)]
 
 // Bose-Einstein, Maxwell-Boltzmann and Fermi-Dirac occupation numbers vs beta (eps - mu)
-#let distributions(size: (7, 3.2)) = canvas({ plot-axis-heads; plot.plot(
-  size: size,
-  x-label: $beta (epsilon.alt - mu)$,
-  y-label: $lr(chevron.l n chevron.r)$,
-  x-tick-step: 2,
-  y-tick-step: 0.5,
-  axis-style: "school-book",
-  legend: "inner-north-east",
-  legend-style: (item: (spacing: 0.15)),
-  y-min: 0,
-  y-max: 1.75,
-  x-min: -7,
-  x-max: 7,
-  {
-    plot.add(x => 1 / (calc.exp(x) - 1), domain: (0.45, 7), samples: 200, style: (stroke: blue + 0.8pt), label: text(size: 7pt)[Bose-Einstein])
-    plot.add(x => calc.exp(-x), domain: (-0.56, 7), samples: 200, style: (stroke: rgb("#ff8000") + 0.8pt), label: text(size: 7pt)[Boltzmann])
-    plot.add(x => 1 / (calc.exp(x) + 1), domain: (-7, 7), samples: 200, style: (stroke: red + 0.8pt), label: text(size: 7pt)[Fermi-Dirac])
-  },
-) })
+#let distributions(size: (7, 3.2)) = canvas({
+  plot-axis-heads
+  plot.plot(
+    size: size,
+    x-label: $beta (epsilon.alt - mu)$,
+    y-label: $lr(chevron.l n chevron.r)$,
+    x-tick-step: 2,
+    y-tick-step: 0.5,
+    axis-style: "school-book",
+    legend: "inner-north-east",
+    legend-style: (item: (spacing: 0.15)),
+    y-min: 0,
+    y-max: 1.75,
+    x-min: -7,
+    x-max: 7,
+    {
+      plot.add(
+        x => 1 / (calc.exp(x) - 1),
+        domain: (0.45, 7),
+        samples: 200,
+        style: (stroke: blue + 0.8pt),
+        label: text(size: 7pt)[Bose-Einstein],
+      )
+      plot.add(
+        x => calc.exp(-x),
+        domain: (-0.56, 7),
+        samples: 200,
+        style: (stroke: rgb("#ff8000") + 0.8pt),
+        label: text(size: 7pt)[Boltzmann],
+      )
+      plot.add(
+        x => 1 / (calc.exp(x) + 1),
+        domain: (-7, 7),
+        samples: 200,
+        style: (stroke: red + 0.8pt),
+        label: text(size: 7pt)[Fermi-Dirac],
+      )
+    },
+  )
+})

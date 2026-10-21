@@ -1,6 +1,6 @@
-#import "/notes.typ": task, kB, pd
-#import "/statistical-physics/sheet.typ": points, sheet, cE
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "/notes.typ": kB, pd, task
+#import "/statistical-physics/sheet.typ": cE, points, sheet
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": plot-axis-heads
 #import "@preview/cetz-plot:0.1.4": plot
 
@@ -36,7 +36,11 @@
     })
     line(..pts, stroke: red + 0.8pt)
     content((-1.05, y0 - 0.35), text(fill: orange, $R "for" omega in.not QQ$))
-    content((0.15, -y0 - 0.06), text(size: 8pt, fill: red, $R "for" omega = 2 in QQ$), anchor: "north-west")
+    content(
+      (0.15, -y0 - 0.06),
+      text(size: 8pt, fill: red, $R "for" omega = 2 in QQ$),
+      anchor: "north-west",
+    )
   }
 })
 
@@ -57,7 +61,11 @@
     y-max: 1.2,
     {
       plot.add(x => calc.tanh(x), domain: (-2, 2), samples: 100, style: (stroke: blue + 0.8pt))
-      plot.add(x => x, domain: (-1, 1), style: (stroke: (paint: blue, dash: "dashed", thickness: 0.5pt)))
+      plot.add(
+        x => x,
+        domain: (-1, 1),
+        style: (stroke: (paint: blue, dash: "dashed", thickness: 0.5pt)),
+      )
     },
   )
 })
@@ -75,13 +83,17 @@
 ]
 
 + Hamilton's equations read
-  $ dot(q)_i = (partial H)/(partial p_i), #h(3em) dot(p)_i = -(partial H)/(partial q_i), #h(3em) i in {1, 2}. $ <eq:hamilton>
+  $
+    dot(q)_i = (partial H)/(partial p_i), #h(3em) dot(p)_i = -(partial H)/(partial q_i), #h(3em) i in {1, 2}.
+  $ <eq:hamilton>
   For $omega^2 = k \/ m$, where $m$ denotes the mass of the particle and $k$ determines the slope of the potential in $q_2$-direction (it may be thought of as a spring constant), we write the potential as
   $ V(q) = m/2 q_1^2 + k/2 q_2^2. $
   Then the Hamiltonian takes the form
   $ H(p, q) = p_1^2/(2 m) + p_2^2/(2 m) + m/2 q_1^2 + k/2 q_2^2. $ <eq:hamiltonian>
   Inserting @eq:hamiltonian into Hamilton's equations yields
-  $ dot(q)_1 = p_1/m, #h(3em) dot(q)_2 = p_2/m, #h(3em) dot(p)_1 = -m q_1, #h(3em) dot(p)_2 = -k q_2. $
+  $
+    dot(q)_1 = p_1/m, #h(3em) dot(q)_2 = p_2/m, #h(3em) dot(p)_1 = -m q_1, #h(3em) dot(p)_2 = -k q_2.
+  $
   By differentiating the first two equations w.r.t. time and inserting the second two, we recover the Newtonian equations of motion @eq:newton. \
   $omega$ is the angular frequency of the oscillatory motion of the particle in $q_2$-direction.
 + The energy shell $cE$ at energy $E$ is the subset of phase space $Gamma$ defined by
@@ -106,7 +118,9 @@
   #align(center, position-space(lissajous: true))
 + As explained in b), for $omega = 3 \/ 2$, the orbit will close after a time $t_c = 4 pi$ (Lissajous curve), while for $omega = sqrt(2)$ the trajectory never closes, instead becoming dense in $R subset P$ for $t -> infinity$ (provided we don't consider pathological initial conditions).
 + Since there are no coupling terms in the Hamiltonian, we may write $H(p_1, p_2, q_1, q_2) = H_1 (p_1, q_1) + H_2 (p_2, q_2)$, i.e. the particle describes two uncoupled harmonic oscillators, one in each dimension. Energy is conserved under Hamiltonian time-evolution and $H_1$ and $H_2$ both satisfy Hamilton's equations @eq:hamilton. Thus, they are conserved individually. Their values depend on the initial conditions,
-  $ H_1 = p_(1,0)^2/(2 m) + m/2 q_(1,0)^2, #h(3em) H_2 = p_(2,0)^2/(2 m) + k/2 q_(2,0)^2, #h(3em) forall t. $
+  $
+    H_1 = p_(1,0)^2/(2 m) + m/2 q_(1,0)^2, #h(3em) H_2 = p_(2,0)^2/(2 m) + k/2 q_(2,0)^2, #h(3em) forall t.
+  $
   The fact that $H_1$ and $H_2$ are conserved individually explains why motion is restricted to the rectangle $q_(i,min) <= q_i <= q_(i,max)$, $i in {1, 2}$ whose corners touch the edge of $P$. \
   Furthermore, if $omega = 1$, the potential becomes isotropic, i.e. it attains rotational symmetry under $S O(2)$ acting on $(q_1, q_2)$. By Noether's theorem, we expect an additional conserved quantity, namely the angular momentum $L$. In two dimensions, $L$ is the scalar quantity
   $ L = q_1 p_2 - q_2 p_1. $
@@ -127,9 +141,13 @@
 ]
 
 Hamiltonian time evolution is described by the flow $Phi_t: Gamma -> Gamma$ mapping an initial condition $x$ to its position $Phi_t (x)$ at time $t$. Liouville's theorem states that the phase-space density is constant along trajectories,
-$ (dif w_t)/(dif t) = (partial w_t)/(partial t) + {w_t, H} = 0 quad <=> quad w_t (x) = w_0 (Phi_(-t) (x)), $
+$
+  (dif w_t)/(dif t) = (partial w_t)/(partial t) + {w_t, H} = 0 quad <=> quad w_t (x) = w_0 (Phi_(-t) (x)),
+$
 i.e. the phase-space probability density flows like an incompressible fluid. Equivalently, $Phi_t$ preserves the Liouville measure $dif^(6 N) x$. Since $H$ is conserved along trajectories, $H(Phi_t (y)) = H(y)$, the flow also preserves the microcanonical measure $dif mu_m$. Substituting $x = Phi_t (y)$ thus gives
-$ sigma(w_t) = -kB integral_Gamma w_0 (Phi_(-t) (x)) ln w_0 (Phi_(-t) (x)) dif mu_m (x) = -kB integral_Gamma w_0 (y) ln w_0 (y) dif mu_m (y) = sigma(w_0). $
+$
+  sigma(w_t) = -kB integral_Gamma w_0 (Phi_(-t) (x)) ln w_0 (Phi_(-t) (x)) dif mu_m (x) = -kB integral_Gamma w_0 (y) ln w_0 (y) dif mu_m (y) = sigma(w_0).
+$
 Thus, the Gibbs entropy is constant under Hamiltonian time evolution,
 $ (dif sigma)/(dif t) = 0. $
 
@@ -163,5 +181,7 @@ $ M(h, T) = N m tanh((m h)/(kB T)). $
 The plot below shows that $tanh(x) -> plus.minus 1$ for $x -> plus.minus infinity$ while $tanh(x) approx x$ for $|x| << 1$.
 #align(center, tanh-plot)
 The asymptotic behavior of the magnetization at low and high temperatures is thus
-$ M approx cases((N m^2 h)/(kB T) quad & "for" m h << kB T\, wide "(Curie's law)", N m & "for" m h >> kB T.) $
+$
+  M approx cases((N m^2 h)/(kB T) quad & "for" m h << kB T\, wide "(Curie's law)", N m & "for" m h >> kB T.)
+$
 An intuitive interpretation of this result is that for low temperatures, all spins align to give a large magnetization, whereas for high temperatures, thermal fluctuations disturb spin alignment, resulting in a low magnetization that tends to zero as $m h \/ kB T -> 0$.

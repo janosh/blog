@@ -1,5 +1,5 @@
 #import "/notes.typ": notes
-#import "@preview/cetz:0.5.2": canvas, decorations, draw
+#import "@preview/cetz:0.5.3": canvas, decorations, draw
 
 #show: notes.with(
   title: [5\. Representations of $S_n$],
@@ -9,7 +9,13 @@
 
 // Young diagram/tableau: each row is either a box count or an array of box entries (none = empty box)
 // circled number marking a step of the construction
-#let step(n) = box(baseline: 0.22em, circle(radius: 0.52em, stroke: 0.5pt, inset: 0pt, align(center + horizon, text(size: 0.78em, str(n))))) + h(0.3em)
+#let step(n) = (
+  box(baseline: 0.22em, circle(radius: 0.52em, stroke: 0.5pt, inset: 0pt, align(
+    center + horizon,
+    text(size: 0.78em, str(n)),
+  )))
+    + h(0.3em)
+)
 #let young(rows, s: 0.38, size: 8.5pt) = box(baseline: 50% - 0.25em, canvas(length: 1cm, {
   import draw: *
   set-style(stroke: 0.6pt)
@@ -31,11 +37,15 @@ $ "need to study irred. repres." quad attach(<-->, t: 1:1) quad "conjugacy class
 *Recall*
 
 - Conjugacy classes:
-  $ S_n in.rev pi = (i_1^1, dots, i_(r_1)^1) dot (i_1^2, dots, i_(r_2)^2) dots.c (i_1^m dots i_(r_m)^m), $
+  $
+    S_n in.rev pi = (i_1^1, dots, i_(r_1)^1) dot (i_1^2, dots, i_(r_2)^2) dots.c (i_1^m dots i_(r_m)^m),
+  $
   $ k_i := \# "cycles of length" i, quad sum_i i k_i = n, $
   $(k_1, dots, k_n)$ $<-$ cycle structure, $arrow.r.turn$ determines the conjugacy class.
 - Another parametrization by partitions:
-  $ lambda_i := \# "cycles of length" >= i, quad lambda_i = sum_(j >= i) k_j, quad k_i = lambda_i - lambda_(i+1), quad lambda_1 >= lambda_2 >= dots, quad sum lambda_i = n. $
+  $
+    lambda_i := \# "cycles of length" >= i, quad lambda_i = sum_(j >= i) k_j, quad k_i = lambda_i - lambda_(i+1), quad lambda_1 >= lambda_2 >= dots, quad sum lambda_i = n.
+  $
   Pictorial representation of partitions by means of _Young diagrams_:
   #align(center, grid(
     columns: 6,
@@ -58,7 +68,9 @@ $ "need to study irred. repres." quad attach(<-->, t: 1:1) quad "conjugacy class
       content((3 * s + 1.2, -s), $lambda_2$)
       // brace under the diagram
       decorations.flat-brace((3 * s, -4 * s - 0.2), (0, -4 * s - 0.2), amplitude: 0.15)
-      content((1.5 * s, -4 * s - 0.75), align(center, text(size: 9pt)[$n$ boxes in columns \ of height $lambda_i$]))
+      content((1.5 * s, -4 * s - 0.75), align(center, text(
+        size: 9pt,
+      )[$n$ boxes in columns \ of height $lambda_i$]))
     }),
     [],
     $ (k_1, k_2, dots) \ (2, 1, 1, 0, dots) $,
@@ -76,26 +88,32 @@ $ "need to study irred. repres." quad attach(<-->, t: 1:1) quad "conjugacy class
     (sum_(g in G) alpha_g g) dot (sum_(h in G) beta_h h) & = sum_(g, h in G) (alpha_g dot beta_h)(g dot h) = sum_(g in G) (sum_(h in G) alpha_(g h^(-1)) beta_h) g,
   $
   and the representation
-  $ rho_"reg" (g) (sum_h alpha_h h) = sum alpha_h (g h) attach(=, t: h -> g^(-1) h) sum alpha_(g^(-1) h) h, $
-  $ rho_"reg" = rho_1^(plus.o d_1) plus.o rho_2^(plus.o d_2) plus.o dots.c plus.o rho_k^(plus.o d_k), quad d_i = dim(rho_i) $
+  $
+    rho_"reg" (g) (sum_h alpha_h h) = sum alpha_h (g h) attach(=, t: h -> g^(-1) h) sum alpha_(g^(-1) h) h,
+  $
+  $
+    rho_"reg" = rho_1^(plus.o d_1) plus.o rho_2^(plus.o d_2) plus.o dots.c plus.o rho_k^(plus.o d_k), quad d_i = dim(rho_i)
+  $
   $->$ 'irreducibles' in $V_"reg"$ are ideals in the group algebra.
 
 *Aim:* Construct irr. reprs. of $S_n$ as subrepr. of $rho_"reg"$!
 
 #step(1) Start with a Young diagram:
-$ #young((3, 2, 1, 1)) quad |-> quad #young(((1, 5, 7), (2, 6), (3,), (4,))) = T quad ("Young tableau") $
+$
+  #young((3, 2, 1, 1)) quad |-> quad #young(((1, 5, 7), (2, 6), (3,), (4,))) = T quad ("Young tableau")
+$
 diagram $|->$ tableau, by filling in the numbers $1, dots, n$ in such a way that numbers increase from left to right and top to bottom.
 
 #step(2) Groups of row and column transformations of $T$:
 $
-  R(T) & = {sigma in S_n mid(|) sigma "leaves rows"(T) "invariant"}, \
-  C(T) & = {sigma in S_n mid(|) sigma "leaves columns"(T) "invariant"}, \
+             R(T) & = {sigma in S_n mid(|) sigma "leaves rows"(T) "invariant"}, \
+             C(T) & = {sigma in S_n mid(|) sigma "leaves columns"(T) "invariant"}, \
   R(T) inter C(T) & = {e}.
 $
 _Example:_
 $
   T = #young(((1, 4), (2,), (3,))) quad R(T) & = {e, (1 4)}, \
-  C(T) & = {e, (1 2), (2 3), (1 3), (1 2 3), (1 3 2)}.
+                                        C(T) & = {e, (1 2), (2 3), (1 3), (1 2 3), (1 3 2)}.
 $
 
 #step(3)
@@ -121,7 +139,9 @@ $ V_T := CC[S_n] dot c_T = {a dot c_T mid(|) a in A} quad "is a subrepres. of" V
 i) $ T = #young(((1, 2, 3),)), quad C(T) = {e}, quad R(T) = {e, (1 2), (2 3), (1 3), (1 2 3), (1 3 2)} equiv S_3. $
 $ CC[S_3] dot c_T = CC[S_3] dot sum_(sigma in S_3) sigma = CC dot c_T quad ("1-dim") $
 $ [pi sum_(sigma in S_3) sigma = sum_(sigma in S_3) (pi sigma) = sum_(sigma in S_3) sigma] $
-$ rho_"reg" (pi) c_T = rho_"reg" (pi) sum_(sigma in S_3) sigma = sum_(sigma in S_3) (pi sigma) = sum_(sigma in S_3) sigma = c_T $
+$
+  rho_"reg" (pi) c_T = rho_"reg" (pi) sum_(sigma in S_3) sigma = sum_(sigma in S_3) (pi sigma) = sum_(sigma in S_3) sigma = c_T
+$
 $->$ trivial repr.!
 
 ii) $ T = #young(((1,), (2,), (3,))), quad R(T) = {e}, quad C(T) = S_3. $
@@ -149,7 +169,9 @@ $->$ the irreducible represent. corresponding to a Young diagram has as dimensio
 Young diagram:
 $ #young((2, 1, 1, 1)) quad |-> quad "irreducible repres. of" S_n. $
 Young tableau:
-$ #young(((1, 5), (2,), (3,), (4,))) quad |-> quad "subrepresentation of type" #young((2, 1, 1, 1), s: 0.22) "in" rho_"reg". $
+$
+  #young(((1, 5), (2,), (3,), (4,))) quad |-> quad "subrepresentation of type" #young((2, 1, 1, 1), s: 0.22) "in" rho_"reg".
+$
 
 - *Hook rule:* formula for the dimensions of irreducible representations of $S_n$.
   #grid(
@@ -188,9 +210,15 @@ $ #young(((1, 5), (2,), (3,), (4,))) quad |-> quad "subrepresentation of type" #
   row-gutter: 0.7em,
   align: horizon,
   [i) $underbrace(#young((($n$, $n-1$, $n-2$, $dots$, $1$),), s: 0.66, size: 6.5pt), n "boxes")$ \ #h(1.2em) $S_n$],
-  $ dim(rho_(#young((4,), s: 0.12))) = 1, quad d = (n!)/(n(n-1) dots.c 1) = 1 quad ("trivial repres.") $,
+  $
+    dim(rho_(#young((4,), s: 0.12))) = 1, quad d = (n!)/(n(n-1) dots.c 1) = 1 quad ("trivial repres.")
+  $,
+
   [ii) #young((($n$,), ($n-1$,), ($dots.v$,), ($1$,)), s: 0.66, size: 6.5pt)],
-  $ dim(rho_(#young((1, 1, 1), s: 0.12))) = 1, quad d = (n!)/(n(n-1) dots.c) = 1 quad ("sign repres.") $,
+  $
+    dim(rho_(#young((1, 1, 1), s: 0.12))) = 1, quad d = (n!)/(n(n-1) dots.c) = 1 quad ("sign repres.")
+  $,
+
   [iii) $n - 1 cases(#young((($n$, $1$), ($n-2$,), ($dots.v$,), ($1$,)), s: 0.66, size: 6.5pt))$],
   $ d = (n!)/(n(n-2) dots.c 1) = (n - 1) $,
 )
@@ -211,14 +239,30 @@ Same for #young((4, 1), s: 0.25) $dots.c$ .
   i.e. the coefficient of $x_1^(l_1) dots x_n^(l_n)$ in $P$, with $l_i = lambda_i + n - i$. Here $lambda_i$ are the row lengths of the Young diagram labelling the irreducible representation (a single row being the trivial representation).
 
 *Example:* $G = S_3$, class $(dot dot)(dot)$:
-$ P_((1, 1, 0)) (x_1, x_2, x_3) = (x_1 - x_2)(x_1 - x_3)(x_2 - x_3)(x_1 + x_2 + x_3)(x_1^2 + x_2^2 + x_3^2), $
+$
+  P_((1, 1, 0)) (x_1, x_2, x_3) = (x_1 - x_2)(x_1 - x_3)(x_2 - x_3)(x_1 + x_2 + x_3)(x_1^2 + x_2^2 + x_3^2),
+$
 #align(center, block(breakable: false, table(
   columns: 5,
   stroke: none,
   align: left + horizon,
   inset: (x: 8pt, y: 5pt),
-  young((3,), s: 0.2), $lambda = (3, 0, 0)$, $l = (5, 1, 0)$, [$~>$ coeff. of $x_1^5 x_2$ in $P$], $chi_lambda (C_k) = 1$,
-  young((1, 1, 1), s: 0.2), $lambda = (1, 1, 1)$, $l = (3, 2, 1)$, [$~>$ coeff. of $x_1^3 x_2^2 x_3$], $chi_lambda (C_k) = -1$,
-  young((2, 1), s: 0.2), $lambda = (2, 1, 0)$, $l = (4, 2, 0)$, [$~>$ coeff. of $x_1^4 x_2^2$], $chi_lambda (C_k) = 0$,
+  young((3,), s: 0.2),
+  $lambda = (3, 0, 0)$,
+  $l = (5, 1, 0)$,
+  [$~>$ coeff. of $x_1^5 x_2$ in $P$],
+  $chi_lambda (C_k) = 1$,
+
+  young((1, 1, 1), s: 0.2),
+  $lambda = (1, 1, 1)$,
+  $l = (3, 2, 1)$,
+  [$~>$ coeff. of $x_1^3 x_2^2 x_3$],
+  $chi_lambda (C_k) = -1$,
+
+  young((2, 1), s: 0.2),
+  $lambda = (2, 1, 0)$,
+  $l = (4, 2, 0)$,
+  [$~>$ coeff. of $x_1^4 x_2^2$],
+  $chi_lambda (C_k) = 0$,
 )))
 $~>$ $C_2$-column of the character table of $D_3 tilde.equiv S_3$.

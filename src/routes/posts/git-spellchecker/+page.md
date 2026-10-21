@@ -24,55 +24,54 @@ There's not a whole lot of official documentation on `git` hooks, especially not
 - [a list of recognized hook names and their respective purpose](https://git-scm.com/docs/githooks)
 - a [section in the `git` book](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) that reiterates some of that information.
 
-But after [a little bit of personal experimentation](https://github.com/pre-commit/pre-commit/issues/1198), it turns out that as soon as you specify a global hook path and leave the default local hook directory as is (i.e. `.git/hooks`), the global hook directory shadows the local one. Only the global hooks will called if you installed any or nothing happens if there are none. If, on the other hand, you also specify a local hooks directory (it can even be the default location, i.e. `git config --local core.hooksPath .git/hooks`) the story is reversed. In that case, local hooks will shadow global ones. It seems `git` left it to you to make sure the global/local hooks check for the existence of local/global hooks and [run those themselves](https://stackoverflow.com/a/53722351) if that's what you want...
+But after [a little bit of personal experimentation](https://github.com/pre-commit/pre-commit/issues/1198), it turns out that as soon as you specify a global hook path and leave the default local hook directory as is (i.e. `.git/hooks`), the global hook directory shadows the local one. Only the global hooks will be called if you installed any or nothing happens if there are none. If, on the other hand, you also specify a local hooks directory (it can even be the default location, i.e. `git config --local core.hooksPath .git/hooks`) the story is reversed. In that case, local hooks will shadow global ones. It seems `git` left it to you to make sure the global/local hooks check for the existence of local/global hooks and [run those themselves](https://stackoverflow.com/a/53722351) if that's what you want...
 
-Anyways with all that cleared up and knowing the caveats, I'll be assuming in this guide that you want to setup that `commit-msg` hook globally. In that case, first decide where your global `git` hooks should live. To specify that, run `git config --global core.hooksPath path/to/globalHooks`. The path could be something like `~/gitHooks` or `~/dotfiles/gitHooks`. You can also specify multiple directories for your global hooks. Just separate each path by a space.
+Anyway, with all that cleared up and knowing the caveats, I'll be assuming in this guide that you want to set up that `commit-msg` hook globally. In that case, first decide where your global `git` hooks should live. To specify that, run `git config --global core.hooksPath path/to/globalHooks`. The path could be something like `~/gitHooks` or `~/dotfiles/gitHooks`.
 
 Next, create a file named `commit-msg` in your global hook directory:
 
 ```sh
 touch $(git config --global core.hooksPath)/commit-msg
+chmod +x $(git config --global core.hooksPath)/commit-msg
 ```
 
 and insert the following.
 
 ```sh
-#!/bin/sh
+#!/usr/bin/env bash
 
 # Adapted from https://reddit.com/r/bash/comments/49sflp/spellcheck_git_commit_hook.
 if ! command -v aspell &>/dev/null; then
   printf "%s\n" "[commit-msg hook] Warning: 'aspell' not installed. Unable to spell check commit message."
-else
-  commit_msg_file="$1"
-  wordList=( $(grep -v "^  " "$commit_msg_file" | aspell list) )
+  exit 0
 fi
 
-if (( "${#wordList[@]}" > 0 )); then
+# skip comment lines git adds to the commit message template
+wordList=( $(grep -v '^#' "$1" | aspell list) )
+
+if (( ${#wordList[@]} > 0 )); then
   printf "%s\n" "[commit-msg hook] Possible spelling errors found in commit message:" "${wordList[@]}"
-fi
 
-# Check if running inside a terminal where the user can be prompted to handle
-# possible spelling errors. See https://stackoverflow.com/a/911213.
-if [ -t 1 ]; then
-  # Adapted from https://stackoverflow.com/a/10015707.
-  exec < /dev/tty
+  # Check if running inside a terminal where the user can be prompted to handle
+  # possible spelling errors. See https://stackoverflow.com/a/911213.
+  if [ -t 1 ]; then
+    # Adapted from https://stackoverflow.com/a/10015707.
+    exec < /dev/tty
 
-  while true; do
-    read -p "[commit-msg hook] Proceed anyway? (y/n) " yn
-    if [ "$yn" = "" ]; then
-      yn='y'
-    fi
-    case $yn in
-        [Yy] ) break;;
-        [Nn] ) exit 1;;
-        * ) echo "Please answer y for yes or n for no.";;
-    esac
-  done
+    while true; do
+      read -p "[commit-msg hook] Proceed anyway? (Y/n) " yn
+      case ${yn:-y} in
+          [Yy] ) break;;
+          [Nn] ) exit 1;;
+          * ) echo "Please answer y for yes or n for no.";;
+      esac
+    done
+  fi
 fi
 ```
 
-Finally, make sure you have [`aspell`](https://aspell.net) (or a similar command line spellchecker) installed and in your path. With [Homebrew](https://brew.sh/) on macOS, it's as simple `brew install aspell`. Similarly, on Linux: `apt-get install aspell`.
+Finally, make sure you have [`aspell`](https://aspell.net) (or a similar command line spellchecker) installed and in your path. With [Homebrew](https://brew.sh/) on macOS, it's as simple as `brew install aspell`. Similarly, on Debian/Ubuntu: `sudo apt-get install aspell aspell-en`.
 
 That's it. Next time you type a commit message of questionable spelling, `git` will provide you with a list of all potential typos and ask if you want to abort to modify the message or proceed anyway.
 
-Note, however, that with the above script, this will only work if you're committing from terminal. If instead you're using a UI for version control, there most likely won't a way for `git` to interact with the user directly. I asked [VS Code](https://github.com/microsoft/vscode/issues/82512) if they might provide a way around this in the future but they declined.
+Note, however, that with the above script, this will only work if you're committing from the terminal. If instead you're using a UI for version control, there most likely won't be a way for `git` to interact with the user directly. I asked [VS Code](https://github.com/microsoft/vscode/issues/82512) if they might provide a way around this in the future but they declined.

@@ -1,5 +1,5 @@
 #import "/notes.typ": notes
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [1\. Abstract Groups],
@@ -23,7 +23,10 @@
   line(..pts, close: true)
   if axes {
     for p in pts {
-      line((1.45 * p.at(0), 1.45 * p.at(1)), (-0.95 * p.at(0), -0.95 * p.at(1)), stroke: (paint: luma(120), thickness: 0.5pt))
+      line((1.45 * p.at(0), 1.45 * p.at(1)), (-0.95 * p.at(0), -0.95 * p.at(1)), stroke: (
+        paint: luma(120),
+        thickness: 0.5pt,
+      ))
     }
   }
 }))
@@ -39,8 +42,10 @@
 }))
 
 *Definition:* A _group_ $G$:
-$ G times G & -> G \
-(g_1, g_2) & |-> g_1 g_2 $
+$
+   G times G & -> G \
+  (g_1, g_2) & |-> g_1 g_2
+$
 s.t.
 + _Associativity:_ $(g_1 g_2) g_3 = g_1 (g_2 g_3)$
 + _Identity:_ $exists e in G: e dot g = g quad forall g in G$
@@ -74,15 +79,19 @@ $ h = h dot e = h (g g^(-1)) = (h g) g^(-1) = e g^(-1) = g^(-1) $
 *Example:* Dihedral group $D_3$:
 
 - $D_3$ #h(0.5em) #tri-fig() #h(1em) Elements (6):
-  $ |D_3| = 6, quad D_3 = {e_0 = R_0, R_1 = R((2 pi)/3), R_2 = R((4 pi)/3), underbrace(S_0\, S_1\, S_2, "Reflections")} quad #tri-fig(axes: true, size: 0.55) $
+  $
+    |D_3| = 6, quad D_3 = {e_0 = R_0, R_1 = R((2 pi)/3), R_2 = R((4 pi)/3), underbrace(S_0\, S_1\, S_2, "Reflections")} quad #tri-fig(axes: true, size: 0.55)
+  $
 
   #grid(
     columns: (auto, 1fr),
     column-gutter: 1em,
     align: horizon,
-    box(stroke: 0.5pt, inset: 6pt, $ R_i R_j & = R_(i + j mod 3) \
-    S_i^2 & = R_0 \
-    R_i S_j & = S_(i + j mod 3) $),
+    box(stroke: 0.5pt, inset: 6pt, $
+      R_i R_j & = R_(i + j mod 3) \
+        S_i^2 & = R_0 \
+      R_i S_j & = S_(i + j mod 3)
+    $),
     aside[these properties define the group],
   )
 
@@ -151,7 +160,7 @@ $ [phi(g^(-1)) phi(g) = phi(g^(-1) g) = phi(e_G) = e_H quad => quad phi(g^(-1)) 
 + $forall g in G: H = Gamma_g = {g^i | i in ZZ}$ (Abelian)
 + center $Z(G) := {h in G | h g = g h space forall g in G}$
   $
-    Z(O(n)) & = {plus.minus bb(1)_n} tilde.equiv ZZ_2, \
+        Z(O(n)) & = {plus.minus bb(1)_n} tilde.equiv ZZ_2, \
     Z(D_"even") & = {R_0, R_(n\/2)} tilde.equiv ZZ_2.
   $
 
@@ -159,8 +168,7 @@ $ [phi(g^(-1)) phi(g) = phi(g^(-1) g) = phi(e_G) = e_H quad => quad phi(g^(-1)) 
   columns: (1fr, auto),
   column-gutter: 1em,
   align: horizon,
-  [*Def:* $H subset G$: _left-coset_ $g dot H = {g dot h | h in H} subset G$],
-  subgroup-sketch,
+  [*Def:* $H subset G$: _left-coset_ $g dot H = {g dot h | h in H} subset G$], subgroup-sketch,
 )
 
 *Rem:*
@@ -202,7 +210,9 @@ $ g H g^(-1) = H quad forall g in G. $
   - subgroup: $phi(g) = e = phi(h)$ $forall g, h in H$
     $ => phi(g) dot underbrace(phi(h^(-1)), e) = phi(g h^(-1)) => g h^(-1) in H $
   - normal:
-    $ phi(g h g^(-1)) = phi(g) underbrace(phi(h), e) phi(g^(-1)) = phi(g) phi(g^(-1)) = phi(g g^(-1)) = e => g h g^(-1) in H space forall g in G $
+    $
+      phi(g h g^(-1)) = phi(g) underbrace(phi(h), e) phi(g^(-1)) = phi(g) phi(g^(-1)) = phi(g g^(-1)) = e => g h g^(-1) in H space forall g in G
+    $
   e.g. $det: "U"(n) -> "U"(1)$ homomorphism,
   $ ker(det) = {A in "U"(n) | det(A) = 1} = "SU"(n) => "SU"(n) lt.closed "U"(n) $
 + images of normal subgroups are normal in the image of the group:
@@ -220,7 +230,7 @@ a well-defined multiplication map:
 *Fact:* $phi: G -> G'$, $H := ker(phi) lt.closed G$
 $
   G\/H = G\/ker(phi) & -> G' \
-  g ker(phi) & |-> phi(g)
+          g ker(phi) & |-> phi(g)
 $
 $ f: G\/H attach(->, t: tilde.equiv) phi(G) quad "isomorphism" $
 e.g. $phi = det: "U"(n) -> "U"(1)$, $ker(phi) = "SU"(n)$:
@@ -232,9 +242,11 @@ _Direct product_ $G_1 times G_2$: for $(g_1, g_2), (g'_1, g'_2) in G_1 times G_2
 $ (g_1, g_2) dot (g'_1, g'_2) = (g_1 g'_1, g_2 g'_2) quad -> "satisfies group axioms". $
 $
   pi_2: G_1 times G_2 & -> G_2 quad #aside[(this is a group homomorphism)] \
-  (g_1, g_2) & |-> g_2
+           (g_1, g_2) & |-> g_2
 $
-$ ker(pi_2) = G_1 lt.closed G_1 times G_2 quad #aside[(also true for $G_2$: $G_2 lt.closed G_1 times G_2$)] $
+$
+  ker(pi_2) = G_1 lt.closed G_1 times G_2 quad #aside[(also true for $G_2$: $G_2 lt.closed G_1 times G_2$)]
+$
 
 *Fact:* $G = N_1 times N_2 <=>$
 + $N_1, N_2 lt.closed G$
@@ -254,13 +266,15 @@ $
 
 *Examples:*
 + $E(n) = RR^n times.r_theta O(n)$,
-  $ theta: O(n) & -> "Iso"(RR^n) \
-  A & |-> (a in RR^n |-> A dot a) $
+  $
+    theta: O(n) & -> "Iso"(RR^n) \
+              A & |-> (a in RR^n |-> A dot a)
+  $
 + $G = D_n$, $N = ZZ_n lt.closed D_n$, $H = {R_0, S_0} = ZZ_2$:
   $
     phi: ZZ_n times.r ZZ_2 & -> D_n \
-    (R_i, R_0 = e) & |-> R_i R_0 = R_i \
-    (R_i, S_0) & |-> R_i S_0 = S_i
+            (R_i, R_0 = e) & |-> R_i R_0 = R_i \
+                (R_i, S_0) & |-> R_i S_0 = S_i
   $
   $
     phi(R_i, a) phi(R_j, b) & = R_i a R_j b = R_i underbrace(a R_j a^(-1), R'_j) a b = phi(R_i theta(a)(R_j), a b), \
@@ -268,7 +282,7 @@ $
   $
   $
     theta: ZZ_2 & -> "Iso"(ZZ_n) \
-    a & |-> (R_i |-> a R_i a^(-1))
+              a & |-> (R_i |-> a R_i a^(-1))
   $
 
 #line(length: 100%, stroke: 0.4pt + luma(160))

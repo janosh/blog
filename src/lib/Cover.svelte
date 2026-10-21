@@ -8,8 +8,7 @@
 <!-- clicking a captioned cover pops up its caption, which says what the image shows -->
 <svelte:element
   this={cover.caption ? `button` : `div`}
-  popovertarget={cover.caption && `cover-note`}
->
+  popovertarget={cover.caption && `cover-note`}>
   <img src={cover_url(section, slug, cover.img)} alt={cover.caption ?? title} />
 </svelte:element>
 {#if cover.caption}<p id="cover-note" popover>{cover.caption}</p>{/if}

@@ -27,8 +27,7 @@
   options={data.top_tags}
   placeholder="Filter by tag"
   bind:value={active_tags}
-  close_dropdown_on_select
->
+  close_dropdown_on_select>
   {#snippet option({ option: { label, count } })}
     <span style="display: flex; gap: 5pt; align-items: center">
       {label} <span style="flex: 1"></span>
@@ -38,8 +37,8 @@
 </MultiSelect>
 
 <ul class="grid" style="margin: 4em auto; gap: 3ex">
-  {#each visible_posts as { cover, slug, title, tags, date } (slug)}
-    {@const href = `/posts/${slug}`}
+  {#each visible_posts as { cover, slug, title, tags, date, description } (slug)}
+    {const href = $derived(`/posts/${slug}`)}
     <li animate:flip={{ duration: 400 }}>
       <h3><a {href}>{title}</a></h3>
       <a {href}>
@@ -47,9 +46,9 @@
           src={cover_url(`posts`, slug, cover.img)}
           alt={cover.caption ?? title}
           loading="lazy"
-          decoding="async"
-        />
+          decoding="async" />
       </a>
+      <p class="description">{description}</p>
       <small>
         <time>
           <Icon icon={Calendar} />
@@ -67,27 +66,32 @@
   ul > li {
     display: grid;
     align-content: space-between;
-    grid-row: span 4;
+    grid-row: span 5;
     grid-template-rows: subgrid;
     gap: 2pt;
-  }
-  ul > li > h3 {
-    margin: 0;
-    font-size: 14pt;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    text-align: center;
-    align-self: end;
-  }
-  ul > li > h3 > a {
-    color: inherit;
-  }
-  ul > li > a > img {
-    border-radius: 2pt;
-    object-fit: cover;
-    height: 10em;
-    width: 100%;
-    background: linear-gradient(-45deg, var(--card-bg), var(--nav-bg), var(--border));
+    > h3 {
+      margin: 0;
+      font-size: 14pt;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      text-align: center;
+      align-self: end;
+      > a {
+        color: inherit;
+      }
+    }
+    > a > img {
+      border-radius: 2pt;
+      object-fit: cover;
+      height: 10em;
+      width: 100%;
+      background: linear-gradient(-45deg, var(--card-bg), var(--nav-bg), var(--border));
+    }
+    > .description {
+      margin: 4pt 0;
+      font-size: 0.9em;
+      color: var(--text-secondary);
+    }
   }
   :global(div.multiselect) {
     max-width: 20em !important;

@@ -53,15 +53,15 @@ it.each([
   if (typeof expected === `number`) {
     await update
     expect(write).toHaveBeenCalledOnce()
-    const written = write.mock.calls[0][1]
+    const written = write.mock.calls[0]?.[1]
     if (typeof written !== `string`) throw new TypeError(`Expected YAML text`)
-    expect(parse_yaml(written)).toEqual({
+    expect(parse_yaml(written)).toStrictEqual({
       projects: [{ ...project, stars: responses.length ? 100 : 1, commits: expected }],
     })
     expect(fetch_mock).toHaveBeenCalledTimes(responses.length)
     if (responses.length) {
       expect(timeout).toHaveBeenCalledWith(10_000)
-      expect(fetch_mock.mock.calls[0][1]?.headers).toEqual({
+      expect(fetch_mock.mock.calls[0]?.[1]?.headers).toStrictEqual({
         Authorization: `Bearer test-token`,
       })
       expect(fetch_mock.mock.lastCall?.[0]).toBe(

@@ -1,6 +1,6 @@
-#import "/notes.typ": dd, note, task, vb, unit, ket, braket
-#import "/atomic-physics/sheet.typ": fig, sheet, pts
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "/notes.typ": braket, dd, ket, note, task, unit, vb
+#import "/atomic-physics/sheet.typ": fig, pts, sheet
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: sheet.with([Übungsblatt 3], [06.~Mai 2014])
 
@@ -57,7 +57,12 @@
   if arrows != none {
     let (x, ys, label) = arrows
     for (ya, yb) in ys.zip(ys.slice(1)) {
-      line((x, ya), (x, yb), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.6), stroke: thin-line)
+      line(
+        (x, ya),
+        (x, yb),
+        mark: (start: "stealth", end: "stealth", fill: black, scale: 0.6),
+        stroke: thin-line,
+      )
       content((x + 0.1, (ya + yb) / 2), text(size: 8pt, label), anchor: "west")
     }
   }
@@ -76,7 +81,12 @@
     content((x-split + 1.1, y + if y > 0 { 0.18 } else { -0.18 }), label, anchor: anchor)
   }
   for (ya, yb, label) in ((0, up, $1/4 A planck^2$), (0, down, $-3/4 A planck^2$)) {
-    line((x-arrow, ya), (x-arrow, yb), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.6), stroke: thin-line)
+    line(
+      (x-arrow, ya),
+      (x-arrow, yb),
+      mark: (start: "stealth", end: "stealth", fill: black, scale: 0.6),
+      stroke: thin-line,
+    )
     content((x-arrow + 0.1, (ya + yb) / 2), text(size: 8pt, label), anchor: "west")
   }
   content(((x-split + 1 + x-arrow) / 2, down / 2), $V_"HFS"$)
@@ -114,19 +124,23 @@
   Abziehen gleicher Terme und Multiplikation mit $e^(i E_n / planck t)$ liefert das gewünschte Ergebnis
   $
     i planck ddt b_n (t) & = lambda sum_k W_(n k) (t) b_k (t) e^(-i E_k / planck t) e^(i E_n / planck t) \
-                         & = lambda sum_k W_(n k) (t) b_k (t) e^(i omega_(n k) t)
+    & = lambda sum_k W_(n k) (t) b_k (t) e^(i omega_(n k) t)
   $ <eq:bn>
 
 + #task[Expandieren sie die Funktionen $b_n (t)$ in eine Potenzreihe in $lambda$, d.h. $b_n (t) = b_(n,0) (t) + lambda b_(n,1) (t) + lambda^2 b_(n,2) (t) + ...$ mit Koeffizientenfunktionen $b_(n,j) (t)$ und finden sie eine Rekursionsformel für die $b_(n,j) (t)$.]
 
   Setzt man die Reihenentwicklung $b_n (t) = sum_(j=0)^infinity lambda^j b_(n,j) (t)$ in Gleichung @eq:bn ein, entsteht
-  $ i planck ddt sum_(j=0)^infinity lambda^j b_(n,j) (t) = lambda sum_k W_(n k) (t) e^(i omega_(n k) t) sum_(j=0)^infinity lambda^j b_(k,j) (t) $ <eq:series>
+  $
+    i planck ddt sum_(j=0)^infinity lambda^j b_(n,j) (t) = lambda sum_k W_(n k) (t) e^(i omega_(n k) t) sum_(j=0)^infinity lambda^j b_(k,j) (t)
+  $ <eq:series>
   Diese Gleichung liefert einige Erkenntnisse durch einen Koeffizientenvergleich in $lambda$:
   / $lambda^0$: Ein Term ohne $lambda$ findet sich in Gleichung @eq:series nur auf der linken Seite. Daraus folgt zwangsläufig
     $ ddt b_(n,0) (t) = 0. $
     $b_(n,0)$ ist also zeitunabhängig.
   / $lambda^j$: Alle Terme mit höherer Potenz in $lambda$ haben dieselbe Struktur einer Rekursionsformel:
-    $ i planck ddt b_(n,j) (t) = sum_k W_(n k) (t) e^(i omega_(n k) t) b_(k,j-1) (t) $ <eq:recursion>
+    $
+      i planck ddt b_(n,j) (t) = sum_k W_(n k) (t) e^(i omega_(n k) t) b_(k,j-1) (t)
+    $ <eq:recursion>
     Hierbei wurde in Gleichung @eq:series das $lambda$ vor der Summe über $k$ mit in die Summe über $j$ gezogen und anschließend der Summationsindex um 1 erhöht.
 
     Mit Gleichung @eq:recursion ist es also möglich aus $b_(n,0)$ iterativ alle weiteren Entwicklungskoeffizienten $b_(n,j)$ durch Integration über die Zeit zu berechnen. $b_(n,0)$ ist durch die Anfangsbedingung eines Systems eindeutig bestimmt.
@@ -139,25 +153,29 @@
                     & = braket(phi.alt_n, phi.alt_i) = delta_(n i)
   $
   In Aufgabenteil *c)* wurde gezeigt, dass $b_(n,0)$ zeitunabhängig ist, sodass diese Gleichung auch für spätere Zeiten gilt. Aus der Rekursionsformel @eq:recursion folgt für $b_(n,1) (t)$
-  $ i planck ddt b_(n,1) (t) = sum_k W_(n k) (t) e^(i omega_(n k) t) b_(k,0) (t) = W_(n i) (t) e^(i omega_(n i) t) $
+  $
+    i planck ddt b_(n,1) (t) = sum_k W_(n k) (t) e^(i omega_(n k) t) b_(k,0) (t) = W_(n i) (t) e^(i omega_(n i) t)
+  $
   Zeitliche Integration dieses Ausdrucks ergibt
   $ b_(n,1) (t) = 1/(i planck) integral_0^t W_(n i) (t') e^(i omega_(n i) t') dd(t') $
   Der Zustand des gestörten Systems zur Zeit $t$ ist also nach zeitabhängiger Störungsrechnung bis zur ersten Ordnung in der Basis ${ket(phi.alt_n)}$ gegeben durch
   $
     ket(Psi(t)) & = sum_n c_n (t) ket(phi.alt_n) = sum_n b_n (t) ph(E_n) ket(phi.alt_n) \
-                & approx sum_n [b_(n,0) + lambda b_(n,1) (t)] ph(E_n) ket(phi.alt_n) \
-                & = ph(E_i) ket(phi.alt_i) + lambda/(i planck) sum_n (integral_0^t W_(n i) (t') e^(i omega_(n i) t') dd(t')) ph(E_n) ket(phi.alt_n)
+    & approx sum_n [b_(n,0) + lambda b_(n,1) (t)] ph(E_n) ket(phi.alt_n) \
+    & = ph(E_i) ket(phi.alt_i) + lambda/(i planck) sum_n (integral_0^t W_(n i) (t') e^(i omega_(n i) t') dd(t')) ph(E_n) ket(phi.alt_n)
   $
   Dieser Ausdruck ist nicht normiert. Nun soll noch die Übergangswahrscheinlichkeit $P_(i f) (t)$ berechnet werden, wobei von $i != f$ ausgegangen wird, da sonst kein Übergang stattfindet. Es gilt deshalb $braket(phi.alt_i, phi.alt_f) = 0$, da die ${ket(phi.alt_n)}$ als Eigenzustände eines Hamilton-Operators orthogonal sind.
   $
     P_(i f) (t) & = |braket(phi.alt_f, Psi(t))|^2 = abs(braket(phi.alt_f, ph(E_i), phi.alt_i) + lambda/(i planck) sum_n (integral_0^t W_(n i) (t') e^(i omega_(n i) t') dd(t')) ph(E_n) braket(phi.alt_f, phi.alt_n))^2 \
-                & = abs(lambda/(i planck) integral_0^t W_(f i) (t') e^(i omega_(f i) t') dd(t') ph(E_f))^2 \
-                & = 1/planck^2 abs(integral_0^t braket(phi.alt_f, lambda Wh(t'), phi.alt_i) e^(i omega_(f i) t') dd(t'))^2
+    & = abs(lambda/(i planck) integral_0^t W_(f i) (t') e^(i omega_(f i) t') dd(t') ph(E_f))^2 \
+    & = 1/planck^2 abs(integral_0^t braket(phi.alt_f, lambda Wh(t'), phi.alt_i) e^(i omega_(f i) t') dd(t'))^2
   $
 
 #heading(numbering: none)[Übungsaufgaben]
 
-#heading(numbering: none)[Zeeman- und Paschen-Back-Effekt im Grundzustand von Positronium und Myonium]
+#heading(
+  numbering: none,
+)[Zeeman- und Paschen-Back-Effekt im Grundzustand von Positronium und Myonium]
 #counter(heading).update(0)
 
 #task[
@@ -173,7 +191,9 @@
   mit $g_(e^-) approx -2$ und $g_mup approx 2$. Da sich sowohl Landé-Faktoren als auch die Magnetone von Elektron und Positron im Vorzeichen unterscheiden, haben beide Teilchen das gleiche gyromagnetische Verhältnis.
 ]
 
-#note(label: [Anmerkung:])[Die Aufgabenstellung zählt das Vorzeichen der Elektronladung doppelt: Mit $gamma_i = g_i q_i \/ (2 m_i)$ ist $g_(e^-) approx +2$, denn das magnetische Moment des Elektrons ist antiparallel zu seinem Spin, das des Positrons bzw. Antimyons parallel. Es gilt also $gamma_1 = -g_s mu_B \/ planck approx -2 mu_B \/ planck$ und $gamma_(e^+) = -gamma_(e^-)$. Die folgende Lösung verwendet diese physikalisch korrekten Vorzeichen.]
+#note(
+  label: [Anmerkung:],
+)[Die Aufgabenstellung zählt das Vorzeichen der Elektronladung doppelt: Mit $gamma_i = g_i q_i \/ (2 m_i)$ ist $g_(e^-) approx +2$, denn das magnetische Moment des Elektrons ist antiparallel zu seinem Spin, das des Positrons bzw. Antimyons parallel. Es gilt also $gamma_1 = -g_s mu_B \/ planck approx -2 mu_B \/ planck$ und $gamma_(e^+) = -gamma_(e^-)$. Die folgende Lösung verwendet diese physikalisch korrekten Vorzeichen.]
 
 = Zeeman-Effekt #pts(12)
 
@@ -207,7 +227,9 @@
 
   Dieses Ergebnis deckt sich mit den tatsächlichen Energiekorrekturen beider Systeme
   $ VHFS ket(0\, 0) = (A planck^2)/2 (0 - 3/4 - 3/4) ket(0\, 0) = -(3 A planck^2)/4 ket(0\, 0) $
-  $ VHFS ket(1\, m_F) = (A planck^2)/2 (2 - 3/4 - 3/4) ket(1\, m_F) = (A planck^2)/4 ket(1\, m_F), $ <eq:hfs-triplet>
+  $
+    VHFS ket(1\, m_F) = (A planck^2)/2 (2 - 3/4 - 3/4) ket(1\, m_F) = (A planck^2)/4 ket(1\, m_F),
+  $ <eq:hfs-triplet>
   wobei in Gleichung @eq:hfs-triplet $m_F$ die Einstellungen ${-1, 0, 1}$ haben kann. Der $F = 1$ Zustand ist also dreifach entartet. Die Korrektur wirkt auf den Zustand $F = 0$ allerdings auch dreimal stärker, sodass die Aufspaltung in @fig:hfs insgesamt die Summenregel erfüllt, d.h. der $1 s_(1\/2)$-Linienschwerpunkt bleibt unverändert.
 
   #figure(
@@ -224,15 +246,15 @@
   Der allgemeine Ausdruck für die Wechselwirkungsenergie $Vmag$ mit dem Magnetfeld kann für ein Feld nur in $z$-Richtung $bB = (0, 0, B_0)^T$ spezialisiert werden
   $
     Vmag & = -hat(bmu)_"eff" dot bB = -((bmu_e + bmu_mup) bF)/(|bF|^2) Fz B_0 \
-         & = -(gamma_1 bS1 + gamma_2 bS2)(bS1 + bS2) (Fz B_0)/(|bF|^2) \
-         & = -(gamma_1 bS1^2 + gamma_1 bS1 bS2 + gamma_2 bS2 bS1 + gamma_2 bS2^2) (Fz B_0)/(|bF|^2) \
-         & = -(gamma_1 bS1^2 + gamma_1/2 (bF^2 - bS1^2 - bS2^2) + gamma_2/2 (bF^2 - bS2^2 - bS1^2) + gamma_2 bS2^2) (Fz B_0)/(|bF|^2) \
-         & limits(=)^#footnote[In diesem Schritt wurde bereits ausgenutzt, dass $bS1^2$ und $bS2^2$ angewandt auf Eigenzustände $ket(F\, m_F)$ denselben Wert liefern, um Papier zu sparen.] -1/2 (gamma_1 + gamma_2) bF^2 (Fz B_0)/(|bF|^2) = -1/2 (gamma_1 + gamma_2) Fz B_0
+    & = -(gamma_1 bS1 + gamma_2 bS2)(bS1 + bS2) (Fz B_0)/(|bF|^2) \
+    & = -(gamma_1 bS1^2 + gamma_1 bS1 bS2 + gamma_2 bS2 bS1 + gamma_2 bS2^2) (Fz B_0)/(|bF|^2) \
+    & = -(gamma_1 bS1^2 + gamma_1/2 (bF^2 - bS1^2 - bS2^2) + gamma_2/2 (bF^2 - bS2^2 - bS1^2) + gamma_2 bS2^2) (Fz B_0)/(|bF|^2) \
+    & limits(=)^#footnote[In diesem Schritt wurde bereits ausgenutzt, dass $bS1^2$ und $bS2^2$ angewandt auf Eigenzustände $ket(F\, m_F)$ denselben Wert liefern, um Papier zu sparen.] -1/2 (gamma_1 + gamma_2) bF^2 (Fz B_0)/(|bF|^2) = -1/2 (gamma_1 + gamma_2) Fz B_0
   $
   Die Aufspaltung der Hyperfeinstrukturkomponenten in ihre Zeeman-Niveaus erhält man nun durch Bildung des Erwartungswerts des Wechselwirkungsoperators
   $
     Delta E_"Zee" (F, m_F) & = braket(F\, m_F, Vmag, F\, m_F) \
-                           & = -1/2 (gamma_1 + gamma_2) B_0 braket(F\, m_F, Fz, F\, m_F) = -planck/2 (gamma_1 + gamma_2) m_F B_0
+    & = -1/2 (gamma_1 + gamma_2) B_0 braket(F\, m_F, Fz, F\, m_F) = -planck/2 (gamma_1 + gamma_2) m_F B_0
   $
   Das Vorzeichen in der Aufgabenstellung ist also zu korrigieren.
   Das gyromagnetische Verhältnis $gamma = g mu/planck = g q/(2 m)$ setzt sich zusammen aus dem Landé-Faktor $g$, der Ladung $q$ und der Masse $m$ eines Teilchens. Da sich Elektron und Positron nur im Vorzeichen der Ladung unterscheiden, ist $gamma_(e^+) = -gamma_(e^-)$. Die Zeeman-Aufspaltung des Positroniums verschwindet somit in dieser Ordnung:
@@ -251,7 +273,12 @@
       let (axis, top, b0, x-end) = (7.2, 0.6, 10.2, 11.4)
       hfs-split(2.2, x-end, 5, 2.4)
       line((axis, -2.4), (axis, 2.1), mark: (end: "stealth", fill: black), stroke: 0.6pt)
-      line((axis - 0.2, -2.6), (x-end + 0.3, -2.6), mark: (end: "stealth", fill: black), stroke: 0.6pt)
+      line(
+        (axis - 0.2, -2.6),
+        (x-end + 0.3, -2.6),
+        mark: (end: "stealth", fill: black),
+        stroke: 0.6pt,
+      )
       // axis label set right of the arrowhead rather than abutting it
       content((axis + 0.25, 2.1), $Delta E_"Zeeman"$, anchor: "north-west")
       content((x-end + 0.4, -2.6), $B$, anchor: "west")
@@ -265,7 +292,12 @@
       let dy = slope * (b0 - axis)
       line((b0, -2.6), (b0, top - dy), stroke: (dash: "dotted", thickness: thin-line))
       for (ya, yb) in ((top, top + dy), (top - dy, top)) {
-        line((b0, ya), (b0, yb), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.5), stroke: thin-line)
+        line(
+          (b0, ya),
+          (b0, yb),
+          mark: (start: "stealth", end: "stealth", fill: black, scale: 0.5),
+          stroke: thin-line,
+        )
       }
       content((b0 + 0.1, top + dy / 2), text(size: 8pt, $mu_B B_0$), anchor: "west")
       content((axis + 1.6, -0.8), $V_"mag"$)
@@ -278,7 +310,7 @@
   Das Kriterium wird hier auf die Zeeman-Komponenten des $F = 1$ Zustands angewandt, da $F = 0$ nicht aufspaltet. Der Abstand zwischen den Hyperfeinstrukturkomponenten des Grundzustands von Myonium beträgt laut Aufgabenstellung $Delta E_"HFS" = 2","95 dot 10^(-24) unit("J")$ und soll um den Faktor 10 größer sein, als der Abstand zwischen den Zeeman-Komponenten. Setzt man diese Bedingung in die Näherung aus Gleichung @eq:zeeman-myo ein, erhält man folgende magnetische Flussdichte
   $
     Delta E_"HFS" = 2","95 dot 10^(-24) unit("J") & limits(>)^! 10 Delta E_"Zeeman" \
-    => quad B_0 = (Delta E_"Zeeman")/mu_B & < underline(underline(0","032 unit("T")))
+            => quad B_0 = (Delta E_"Zeeman")/mu_B & < underline(underline(0","032 unit("T")))
   $
 
 = Paschen-Back-Effekt #pts(8)
@@ -313,7 +345,8 @@
   #figure(
     pb-diagram(
       (1.4, 0, -1.4),
-      labels: m-labels((1.4, $1\/2$, $-1\/2$), (-1.4, $-1\/2$, $1\/2$)) + ((0, $m_(s_1) = m_(s_2)$),),
+      labels: m-labels((1.4, $1\/2$, $-1\/2$), (-1.4, $-1\/2$, $1\/2$))
+        + ((0, $m_(s_1) = m_(s_2)$),),
       arrows: (4.6, (1.4, 0, -1.4), $2 mu_B B_0$),
     ),
     caption: [Paschen-Back-Effekt im Positronium#footnote[$m$ bezeichnet hier nach wie vor die magnetische Spinquantenzahl und sollte nicht etwa mit der Teilchenmasse verwechselt werden.]],
@@ -322,7 +355,7 @@
   Im Myonium sind die gyromagnetischen Verhältnisse von Elektron und Antimyon verknüpft über
   $
     gamma_2 = gamma_(mu^+) & = g_(mu^+) e/(2 m_(mu^+)) = g_(mu^+) m_(e^-)/m_(mu^+) mu_B / planck \
-                           & limits(approx)^#footnote[Die Ungenauigkeit kommt daher, dass $g_(mu^+)$ nur ungefähr gleich $g_(e^-)$ ist.] -m_(e^-)/m_(mu^+) gamma_(e^-) = -m_(e^-)/m_(mu^+) gamma_1,
+    & limits(approx)^#footnote[Die Ungenauigkeit kommt daher, dass $g_(mu^+)$ nur ungefähr gleich $g_(e^-)$ ist.] -m_(e^-)/m_(mu^+) gamma_(e^-) = -m_(e^-)/m_(mu^+) gamma_1,
   $
   mit $m_e \/ m_(mu^+) approx 0","0048$. Es ergeben sich für Myonium also vier Aufspaltungen des $1 s_(1\/2)$-Grundzustands, wobei $Delta E_("B",1)$ eine geringfügig schwächere positive Korrektur als $Delta E_("B",2)$ darstellt und ebenso $Delta E_("B",4)$ eine etwas schwächere negative Korrektur als $Delta E_("B",3)$ beschreibt.
   $
@@ -362,7 +395,8 @@
     pb-diagram(
       (1.4, 0, -1.4),
       hfs: (1.1, 0.3, -1.7),
-      labels: m-labels((1.1, $1\/2$, $-1\/2$), (-1.7, $-1\/2$, $1\/2$)) + ((0.3, $m_(s_1) = m_(s_2)$),),
+      labels: m-labels((1.1, $1\/2$, $-1\/2$), (-1.7, $-1\/2$, $1\/2$))
+        + ((0.3, $m_(s_1) = m_(s_2)$),),
     ),
     caption: [Paschen-Back-Regime von Positronium mit Hyperfeinstrukturkorrekturen],
   )
@@ -370,6 +404,11 @@
   Beim Myonium treten Korrekturen desselben Betrags auf. Hier findet allerdings eine Annäherung der beiden oberen Aufspaltungen $Delta E_("B",2)$ und $Delta E_("B",1)$ statt, während die unteren Aufspaltungen sich in der Hyperfeinstruktur weiter aufspalten, wie in @fig:myo-hfs skizziert.
 
   #figure(
-    pb-diagram((1.4, 1.1, -1.1, -1.4), hfs: (1.3, 1.2, -1.0, -1.5), labels: myo-labels((1.5, 1.0, -0.85, -1.65))),
+    pb-diagram((1.4, 1.1, -1.1, -1.4), hfs: (1.3, 1.2, -1.0, -1.5), labels: myo-labels((
+      1.5,
+      1.0,
+      -0.85,
+      -1.65,
+    ))),
     caption: [Paschen-Back-Regime von Myonium mit Hyperfeinstrukturkorrekturen],
   ) <fig:myo-hfs>

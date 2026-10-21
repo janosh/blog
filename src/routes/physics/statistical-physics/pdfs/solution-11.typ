@@ -1,6 +1,6 @@
-#import "/notes.typ": task, vb, eps, kB, tr, ev, ket, eqby
-#import "/statistical-physics/sheet.typ": points, sheet, cF, cH, cP, hH, hN, ni
-#import "@preview/cetz:0.5.2": canvas
+#import "/notes.typ": eps, eqby, ev, kB, ket, task, tr, vb
+#import "/statistical-physics/sheet.typ": cF, cH, cP, hH, hN, ni, points, sheet
+#import "@preview/cetz:0.5.3": canvas
 #import "/curve-arrow.typ": plot-axis-heads
 #import "@preview/cetz-plot:0.1.4": plot
 
@@ -13,51 +13,78 @@
 #let fluctuation-plots = grid(
   columns: 2,
   column-gutter: 1.5em,
-  canvas({ plot-axis-heads; plot.plot(
-    size: (5.2, 4),
-    x-label: $T$,
-    y-label: $Delta n_k^+$,
-    x-tick-step: 1,
-    y-tick-step: 5,
-    axis-style: "school-book",
-    y-min: 0,
-    y-max: 17.5,
-    plot.add(t => 1 / calc.pow(2 * calc.sinh(1 / (2 * t)), 2), domain: (0.05, 4.15), samples: 200, style: (stroke: blue + 0.8pt)),
-  ) }),
-  canvas({ plot-axis-heads; plot.plot(
-    size: (5.2, 4),
-    x-label: $T$,
-    y-label: $Delta n_k^-$,
-    x-tick-step: 1,
-    y-tick-step: 0.05,
-    axis-style: "school-book",
-    y-min: 0,
-    y-max: 0.27,
-    plot.add(t => 1 / (2 * calc.cosh(1 / t) + 2), domain: (0.05, 4.3), samples: 200, style: (stroke: blue + 0.8pt)),
-  ) }),
+  canvas({
+    plot-axis-heads
+    plot.plot(
+      size: (5.2, 4),
+      x-label: $T$,
+      y-label: $Delta n_k^+$,
+      x-tick-step: 1,
+      y-tick-step: 5,
+      axis-style: "school-book",
+      y-min: 0,
+      y-max: 17.5,
+      plot.add(
+        t => 1 / calc.pow(2 * calc.sinh(1 / (2 * t)), 2),
+        domain: (0.05, 4.15),
+        samples: 200,
+        style: (stroke: blue + 0.8pt),
+      ),
+    )
+  }),
+  canvas({
+    plot-axis-heads
+    plot.plot(
+      size: (5.2, 4),
+      x-label: $T$,
+      y-label: $Delta n_k^-$,
+      x-tick-step: 1,
+      y-tick-step: 0.05,
+      axis-style: "school-book",
+      y-min: 0,
+      y-max: 0.27,
+      plot.add(
+        t => 1 / (2 * calc.cosh(1 / t) + 2),
+        domain: (0.05, 4.3),
+        samples: 200,
+        style: (stroke: blue + 0.8pt),
+      ),
+    )
+  }),
 )
 
-#let log-divergence = canvas({ plot-axis-heads; plot.plot(
-  size: (5.5, 4),
-  x-label: $z$,
-  y-label: none,
-  x-tick-step: 0.2,
-  y-tick-step: 1,
-  axis-style: "school-book",
-  legend: "inner-north-west",
-  legend-style: (item: (spacing: 0.15)),
-  y-min: 0,
-  y-max: 5.6,
-  x-min: 0,
-  x-max: 1.05,
-  plot.add(z => -calc.ln(1 - z), domain: (0, 0.9963), samples: 300, style: (stroke: blue + 0.8pt), label: $-ln(1 - z)$),
-) })
+#let log-divergence = canvas({
+  plot-axis-heads
+  plot.plot(
+    size: (5.5, 4),
+    x-label: $z$,
+    y-label: none,
+    x-tick-step: 0.2,
+    y-tick-step: 1,
+    axis-style: "school-book",
+    legend: "inner-north-west",
+    legend-style: (item: (spacing: 0.15)),
+    y-min: 0,
+    y-max: 5.6,
+    x-min: 0,
+    x-max: 1.05,
+    plot.add(
+      z => -calc.ln(1 - z),
+      domain: (0, 0.9963),
+      samples: 300,
+      style: (stroke: blue + 0.8pt),
+      label: $-ln(1 - z)$,
+    ),
+  )
+})
 
 = Symmetric states #points(1)
 
 #task[
   The (anti-)symmetrized many-particle states are defined as
-  $ ket(alpha_1\, ...\, alpha_n)_plus.minus = cP_plus.minus ket(alpha_1) times.o dots.c times.o ket(alpha_n) = 1/n! sum_(pi in S_n) (plus.minus 1)^pi ket(alpha_(pi(1))) times.o dots.c times.o ket(alpha_(pi(n))) $
+  $
+    ket(alpha_1\, ...\, alpha_n)_plus.minus = cP_plus.minus ket(alpha_1) times.o dots.c times.o ket(alpha_n) = 1/n! sum_(pi in S_n) (plus.minus 1)^pi ket(alpha_(pi(1))) times.o dots.c times.o ket(alpha_(pi(n)))
+  $
   Show that
   $ ket(alpha_1\, alpha_2\, alpha_3)_- = -ket(alpha_2\, alpha_1\, alpha_3)_- $ <eq:anti>
   $ ket(alpha_1\, alpha_2\, alpha_3)_+ = +ket(alpha_2\, alpha_1\, alpha_3)_+. $ <eq:sym>
@@ -66,14 +93,14 @@
 Written out explicitly, the states @eq:anti and @eq:sym are
 $
   ket(alpha_1\, alpha_2\, alpha_3)_plus.minus = 1/3! ( & ket(alpha_1) times.o ket(alpha_2) times.o ket(alpha_3) plus.minus ket(alpha_1) times.o ket(alpha_3) times.o ket(alpha_2) plus.minus ket(alpha_2) times.o ket(alpha_1) times.o ket(alpha_3) \
-  & + ket(alpha_2) times.o ket(alpha_3) times.o ket(alpha_1) + ket(alpha_3) times.o ket(alpha_1) times.o ket(alpha_2) plus.minus ket(alpha_3) times.o ket(alpha_2) times.o ket(alpha_1)).
+    & + ket(alpha_2) times.o ket(alpha_3) times.o ket(alpha_1) + ket(alpha_3) times.o ket(alpha_1) times.o ket(alpha_2) plus.minus ket(alpha_3) times.o ket(alpha_2) times.o ket(alpha_1)).
 $
 Exchanging $ket(alpha_1)$ and $ket(alpha_2)$, we get
 $
   ket(alpha_2\, alpha_1\, alpha_3)_plus.minus & = 1/3! ( ket(alpha_2) times.o ket(alpha_1) times.o ket(alpha_3) plus.minus ket(alpha_2) times.o ket(alpha_3) times.o ket(alpha_1) plus.minus ket(alpha_1) times.o ket(alpha_2) times.o ket(alpha_3) \
-  & #h(3em) + ket(alpha_1) times.o ket(alpha_3) times.o ket(alpha_2) + ket(alpha_3) times.o ket(alpha_2) times.o ket(alpha_1) plus.minus ket(alpha_3) times.o ket(alpha_1) times.o ket(alpha_2)) \
+    & #h(3em) + ket(alpha_1) times.o ket(alpha_3) times.o ket(alpha_2) + ket(alpha_3) times.o ket(alpha_2) times.o ket(alpha_1) plus.minus ket(alpha_3) times.o ket(alpha_1) times.o ket(alpha_2)) \
   & = plus.minus 1/3! ( ket(alpha_1) times.o ket(alpha_2) times.o ket(alpha_3) plus.minus ket(alpha_1) times.o ket(alpha_3) times.o ket(alpha_2) plus.minus ket(alpha_2) times.o ket(alpha_1) times.o ket(alpha_3) \
-  & #h(3em) + ket(alpha_2) times.o ket(alpha_3) times.o ket(alpha_1) + ket(alpha_3) times.o ket(alpha_1) times.o ket(alpha_2) plus.minus ket(alpha_3) times.o ket(alpha_2) times.o ket(alpha_1)) \
+    & #h(3em) + ket(alpha_2) times.o ket(alpha_3) times.o ket(alpha_1) + ket(alpha_3) times.o ket(alpha_1) times.o ket(alpha_2) plus.minus ket(alpha_3) times.o ket(alpha_2) times.o ket(alpha_1)) \
   & = plus.minus ket(alpha_1\, alpha_2\, alpha_3)_plus.minus.
 $
 
@@ -93,11 +120,17 @@ $
 $ <eq:occupation-basis>
 It draws upon a single-particle basis ${ket(psi_n)}_(n in NN_0)$ of $cH$ to denote with $n_i$ the number of particles in state $ket(psi_i)$ with $i in NN_0$ where $i$ labels all basis elements of $cH$.#footnote[We are working exclusively with separable Hilbert spaces here. This guarantees that even if the number of basis vectors becomes infinite, they remain countable since any separable Hilbert space $cH$ contains a countable subset with countable basis whose span is dense in $cH$.] \
 States of the form @eq:occupation-basis offer the huge advantage that they are eigenstates of both the number operator $hN$ and the Hamiltonian $hH$ on $cF_plus.minus$:
-$ hN ket(n_0\, n_1\, ...\, n_k)_plus.minus = sum_(i=0)^infinity n_i ket(n_0\, n_1\, ...\, n_k)_plus.minus, $ <eq:n-eigen>
-$ hH ket(n_0\, n_1\, ...\, n_k)_plus.minus = sum_(i=0)^infinity n_i eps_i ket(n_0\, n_1\, ...\, n_k)_plus.minus. $ <eq:h-eigen>
+$
+  hN ket(n_0\, n_1\, ...\, n_k)_plus.minus = sum_(i=0)^infinity n_i ket(n_0\, n_1\, ...\, n_k)_plus.minus,
+$ <eq:n-eigen>
+$
+  hH ket(n_0\, n_1\, ...\, n_k)_plus.minus = sum_(i=0)^infinity n_i eps_i ket(n_0\, n_1\, ...\, n_k)_plus.minus.
+$ <eq:h-eigen>
 $eps_i$ here denotes the energy of the single-particle state $ket(psi_i)$. \
 Equipped with a basis, we can calculate the grand partition function on $cF_plus.minus$ as the trace over the grand canonical weighting factor,
-$ Z_g^plus.minus = tr_(cF_plus.minus) (e^(-beta (hH - mu hN))) = sum_(N=0)^infinity sum_({n_i}_i^plus.minus) lr(chevron.l {n_i}_i^plus.minus |e^(-beta (hH - mu hN))| {n_i}_i^plus.minus chevron.r) delta_(N, sum n_i). $
+$
+  Z_g^plus.minus = tr_(cF_plus.minus) (e^(-beta (hH - mu hN))) = sum_(N=0)^infinity sum_({n_i}_i^plus.minus) lr(chevron.l {n_i}_i^plus.minus |e^(-beta (hH - mu hN))| {n_i}_i^plus.minus chevron.r) delta_(N, sum n_i).
+$
 This is a rather complicated sum running over all possible combinations of occupation numbers $n_i$ of all single-particle states $ket(psi_i) in cH$. The Kronecker symbol ensures that in each term of the sum over $N$ only configurations with the correct number of total particles appear. If we had instead chosen to work in the canonical ensemble, we would still have this restriction but the sum over $N$ (and the fugacity $z^hN = e^(beta mu hN)$) would be absent from the partition function, making the evaluation of $Z_c$ extremely difficult. The sum over all possible number of particles turns out to be a crucial advantage of the grand canonical ensemble when it comes to quantum gases. \
 We make full use of it by dropping both the sum over $N$ and the Kronecker symbol. This lets the $n_i$ roam freely, so to speak. We still sum over all possibilities of distributing an arbitrary number of particles (up to infinitely many) onto the single-particle states in $cH$, thus still taking into account every possible value for the total particle number $N$. By furthermore using @eq:n-eigen and @eq:h-eigen, $Z_g^plus.minus$ factorizes into
 $
@@ -121,7 +154,9 @@ $
 $
 These are the familiar Bose-Einstein and Fermi-Dirac distributions, respectively. \
 To obtain fluctuations of the occupation number, we need $ev(n_k^2)$. Just like $ev(n_k)$, we can compute it by differentiation,
-$ ev(n_k^2)_plus.minus = 1/beta^2 1/Z_g^plus.minus (partial^2)/(partial eps_k^2) Z_g^plus.minus = (e^(beta (eps_k - mu)) + 1)/(e^(beta (eps_k - mu)) minus.plus 1)^2 = (e^(beta (eps_k - mu)) + 1) ev(n_k)_plus.minus^2. $
+$
+  ev(n_k^2)_plus.minus = 1/beta^2 1/Z_g^plus.minus (partial^2)/(partial eps_k^2) Z_g^plus.minus = (e^(beta (eps_k - mu)) + 1)/(e^(beta (eps_k - mu)) minus.plus 1)^2 = (e^(beta (eps_k - mu)) + 1) ev(n_k)_plus.minus^2.
+$
 This results in the bosonic respectively fermionic fluctuations
 $
   Delta n_k^plus.minus & = ev(n_k^2)_plus.minus - ev(n_k)_plus.minus^2 = (e^(beta (eps_k - mu)) + 1) ev(n_k)_plus.minus^2 - ev(n_k)_plus.minus^2 \
@@ -154,7 +189,7 @@ which is proportional to $V$ because $Delta n_k$ is $V$-independent and the numb
 + From the fermionic partition function of the ideal quantum gas derived in exercise 2, it is easy to find the grand canonical potential. Let the particles under consideration have spin $s$ and be confined to a box of volume $V = L^3$, then
   $
     Omega^- (T, V, mu) & = -1/beta ln(Z_g^-) eqby("eq:z-fermi") -1/beta sum_j ln(1 + e^(-beta (eps_j - mu))) \
-                       & = -g_s/beta sum_(bk in (2 pi)/L ZZ^3) ln(1 + z e^(-beta planck c |bk|)),
+    & = -g_s/beta sum_(bk in (2 pi)/L ZZ^3) ln(1 + z e^(-beta planck c |bk|)),
   $ <eq:grand-potential-sum>
   where $g_s = 2 s + 1$ is the spin degeneracy and $z = e^(beta mu)$ denotes the fugacity. We used that the sum over single-particle states $ket(psi_j) in cH$ becomes a sum over all possible values for the spin $sigma$ and three-momentum $bk$,
   $ sum_j = sum_(sigma=-s)^s sum_(bk in (2 pi)/L ZZ^3). $
@@ -167,7 +202,9 @@ which is proportional to $V$ because $Delta n_k$ is $V$-independent and the numb
     & equiv -g_s/(pi^2 beta) V/(beta planck c)^3 f_4^- (z),
   $ <eq:grand-potential>
   where we transformed to spherical coordinates in the second step, partially integrated with vanishing boundaries in the third, substituted $x = beta planck c k$, $dif x = beta planck c dif k$ in the fourth, and defined the integral function
-  $ f_nu^plus.minus (z) = 1/Gamma(nu) integral_0^infinity x^(nu - 1)/(z^(-1) e^x minus.plus 1) dif x, $
+  $
+    f_nu^plus.minus (z) = 1/Gamma(nu) integral_0^infinity x^(nu - 1)/(z^(-1) e^x minus.plus 1) dif x,
+  $
   in the last line. \
   The average energy is given by the Hamiltonian's grand canonical expectation value,
   $
@@ -182,11 +219,15 @@ which is proportional to $V$ because $Delta n_k$ is $V$-independent and the numb
   $ <eq:particle-number>
   where we used $ev(n_k)_g = (partial Omega^-)/(partial eps(k)) = 1/(z^(-1) e^(beta eps(k)) + 1)$.
 + The pressure is given by the derivative of the grand potential @eq:grand-potential w.r.t. volume,
-  $ p = -(partial Omega^-)/(partial V) = g_s/(pi^2 beta) (f_4^- (z))/(beta planck c)^3. $ <eq:pressure>
+  $
+    p = -(partial Omega^-)/(partial V) = g_s/(pi^2 beta) (f_4^- (z))/(beta planck c)^3.
+  $ <eq:pressure>
   Comparing @eq:energy and @eq:pressure, we see that
   $ U = 3 p V. $
 + To determine the energy and pressure of a relativistic Fermi gas in the $T -> 0$ limit, we employ an asymptotic expansion of $f_nu^- (z)$ for $ln(z) = beta mu >> 1$,
-  $ f_nu^- (e^(beta mu)) = (beta mu)^nu/Gamma(nu + 1) (1 + 2 sum_(j=1)^n (2 j)! binom(nu, 2 j) (1 - 2^(1 - 2 j)) zeta(2 j) (beta mu)^(-2 j) + cal(O)[(beta mu)^(-2 n - 1)]), $
+  $
+    f_nu^- (e^(beta mu)) = (beta mu)^nu/Gamma(nu + 1) (1 + 2 sum_(j=1)^n (2 j)! binom(nu, 2 j) (1 - 2^(1 - 2 j)) zeta(2 j) (beta mu)^(-2 j) + cal(O)[(beta mu)^(-2 n - 1)]),
+  $
   where $zeta(s) = sum_(n=1)^infinity 1/n^s$, $s in CC$ is the Riemann zeta function. We only need to consider the leading order behaviour,
   $ f_4^- (e^(beta mu)) = (beta mu)^4/4! + cal(O)[(beta mu)^2], $
   to find that $beta -> infinity$ with $mu$ fixed results in the ground state energy and pressure
@@ -214,7 +255,9 @@ which is proportional to $V$ because $Delta n_k$ is $V$-independent and the numb
 ]
 
 + The partition function for the ideal Bose gas of spin-$s$ particles confined to a two-dimensional box of side length $L$ reads
-  $ Z_g^+ = product_(bk in (2 pi)/L ZZ^2) product_(sigma=-s)^s 1/(1 - e^(-beta [eps(bk) - mu])) = product_(bk in (2 pi)/L ZZ^2) (1 - e^(-beta (bk^2 \/ 2 m - mu)))^(-g_s), $
+  $
+    Z_g^+ = product_(bk in (2 pi)/L ZZ^2) product_(sigma=-s)^s 1/(1 - e^(-beta [eps(bk) - mu])) = product_(bk in (2 pi)/L ZZ^2) (1 - e^(-beta (bk^2 \/ 2 m - mu)))^(-g_s),
+  $
   where we used that the dispersion relation $eps(bk) = bk^2 \/ 2 m$ is independent of $sigma$, so the product over spin states just gives the degeneracy $g_s = 2 s + 1$. To write $Z_g^+$ as a momentum integral, we take the logarithm and perform the continuum limit in the resulting sum,
   $
     ln(Z_g^+) & = -g_s L^2/(2 pi)^2 sum_(bk != 0) (2 pi)^2/L^2 ln(1 - z e^(-beta/(2 m) bk^2)) - g_s ln(1 - z) \
@@ -225,7 +268,9 @@ which is proportional to $V$ because $Delta n_k$ is $V$-independent and the numb
     & = g_s A/(2 pi) m/beta f_2^+ (z) - g_s ln(1 - z).
   $
   The limit @eq:limit gives the pressure
-  $ beta p = -lim_(A -> infinity) beta/A Omega = lim_(A -> infinity) 1/A ln(Z_g^+) = g_s/(2 pi) m/beta f_2^+ (z). $
+  $
+    beta p = -lim_(A -> infinity) beta/A Omega = lim_(A -> infinity) 1/A ln(Z_g^+) = g_s/(2 pi) m/beta f_2^+ (z).
+  $
 + The average number of particles per unit area, i.e. the areal density, is given by
   $
     1/A N(T, A, mu) & = 1/A ev(hN)_g = 1/A 1/Z_g^+ tr(hN e^(-beta (hH - mu hN))) \
