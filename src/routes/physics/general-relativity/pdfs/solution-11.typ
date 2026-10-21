@@ -1,5 +1,5 @@
 #import "/notes.typ": notes, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": arc-pts, curve-arrow
 
 #show: notes.with(
@@ -30,16 +30,22 @@
 
 #task(label: "a")[
   Reason why the Christoffel symbols $chr(alpha, mu nu)$ can be written as
-  $ chr(alpha, mu nu) = eta^(alpha sigma)/2 (partial_mu h_(nu sigma) + partial_nu h_(mu sigma) - partial_sigma h_(mu nu)) $
+  $
+    chr(alpha, mu nu) = eta^(alpha sigma)/2 (partial_mu h_(nu sigma) + partial_nu h_(mu sigma) - partial_sigma h_(mu nu))
+  $
   in the weak-field limit, in which terms of order $cal(O)(h^2)$ are discarded.
 ]
 
 The definition of the Christoffel symbols reads
-$ chr(alpha, mu nu) := g^(alpha sigma)/2 (partial_mu g_(nu sigma) + partial_nu g_(mu sigma) - partial_sigma g_(mu nu)). $
+$
+  chr(alpha, mu nu) := g^(alpha sigma)/2 (partial_mu g_(nu sigma) + partial_nu g_(mu sigma) - partial_sigma g_(mu nu)).
+$
 We take $g_(mu nu)$ to be the Minkowskian metric perturbed by an expansion in $h_(mu nu) (vr)$,
 $ g_(mu nu) (vr) = eta_(mu nu) + h_(mu nu) (vr), $
 where $h_(mu nu)$ is small. Since the Minkowskian part of $g_(mu nu) (vr)$ is spatially invariant, it drops when taking spatial derivatives, i.e. $partial_sigma g_(mu nu) (vr) = partial_sigma h_(mu nu) (vr)$. If we then multiply these derivatives with $g^(mu nu) (vr)$, only the Minkowskian part survives since all combinations of $h^(mu nu) (vr) partial_sigma h_(rho nu) (vr)$ are of order $cal(O)(h^2)$ and hence don't contribute in our approximation. Thus,
-$ chr(alpha, mu nu) = eta^(alpha sigma)/2 (partial_mu h_(nu sigma) (vr) + partial_nu h_(mu sigma) (vr) - partial_sigma h_(mu nu) (vr)). $
+$
+  chr(alpha, mu nu) = eta^(alpha sigma)/2 (partial_mu h_(nu sigma) (vr) + partial_nu h_(mu sigma) (vr) - partial_sigma h_(mu nu) (vr)).
+$
 
 #task(label: "b")[
   Write down the geodesic equation $dot(u)^alpha + chr(alpha, mu nu) u^mu u^nu = 0$ for the metric discussed. Show that it becomes
@@ -66,12 +72,16 @@ $
   & = c eta^(i i) (partial_j h_(0 i) (vr) - partial_i h_(0 j) (vr)) v^j = -c ([nab times vh(vr)] times vv)^i.
 $
 Multiplying the geodesic equation derived in part b) with a test mass $m$, we obtain the aforementioned equation of motion,
-$ arrow(F)(vr) = m arrow(a)(t) = m (nab phi(vr) + underbrace(c [nab times vh(vr)], := Om(vr)) times vv) = -m (-nab phi(vr) + vv times Om(vr)). $
+$
+  arrow(F)(vr) = m arrow(a)(t) = m (nab phi(vr) + underbrace(c [nab times vh(vr)], := Om(vr)) times vv) = -m (-nab phi(vr) + vv times Om(vr)).
+$
 Except for an overall sign, which can always be absorbed by redefining the fields, this is very reminiscent of the electromagnetic Lorentz force
 $ arrow(F)_L (vr) = e (-nab phi(vr) + vv times arrow(B)(vr)), $
 justifying the name of gravitomagnetic force (except maybe for the fact that there is nothing magnetic about it).
 
-#task(label: "d")[Compare both contributions for the effect the sun and its rotation have on the innermost planet, Mercury, under the assumption that Mercury's orbital plane is perpendicular to the sun's rotational axis.]
+#task(
+  label: "d",
+)[Compare both contributions for the effect the sun and its rotation have on the innermost planet, Mercury, under the assumption that Mercury's orbital plane is perpendicular to the sun's rotational axis.]
 
 $ abs(-nab phi(vr)) = abs(-nab (G M)/r) = abs((G M)/r^2 arrow(e)_r) = (G M)/r^2. $
 With $vh(vr) = -(4 G M R^2)/(5 c^3 r^3) vw times vr$ as quoted on the sheet (with $u_mu = gamma (c, -vv)$ this sign belongs to the contravariant components $h^(0 i) = -h_(0 i)$, cf. sheet 9; only the magnitude enters the comparison below), where $vr$ points at Mercury's current position, we get for the second contribution
@@ -80,7 +90,9 @@ With $vh(vr) = -(4 G M R^2)/(5 c^3 r^3) vw times vr$ as quoted on the sheet (wit
   columns: (1fr, auto),
   column-gutter: 1em,
   align: horizon,
-  $ nab times (vw times vr/r^3) = nab times 1/r^3 vec(omega_2 r_3 - omega_3 r_2, omega_3 r_1 - omega_1 r_3, omega_1 r_2 - omega_2 r_1), quad 1/r^3 = (r_1^2 + r_2^2 + r_3^2)^(-3\/2) $,
+  $
+    nab times (vw times vr/r^3) = nab times 1/r^3 vec(omega_2 r_3 - omega_3 r_2, omega_3 r_1 - omega_1 r_3, omega_1 r_2 - omega_2 r_1), quad 1/r^3 = (r_1^2 + r_2^2 + r_3^2)^(-3\/2)
+  $,
   canvas(length: 1cm, {
     import draw: *
     set-style(stroke: 0.6pt)
@@ -133,11 +145,15 @@ when inserting $T_dot.o = 25 "d"$, $T_M = 88 "d"$, $R_dot.o = 7 dot 10^8 "m"$.
   $ underline(A) = mat(0, 0, 0, 0; 0, a, b, 0; 0, b, -a, 0; 0, 0, 0, 0). $
 ]
 
-#task(label: "a")[What does the time-dependent part of the metric $g_(mu nu) (arrow(x), t) = eta_(mu nu) + h_(mu nu) (arrow(x), t)$ describing a gravitational wave look like? How many components of $x$ does $h$ depend upon?]
+#task(
+  label: "a",
+)[What does the time-dependent part of the metric $g_(mu nu) (arrow(x), t) = eta_(mu nu) + h_(mu nu) (arrow(x), t)$ describing a gravitational wave look like? How many components of $x$ does $h$ depend upon?]
 
 Since $A_(mu nu)$ is traceless, $overline(h)_(mu nu) = h_(mu nu) = A_(mu nu) exp(plus.minus i k_sigma x^sigma)$. Therefore, the time dependence of the metric goes like $g_(mu nu) (arrow(x), t) prop e^(plus.minus i k_0 x^0) = e^(plus.minus i omega t)$. We may always transform our coordinates such that $k = (omega, 0, 0, k_3)$. Thus, $g_(mu nu)$ depends only on two $x$-components.
 
-#task(label: "b")[Considering the geodesic equation from the above exercise, what can we say about the spatial acceleration of a particle $a^i$ at $tau = 0$ if we require that the particles were resting at $tau = 0$? What are the conclusions about $x^i (tau)$?]
+#task(
+  label: "b",
+)[Considering the geodesic equation from the above exercise, what can we say about the spatial acceleration of a particle $a^i$ at $tau = 0$ if we require that the particles were resting at $tau = 0$? What are the conclusions about $x^i (tau)$?]
 
 If $v^i (tau = 0) = 0$, then $2 c chr(i, 0 j) v^j = 0$. Looking at $A_(mu nu)$, we see that $c^2 chr(i, 00)$ too is zero. Therefore, $a^i = 0$ and hence $v^i = 0 med forall tau$. Consequently, $x^i (tau) = "const"$, meaning particles don't change their position.
 
@@ -178,7 +194,9 @@ $
 
 #task(label: "a")[What needs to be fulfilled for maximum displacement?]
 
-$ cos(2 phi) cos(omega t) = plus.minus 1 quad <==> quad phi = (m pi)/2, quad t = (n pi)/omega, quad m, n in ZZ. $
+$
+  cos(2 phi) cos(omega t) = plus.minus 1 quad <==> quad phi = (m pi)/2, quad t = (n pi)/omega, quad m, n in ZZ.
+$
 Then $tR = R sqrt(1 plus.minus 2 h) approx R (1 plus.minus h)$.
 
 #task(label: "b")[
@@ -189,15 +207,21 @@ Then $tR = R sqrt(1 plus.minus 2 h) approx R (1 plus.minus h)$.
 
 $
   tR^2 & = R^2 (1 - 2 h cos(2 phi) cos(omega t)) = R^2 (1 - 2 h (cos^2 phi - sin^2 phi) cos(omega t)) \
-  & = R^2 - 2 h (x^2 - y^2) cos(omega t) = x^2 + y^2 \
-  & ==> (1 + 2 h cos(omega t)) x^2/R^2 + (1 - 2 h cos(omega t)) y^2/R^2 = 1.
+       & = R^2 - 2 h (x^2 - y^2) cos(omega t) = x^2 + y^2 \
+       & ==> (1 + 2 h cos(omega t)) x^2/R^2 + (1 - 2 h cos(omega t)) y^2/R^2 = 1.
 $
 Therefore,
-$ epsilon_1^2 = R^2/(1 + 2 h cos(omega t)) quad "and" quad epsilon_2^2 = R^2/(1 - 2 h cos(omega t)). $
+$
+  epsilon_1^2 = R^2/(1 + 2 h cos(omega t)) quad "and" quad epsilon_2^2 = R^2/(1 - 2 h cos(omega t)).
+$
 
-#task(label: "c")[$epsilon_1$ and $epsilon_2$ are the semiminor and semimajor axes of an ellipse. Calculate the eccentricity $epsilon$ induced by a gravitational '+'-polarised wave with scalar amplitude $h$.]
+#task(
+  label: "c",
+)[$epsilon_1$ and $epsilon_2$ are the semiminor and semimajor axes of an ellipse. Calculate the eccentricity $epsilon$ induced by a gravitational '+'-polarised wave with scalar amplitude $h$.]
 
-$ epsilon = sqrt(1 - epsilon_1^2/epsilon_2^2) = (1 - (1 - 2 h cos(omega t))/(1 + 2 h cos(omega t)))^(1\/2). $
+$
+  epsilon = sqrt(1 - epsilon_1^2/epsilon_2^2) = (1 - (1 - 2 h cos(omega t))/(1 + 2 h cos(omega t)))^(1\/2).
+$
 
 = Problem 4 (Extra: Wave equations) [5 points]
 

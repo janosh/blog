@@ -1,5 +1,5 @@
 #import "/notes.typ": notes, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [Group Theory -- Problem Sheet 2],
@@ -81,7 +81,9 @@ A representation $rho: G -> "GL"(V)$ of a group $G$ is called _fully decomposabl
 Let $rho: G -> "GL"(V)$ be a reducible complex representation (if it were irreducible, it would be fully decomposable by definition). Averaging any Hermitian inner product over the finite group, $chevron.l v, w chevron.r_G := sum_(g in G) chevron.l rho(g) v, rho(g) w chevron.r$, gives an inner product with respect to which $rho$ is unitary, $rho: G -> U(V)$.
 $ ==> exists W subset V "invariant subspace". $
 We can define $W^perp = {v in V | chevron.l v, w chevron.r = 0 quad forall w in W}$. Then, since
-$ forall g in G, forall w in W, forall v in W^perp: quad 0 = chevron.l v, w chevron.r over(=, W "invariant subspace") chevron.l v, rho(g) w chevron.r over(=, rho "unitary repr.") chevron.l rho(g^(-1)) v, w chevron.r, $
+$
+  forall g in G, forall w in W, forall v in W^perp: quad 0 = chevron.l v, w chevron.r over(=, W "invariant subspace") chevron.l v, rho(g) w chevron.r over(=, rho "unitary repr.") chevron.l rho(g^(-1)) v, w chevron.r,
+$
 we know that $W^perp$ is an invariant subspace as well. We infer that
 $ rho = rho|_W plus.o rho|_(W^perp), $
 where $rho|_W$ is still unitary, therefore we may split again.
@@ -91,24 +93,38 @@ One may say that irreducible representations are the building blocks of unitary 
 
 = Exercise 2 (Representations of abelian groups)
 
-#task(label: "a")[Show that all irreducible representations of a finite group $G$ are one-dimensional if and only if $G$ is abelian. (_Hint:_ What is the sum of the squares of the dimensions of the irreducible representations?)]
+#task(
+  label: "a",
+)[Show that all irreducible representations of a finite group $G$ are one-dimensional if and only if $G$ is abelian. (_Hint:_ What is the sum of the squares of the dimensions of the irreducible representations?)]
 
 To be shown:
-$ dim(rho_i) = 1 quad forall rho_i: G -> "GL"(V_i) "irreducible", i in {1, dots, n} quad <==> quad G "abelian". $
+$
+  dim(rho_i) = 1 quad forall rho_i: G -> "GL"(V_i) "irreducible", i in {1, dots, n} quad <==> quad G "abelian".
+$
 
 "$==>$": Assume all irreducible representations have $d_i = dim(rho_i) = 1$. Then we have
-$ |G| attach(=, t: !) sum_(i = 1)^n d_i^2 = sum_(i = 1)^n 1 = n, quad "with" n: "number of irred. repr." $
+$
+  |G| attach(=, t: !) sum_(i = 1)^n d_i^2 = sum_(i = 1)^n 1 = n, quad "with" n: "number of irred. repr."
+$
 We also have that the number of irreducible representations equals the number of conjugacy classes of $G$, i.e.
 $ n attach(=, t: !) "number of conjugacy classes of" G. $
 Therefore, 'number of conjugacy classes' $= n = |G|$, i.e. every element of $G$ forms its own conjugacy class.
-$ ==> h g h^(-1) = g quad forall g, h in G quad ==> quad h g = g h quad forall g, h in G quad <==> quad G "is abelian". $
+$
+  ==> h g h^(-1) = g quad forall g, h in G quad ==> quad h g = g h quad forall g, h in G quad <==> quad G "is abelian".
+$
 
 "$<==$": Assume $G$ is abelian $<==> g h = h g quad forall g, h in G$. Then, since every representation is a homomorphism, we have
-$ rho(g_1) rho(g_2) over(=, rho "homomorphism") rho(g_1 g_2) over(=, G "abelian") rho(g_2 g_1) = rho(g_2) rho(g_1). $
+$
+  rho(g_1) rho(g_2) over(=, rho "homomorphism") rho(g_1 g_2) over(=, G "abelian") rho(g_2 g_1) = rho(g_2) rho(g_1).
+$
 Applying the special case of Schur's lemma, which states that if $f: V -> V$ commutes with $rho(g) quad forall g in G$, i.e.
-$ f compose rho(g) = rho(g) compose f quad forall g in G quad ==> quad f = lambda "id"_V quad "for some" lambda in CC, $
+$
+  f compose rho(g) = rho(g) compose f quad forall g in G quad ==> quad f = lambda "id"_V quad "for some" lambda in CC,
+$
 we obtain
-$ rho(g) = lambda_g "id"_V = mat(lambda_g, , 0; , dots.down, ; 0, , lambda_g) = plus.o.big_i rho_i, quad "with" rho_i "irreducible repr. of" dim(rho_i) = 1. $
+$
+  rho(g) = lambda_g "id"_V = mat(lambda_g, , 0; , dots.down, ; 0, , lambda_g) = plus.o.big_i rho_i, quad "with" rho_i "irreducible repr. of" dim(rho_i) = 1.
+$
 
 #task(label: "b")[What are the irreducible representations of the cyclic group $ZZ_n$?]
 
@@ -117,7 +133,9 @@ Since $ZZ_n$ is abelian, we know from part a) that every irreducible subrepresen
 Let $"id"_CC^(1 \/ n)$ denote the $n$-th root of unity in $CC$, then the map
 $ rho: ZZ_n --> CC^*, quad rho(g^j) = "id"_CC^(j \/ n) quad forall g^j in ZZ_n $
 is a group homomorphism. Since $"id"_CC^(k \/ n)$, $k in {1, dots, n}$ are the first through $n$-th roots of unity in $CC$, the $n$ irreducible subrepresentations of $ZZ_n$ with dimension one are
-$ rho_k: G --> CC^*, quad rho_k (g^j) = "id"_CC^(j k \/ n) = e^(2 pi i j k \/ n), quad "with" k in {1, dots, n}. $
+$
+  rho_k: G --> CC^*, quad rho_k (g^j) = "id"_CC^(j k \/ n) = e^(2 pi i j k \/ n), quad "with" k in {1, dots, n}.
+$
 
 = Exercise 3 (Orthogonality relation)
 
@@ -144,7 +162,9 @@ $ 0 = (M_X)_(i b) = sum_(g in G) (rho_1 (g^(-1)))_(i k) X_(k l) (rho_2 (g))_(l b
 Since the matrix $X$ was arbitrary, we may choose any form. We pick one $X$ for every tuple of $j, a$ given by
 $ (X_(k l))_(j a) = delta_(k j) delta_(l a) $
 to conclude that
-$ sum_(g in G) (rho_1 (g^(-1)))_(i k) delta_(k j) delta_(l a) (rho_2 (g))_(l b) = sum_(g in G) (rho_1 (g^(-1)))_(i j) (rho_2 (g))_(a b) attach(=, t: !) 0 $
+$
+  sum_(g in G) (rho_1 (g^(-1)))_(i k) delta_(k j) delta_(l a) (rho_2 (g))_(l b) = sum_(g in G) (rho_1 (g^(-1)))_(i j) (rho_2 (g))_(a b) attach(=, t: !) 0
+$
 for all $i, j, a, b$.
 
 #task(label: "b")[
@@ -171,11 +191,15 @@ $
 
 #task(label: "c")[
   Deduce that
-  $ 1/(|G|) sum_(g in G) chi_(rho_1) (g^(-1) h) chi_(rho_2) (g) = cases(display((chi_(rho_1) (h))/dim(rho_1)) & "if" rho_1 tilde.equiv rho_2, 0 & "otherwise".) $
+  $
+    1/(|G|) sum_(g in G) chi_(rho_1) (g^(-1) h) chi_(rho_2) (g) = cases(display((chi_(rho_1) (h))/dim(rho_1)) & "if" rho_1 tilde.equiv rho_2, 0 & "otherwise".)
+  $
 ]
 
 We express the characters $chi_(rho_1) (g^(-1) h) := "Tr"_(V_1) (rho_1 (g^(-1) h))$ and $chi_(rho_2) (g) := "Tr"_(V_2) (rho_2 (g))$ as
-$ chi_(rho_1) (g^(-1) h) = sum_(i, j) (rho_1 (g^(-1)))_(i j) (rho_1 (h))_(j i) quad "and" quad chi_(rho_2) (g) = sum_k (rho_2 (g))_(k k) $
+$
+  chi_(rho_1) (g^(-1) h) = sum_(i, j) (rho_1 (g^(-1)))_(i j) (rho_1 (h))_(j i) quad "and" quad chi_(rho_2) (g) = sum_k (rho_2 (g))_(k k)
+$
 to obtain
 $
   & 1/(|G|) sum_(g in G) chi_(rho_1) (g^(-1) h) chi_(rho_2) (g) = 1/(|G|) accent(sum_(g in G) sum_(i, j, k), arrow.l.r) (rho_1 (g^(-1)))_(i j) accent((rho_1 (h))_(j i) (rho_2 (g))_(k k), arrow.l.r) \
@@ -190,12 +214,18 @@ $
 
 #task[Let $(rho, V)$ be a finite-dimensional representation. Consider the tensor product representation $rho times.o rho$ on $V times.o V$. Define $sigma: V times.o V -> V times.o V$ by $sigma(v_1 times.o v_2) = v_2 times.o v_1 quad forall v_1, v_2 in V$.]
 
-#task(label: "a")[Show that the tensor product decomposes into the sum $V times.o V = S^2 V plus.o Lambda^2 V$ of spaces of symmetric and antisymmetric tensors $S^2 V = {v in V times.o V | sigma(v) = v}$ and $Lambda^2 V = {v in V times.o V | sigma(v) = -v}$, and that these are invariant subspaces in $V times.o V$. (_Hint:_ Consider the projectors $1/2 (1 plus.minus sigma): V times.o V -> V times.o V$.)]
+#task(
+  label: "a",
+)[Show that the tensor product decomposes into the sum $V times.o V = S^2 V plus.o Lambda^2 V$ of spaces of symmetric and antisymmetric tensors $S^2 V = {v in V times.o V | sigma(v) = v}$ and $Lambda^2 V = {v in V times.o V | sigma(v) = -v}$, and that these are invariant subspaces in $V times.o V$. (_Hint:_ Consider the projectors $1/2 (1 plus.minus sigma): V times.o V -> V times.o V$.)]
 
 Following the hint, we examine $pi_plus.minus := 1/2 ("id"_(V times.o V) plus.minus sigma): V times.o V -> V times.o V$,
-$ pi_plus.minus^2 = 1/4 ("id"_(V times.o V) plus.minus sigma)^2 = 1/4 (underbrace("id"_(V times.o V)^2, "id"_(V times.o V)) plus.minus 2 underbrace("id"_(V times.o V) sigma, sigma) + underbrace(sigma^2, "id"_(V times.o V))) = 1/4 (2 "id"_(V times.o V) plus.minus 2 sigma) = pi_plus.minus. $
+$
+  pi_plus.minus^2 = 1/4 ("id"_(V times.o V) plus.minus sigma)^2 = 1/4 (underbrace("id"_(V times.o V)^2, "id"_(V times.o V)) plus.minus 2 underbrace("id"_(V times.o V) sigma, sigma) + underbrace(sigma^2, "id"_(V times.o V))) = 1/4 (2 "id"_(V times.o V) plus.minus 2 sigma) = pi_plus.minus.
+$
 As hinted, we find $pi_plus.minus$ to be projectors. In addition,
-$ pi_+ + pi_- = 1/2 ("id"_(V times.o V) + sigma) + 1/2 ("id"_(V times.o V) - sigma) = "id"_(V times.o V). $
+$
+  pi_+ + pi_- = 1/2 ("id"_(V times.o V) + sigma) + 1/2 ("id"_(V times.o V) - sigma) = "id"_(V times.o V).
+$
 Therefore, the tensor product $V times.o V$ can be decomposed as
 $ V times.o V = "Im"(pi_+) plus.o "Im"(pi_-). $
 It remains to be shown that $"Im"(pi_+) = S^2 V$ and $"Im"(pi_-) = Lambda^2 V$.
@@ -212,17 +242,23 @@ This goes through analogously for $"Im"(pi_-) = Lambda^2 V$.
 $ ==> V times.o V = S^2 V plus.o Lambda^2 V. $
 To further show that $S^2 V$ and $Lambda^2 V$ are invariant subspaces in $V times.o V$, we remember a remark from the lecture, which states that image and kernel of every intertwiner form invariant subspaces. Since $sigma$ is an intertwiner because it fulfills $rho times.o rho(g) compose sigma = sigma compose rho times.o rho(g)$, so is $pi_plus.minus$ w.r.t. $rho times.o rho$. Therefore, $S^2 V$ and $Lambda^2 V$ are invariant subspaces.
 
-#task(label: "b")[Show that the characters of the corresponding subrepresentations can be expressed as $chi_(S^2 V) (g) = 1/2 [(chi_V (g))^2 + chi_V (g^2)]$, $chi_(Lambda^2 V) (g) = 1/2 [(chi_V (g))^2 - chi_V (g^2)]$. (A character is defined as the trace over a representation, $chi_V (g) = "tr"_V (rho(g))$.)]
+#task(
+  label: "b",
+)[Show that the characters of the corresponding subrepresentations can be expressed as $chi_(S^2 V) (g) = 1/2 [(chi_V (g))^2 + chi_V (g^2)]$, $chi_(Lambda^2 V) (g) = 1/2 [(chi_V (g))^2 - chi_V (g^2)]$. (A character is defined as the trace over a representation, $chi_V (g) = "tr"_V (rho(g))$.)]
 
 A subrepresentation is formed by restricting a representation $rho$ to a subspace $W$ of its representation space $V$, $rho|_W$. Since $pi_plus.minus$ are projectors onto their respective subspaces, we may write the subrepresentations $rho times.o rho|_(S^2 V)$ and $rho times.o rho|_(Lambda^2 V)$ as
-$ rho times.o rho|_(S^2 V) = rho times.o rho thin pi_+, quad rho times.o rho|_(Lambda^2 V) = rho times.o rho thin pi_-. $
+$
+  rho times.o rho|_(S^2 V) = rho times.o rho thin pi_+, quad rho times.o rho|_(Lambda^2 V) = rho times.o rho thin pi_-.
+$
 Making use of $pi_plus.minus$ also being intertwiners, we may express the characters by
 $
   chi_(S^2 V) (g) & = "tr"_(V times.o V) (pi_+ thin rho times.o rho(g)) = 1/2 ["tr"_(V times.o V) ("id"_(V times.o V) thin rho times.o rho(g)) + "tr"_(V times.o V) (sigma thin rho times.o rho(g))], \
   chi_(Lambda^2 V) (g) & = "tr"_(V times.o V) (pi_- thin rho times.o rho(g)) = 1/2 ["tr"_(V times.o V) ("id"_(V times.o V) thin rho times.o rho(g)) - "tr"_(V times.o V) (sigma thin rho times.o rho(g))].
 $
 We can simplify both summands:
-$ "tr"_(V times.o V) ("id"_(V times.o V) thin rho times.o rho(g)) = "tr"_V (rho(g)) "tr"_V (rho(g)) = ["tr"_V (rho(g))]^2 = chi_V^2 (g). $
+$
+  "tr"_(V times.o V) ("id"_(V times.o V) thin rho times.o rho(g)) = "tr"_V (rho(g)) "tr"_V (rho(g)) = ["tr"_V (rho(g))]^2 = chi_V^2 (g).
+$
 To calculate the second, we need to choose a basis, say $e_i$, for $V$. Then
 $
   "tr"_(V times.o V) (sigma thin rho times.o rho(g)) & = "tr"_(V times.o V) (sigma thin rho(g) times.o rho(g) (e_i times.o e_j)) \
@@ -231,7 +267,7 @@ $
 $
 Reinserting the simplifications into $chi_(S^2 V) (g)$ and $chi_(Lambda^2 V) (g)$, we arrive at the desired result:
 $
-  chi_(S^2 V) (g) & = 1/2 [chi_V^2 (g) + chi_V (g^2)], \
+       chi_(S^2 V) (g) & = 1/2 [chi_V^2 (g) + chi_V (g^2)], \
   chi_(Lambda^2 V) (g) & = 1/2 [chi_V^2 (g) - chi_V (g^2)].
 $
 
@@ -255,10 +291,14 @@ $
   ))
 ]
 
-#task(label: "a")[Use orthogonality of characters to show that $alpha = 1/2 (-1 + sqrt(5))$ and $beta = 1/2 (-1 - sqrt(5))$.]
+#task(
+  label: "a",
+)[Use orthogonality of characters to show that $alpha = 1/2 (-1 + sqrt(5))$ and $beta = 1/2 (-1 - sqrt(5))$.]
 
 The orthogonality relation of two characters is given by
-$ sum_a overline(chi_i (C_a)) chi_j (C_a) (|C_a|)/(|G|) = delta_(i j), quad "where" overline(chi(g)) = chi(g^(-1)). $
+$
+  sum_a overline(chi_i (C_a)) chi_j (C_a) (|C_a|)/(|G|) = delta_(i j), quad "where" overline(chi(g)) = chi(g^(-1)).
+$
 The orthogonality of rows works just as well here, but we apply the orthogonality relation for columns given by
 $ sum_i overline(chi_i (C_a)) chi_i (C_b) = (|G|)/(|C_a|) delta_(a b). $
 Multiplying the first and second (or third), and the second and third columns, we obtain the constraints
@@ -270,12 +310,16 @@ $
   & & quad ==> quad & beta = -(1 + 1/2 (-1 plus.minus sqrt(5))) = 1/2 (-1 minus.plus sqrt(5)).
 $
 
-#task(label: "b")[Consider the following representations: $rho_2 times.o rho_2$, $Lambda^2 rho_2$, $S^2 rho_2$. Determine their characters and decompose them into irreducible representations.]
+#task(
+  label: "b",
+)[Consider the following representations: $rho_2 times.o rho_2$, $Lambda^2 rho_2$, $S^2 rho_2$. Determine their characters and decompose them into irreducible representations.]
 
 Characters are multiplicative with respect to tensor product, i.e.
 $ chi_(rho_2 times.o rho_2) (g) = chi_(rho_2) (g) dot chi_(rho_2) (g). $
 Applying our result from exercise 4.b), i.e.
-$ chi_(S^2 V) (g) = 1/2 (chi_V^2 (g) + chi_V (g^2)), quad chi_(Lambda^2 V) (g) = 1/2 (chi_V^2 (g) - chi_V (g^2)), $
+$
+  chi_(S^2 V) (g) = 1/2 (chi_V^2 (g) + chi_V (g^2)), quad chi_(Lambda^2 V) (g) = 1/2 (chi_V^2 (g) - chi_V (g^2)),
+$
 we may write a new character table for $chi_(rho_2 times.o rho_2)$, $chi_(S^2 rho_2)$, $chi_(Lambda^2 rho_2)$:
 #align(center, table(
   columns: 5,

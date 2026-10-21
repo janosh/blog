@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, tagged, task
-#import "@preview/cetz:0.5.2": canvas, decorations, draw
+#import "@preview/cetz:0.5.3": canvas, decorations, draw
 
 #show: notes.with(
   title: [Quantum Field Theory II -- Assignment 1],
@@ -19,14 +19,24 @@
 #let Th = $Theta$
 
 // Feynman diagrams
-#let fd(body, length: 0.75cm) = box(baseline: 50% - 0.25em, inset: (x: 2pt, y: 3pt), canvas(length: length, {
-  import draw: *
-  set-style(stroke: 0.7pt)
-  body
-}))
+#let fd(body, length: 0.75cm) = box(baseline: 50% - 0.25em, inset: (x: 2pt, y: 3pt), canvas(
+  length: length,
+  {
+    import draw: *
+    set-style(stroke: 0.7pt)
+    body
+  },
+))
 #let ph(a, b) = decorations.wave(draw.line(a, b), amplitude: 0.12, segment-length: 0.28)
 // fermion line with an arrow in the middle
-#let fe(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.6, pos: 50%, anchor: "center", shorten-to: none))
+#let fe(a, b) = draw.line(a, b, mark: (
+  end: "stealth",
+  fill: black,
+  scale: 0.6,
+  pos: 50%,
+  anchor: "center",
+  shorten-to: none,
+))
 #let lab(pt, body, anchor: "center") = draw.content(pt, text(size: 8pt, body), anchor: anchor)
 #let vtx(pt) = draw.circle(pt, radius: 0.05, fill: black, stroke: none)
 
@@ -90,8 +100,18 @@
   lab((-0.35, -0.4), $e^+$)
   lab((3.35, 0.4), $e^-$)
   lab((3.35, -0.4), $e^+$)
-  draw.line((1.1, 0.68), (1.9, 0.68), mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
-  draw.line((1.1, -0.68), (1.9, -0.68), mark: (end: "stealth", fill: black, scale: 0.5), stroke: 0.45pt)
+  draw.line(
+    (1.1, 0.68),
+    (1.9, 0.68),
+    mark: (end: "stealth", fill: black, scale: 0.5),
+    stroke: 0.45pt,
+  )
+  draw.line(
+    (1.1, -0.68),
+    (1.9, -0.68),
+    mark: (end: "stealth", fill: black, scale: 0.5),
+    stroke: 0.45pt,
+  )
   // labels sit clear of the momentum arrows
   lab((1.5, 1.14), $p, s$)
   lab((1.5, -1.12), $q, r$)
@@ -147,7 +167,9 @@
 
 #task[
   Consider the Compton scattering process $e^- + gamma -> e^- + gamma$ in QED. Use the Feynman rules to derive the amplitude for the tree-level diagram
-  #tagged(1, $ #compton() = i cal(M)_1 = -i e^2 ub_(s') (p') sl(epsilon)_"out" (k') (sl(p) + sl(k) + m) / ((p + k)^2 - m^2) sl(epsilon)_"in" (k) u_s (p). $)
+  #tagged(1, $
+    #compton() = i cal(M)_1 = -i e^2 ub_(s') (p') sl(epsilon)_"out" (k') (sl(p) + sl(k) + m) / ((p + k)^2 - m^2) sl(epsilon)_"in" (k) u_s (p).
+  $)
   Also compute the contribution from
   $ #compton(crossed: true). $
   The total amplitude, at order $e^2$, is the sum of these two diagrams. Show that if $epsilon_"in"$ is replaced by the incoming photon momentum $k$, then the total amplitude vanishes. Check that the same holds true if $epsilon_"out"$ is replaced by $k'$. _Hint:_ You may find $(sl(p) - m) u_s (p) = 0$ useful.
@@ -164,8 +186,12 @@ $
 where in the last step, we used that $epsilon_"in" (k)$, $epsilon_"out" (k')$ are freely commutable through the remaining terms since they are spacetime 4-vectors and are therefore not contracted with any of the spinor space objects $u_s (p)$, $ub_(s') (p')$ and the $gamma$-matrices.
 
 Using the hint given in the exercise and applying momentum conservation, i.e. $p + k = p' + k'$, we get when setting $epsilon_"in" (k) = k$
-$ sl(k) u_s (p) attach(=, t: "hint") (sl(p) + sl(k) - m) u_s (p), quad ub_(s') (p') sl(k) attach(=, t: "m.c.") ub_(s') (p') (sl(p)' + sl(k)' - sl(p)) = -ub_(s') (p') (sl(p) - sl(k)' - m), $
-$ (sl(p) + sl(k) + m) (sl(p) + sl(k) - m) = (sl(p) + sl(k))^2 - m^2, quad (sl(p) - sl(k)' + m) (sl(p) - sl(k)' - m) = (sl(p) - sl(k)')^2 - m^2, $
+$
+  sl(k) u_s (p) attach(=, t: "hint") (sl(p) + sl(k) - m) u_s (p), quad ub_(s') (p') sl(k) attach(=, t: "m.c.") ub_(s') (p') (sl(p)' + sl(k)' - sl(p)) = -ub_(s') (p') (sl(p) - sl(k)' - m),
+$
+$
+  (sl(p) + sl(k) + m) (sl(p) + sl(k) - m) = (sl(p) + sl(k))^2 - m^2, quad (sl(p) - sl(k)' + m) (sl(p) - sl(k)' - m) = (sl(p) - sl(k)')^2 - m^2,
+$
 $
   (sl(p) + sl(k))^2 & = gamma^alpha gamma^beta (p + k)_alpha (p + k)_beta = (2 eta^(alpha beta) - gamma^beta gamma^alpha) (p + k)_alpha (p + k)_beta \
   & = 2 (p + k)_alpha (p + k)^alpha - gamma^beta (p + k)_beta gamma^alpha (p + k)_alpha \
@@ -187,7 +213,9 @@ $
 
 #task(label: "a")[
   Using the Feynman rules for QED, show that the amplitude for $e^- + e^+ -> mu^- + mu^+$ is given, at lowest order in $e$, by
-  #tagged(2, $ #annihilation = i cal(M) = +i e^2 vb_r^e (q) gamma_mu u_s^e (p) 1 / ((p + q)^2 + i epsilon) ub_(s')^m (p') gamma^mu v_(r')^m (q'), $)
+  #tagged(2, $
+    #annihilation = i cal(M) = +i e^2 vb_r^e (q) gamma_mu u_s^e (p) 1 / ((p + q)^2 + i epsilon) ub_(s')^m (p') gamma^mu v_(r')^m (q'),
+  $)
   where the superscripts $e$ and $m$ denote whether the spinors satisfy the Dirac equation for electrons or muons. Briefly comment on why this is the only contributing diagram unlike for $e^- + e^+ -> e^- + e^+$ scattering.
 ]
 
@@ -212,7 +240,9 @@ $
   ==> Tr(gamma^mu gamma^nu gamma^sigma) & = 0.
 $
 
-#task(label: "iii")[$Tr(gamma^mu gamma^nu gamma^sigma gamma^rho) = 4 (eta^(mu nu) eta^(sigma rho) - eta^(mu sigma) eta^(nu rho) + eta^(mu rho) eta^(nu sigma))$]
+#task(
+  label: "iii",
+)[$Tr(gamma^mu gamma^nu gamma^sigma gamma^rho) = 4 (eta^(mu nu) eta^(sigma rho) - eta^(mu sigma) eta^(nu rho) + eta^(mu rho) eta^(nu sigma))$]
 
 $
   Tr(gamma^mu gamma^nu gamma^sigma gamma^rho) & = -Tr(gamma^nu gamma^mu gamma^sigma gamma^rho) + 2 eta^(mu nu) Tr(gamma^sigma gamma^rho) = Tr(gamma^nu gamma^sigma gamma^mu gamma^rho) + 8 eta^(mu nu) eta^(sigma rho) \
@@ -235,11 +265,15 @@ $
   & = p'_rho p_sigma 4 (eta^(nu rho) eta^(mu sigma) - eta^(nu mu) eta^(rho sigma) + eta^(nu sigma) eta^(rho mu)) - m^2 4 eta^(nu mu) \
   & = 4 (p^mu p'^nu - eta^(nu mu) p'_rho p^rho + p^nu p'^mu - m^2 eta^(nu mu)) = 4 [p^mu p'^nu + p^nu p'^mu - (p dot p' + m^2) eta^(mu nu)].
 $
-#text(size: 9.5pt)[$*$ All spinor indices are summed over, hence the result is a number. Therefore, adding a trace changes nothing.]
+#text(
+  size: 9.5pt,
+)[$*$ All spinor indices are summed over, hence the result is a number. Therefore, adding a trace changes nothing.]
 
 #task(label: "c")[
   Let $m, M$ denote the electron and muon masses, respectively. Show that
-  #tagged(4, $ sum_(s, r, s', r') |cal(M)|^2 = e^4 / s^2 Tr[(gamma p' + M) gamma^mu (gamma q' - M) gamma^nu] Tr[(gamma p + m) gamma_nu (gamma q - m) gamma_mu], $)
+  #tagged(4, $
+    sum_(s, r, s', r') |cal(M)|^2 = e^4 / s^2 Tr[(gamma p' + M) gamma^mu (gamma q' - M) gamma^nu] Tr[(gamma p + m) gamma_nu (gamma q - m) gamma_mu],
+  $)
   where $s = (p + q)^2$.
 ]
 
@@ -269,7 +303,9 @@ where the brackets are regrouped into electron and muon pairs before applying b)
     ],
   )
   by setting $m = M = 0$. Show that
-  #tagged(7, $ sum_(s, r, s', r') |cal(M)|^2 = (32 e^4) / s^2 [p dot p' thin q dot q' + p dot q' thin q dot p'] = 4 e^4 (1 + cos^2 theta), $)
+  #tagged(7, $
+    sum_(s, r, s', r') |cal(M)|^2 = (32 e^4) / s^2 [p dot p' thin q dot q' + p dot q' thin q dot p'] = 4 e^4 (1 + cos^2 theta),
+  $)
   where $theta$ is the scattering angle in the centre-of-mass frame.
 ]
 
@@ -303,8 +339,10 @@ $
   We consider classical massless electrodynamics
   #tagged(8, $ cal(L)_"ED" = -1/4 F_(mu nu) F^(mu nu) + Pb gamma^mu (i partial_mu + A_mu) Psi, $)
   where the field strength is defined as $F_(mu nu) = partial_mu A_nu - partial_nu A_mu = 2 partial_(\[mu) A_(nu\])$. This theory is invariant under local $U(1)$ gauge transformations, with the fields transforming as
-  #tagged(9, $ Psi(x) & --> e^(i alpha(x)) Psi(x), \
-    A_mu (x) & --> A_mu (x) + partial_mu alpha(x). $)
+  #tagged(9, $
+      Psi(x) & --> e^(i alpha(x)) Psi(x), \
+    A_mu (x) & --> A_mu (x) + partial_mu alpha(x).
+  $)
 ]
 
 #task(label: "a")[Find the equations of motion for the gauge and fermion fields.]
@@ -318,13 +356,19 @@ $
 $
 
 $Psi$: the e.o.m. for $Psi(y)$ is obtained most easily by complex conjugation of the above,
-$ (gamma^mu (i partial_mu + A_mu) Psi(x))^dagger = Psi^dagger (x) (-i partial_mu + A_mu) gamma^(mu dagger) = Psi^dagger (x) (-i partial_mu + A_mu) gamma^0 gamma^mu gamma^0 = 0. $
+$
+  (gamma^mu (i partial_mu + A_mu) Psi(x))^dagger = Psi^dagger (x) (-i partial_mu + A_mu) gamma^(mu dagger) = Psi^dagger (x) (-i partial_mu + A_mu) gamma^0 gamma^mu gamma^0 = 0.
+$
 Multiplication with $gamma^0$ from the right gives $Pb(x) (-i partial_mu + A_mu) gamma^mu = 0$.
 
 $A_mu$:
-$ 0 attach(=, t: !) (delta S) / (delta A_rho (y)) = delta / (delta A_rho (y)) integral dd(4, x) (-1/4 F_(mu nu) F^(mu nu) + Pb gamma^mu (i partial_mu + A_mu (x)) Psi). $
+$
+  0 attach(=, t: !) (delta S) / (delta A_rho (y)) = delta / (delta A_rho (y)) integral dd(4, x) (-1/4 F_(mu nu) F^(mu nu) + Pb gamma^mu (i partial_mu + A_mu (x)) Psi).
+$
 #block(sticky: true)[Here one needs to be diligent when varying the first term:]
-$ delta / (delta A_rho (y)) (-1/4 F^2) = -1/2 F^(mu nu) delta / (delta A_rho (y)) (2 partial_(\[mu) A_(nu\])) = -F^(mu nu) partial_(\[mu) delta_(nu\])^rho delta^((4)) (x - y), $
+$
+  delta / (delta A_rho (y)) (-1/4 F^2) = -1/2 F^(mu nu) delta / (delta A_rho (y)) (2 partial_(\[mu) A_(nu\])) = -F^(mu nu) partial_(\[mu) delta_(nu\])^rho delta^((4)) (x - y),
+$
 $
   0 attach(=, t: !) (delta S) / (delta A_rho (y)) & = integral dd(4, x) (-F^(mu nu) partial_(\[mu) delta_(nu\])^rho delta^((4)) (x - y) + Pb gamma^mu underbrace((delta A_mu (x)) / (delta A_rho (y)), delta_mu^rho delta^((4)) (x - y)) Psi) \
   & = integral dd(4, x) (1/2 (partial_mu F^(mu rho) - partial_nu F^(rho nu)) + Pb gamma^rho Psi) delta^((4)) (x - y) = partial_mu F^(mu rho) + Pb gamma^rho Psi = 0.
@@ -334,23 +378,35 @@ $
   The energy-momentum tensor, $T^mu_nu$, is the conserved Noether current associated with the spacetime translations
   #tagged(10, $ x^mu --> x'^mu = x^mu - a^nu delta_nu^mu, $)
   with the fields transforming as
-  #tagged(11, $ A_mu (x) & --> A'_mu (x') = A_mu (x), \
-    Psi(x) & --> Psi'(x') = Psi(x). $)
+  #tagged(11, $
+    A_mu (x) & --> A'_mu (x') = A_mu (x), \
+      Psi(x) & --> Psi'(x') = Psi(x).
+  $)
 ]
 
 #task(label: "i")[
   Show that, for classical electrodynamics, the energy-momentum tensor is given by
-  #tagged(12, $ T^mu_nu = -F^(mu rho) partial_nu A_rho + delta^mu_nu (1/4 F_(rho sigma) F^(rho sigma)) + i Pb gamma^mu partial_nu Psi. $)
+  #tagged(12, $
+    T^mu_nu = -F^(mu rho) partial_nu A_rho + delta^mu_nu (1/4 F_(rho sigma) F^(rho sigma)) + i Pb gamma^mu partial_nu Psi.
+  $)
   _Hint:_ Noether's theorem states that given a symmetry transformation parametrised by $epsilon^a$ ($a$ runs over the number of independent transformations, e.g. $a in {1}$ for a $U(1)$ symmetry or $a = nu in {0, 1, 2, 3}$ for spacetime translations) inducing the infinitesimal transformations
-  #tagged(13, $ x^mu & --> x'^mu = x^mu - epsilon^a cal(X)^mu_a + cal(O)(epsilon^2), \
-    chi_i (x) & --> chi'_i (x) = chi_i (x) + epsilon^a Delta_(a i) + cal(O)(epsilon^2), quad [#text(size: 9pt)[note:] chi'_i (x), "not" chi'_i (x')] $)
+  #tagged(13, $
+    x^mu & --> x'^mu = x^mu - epsilon^a cal(X)^mu_a + cal(O)(epsilon^2), \
+    chi_i (x) & --> chi'_i (x) = chi_i (x) + epsilon^a Delta_(a i) + cal(O)(epsilon^2), quad [#text(size: 9pt)[note:] chi'_i (x), "not" chi'_i (x')]
+  $)
   where $chi_i$ is any field depending on the transformed quantity, there exists a conserved current
-  #tagged(14, $ J^mu_a = (partial cal(L)) / (partial(partial_mu chi_i)) Delta_(a i) - cal(X)^mu_a cal(L). $)
+  #tagged(14, $
+    J^mu_a = (partial cal(L)) / (partial(partial_mu chi_i)) Delta_(a i) - cal(X)^mu_a cal(L).
+  $)
 ]
 
 First, we remark that Noether's theorem is only valid on-shell, i.e. after imposing the equations of motion. Now, comparing our transformation to the one given in the hint, we see that the latter can be converted into the former via the assignments
-$ x^mu --> x'^mu = x^mu - a^nu delta^mu_nu, quad x^mu --> x'^mu = x^mu - epsilon^a cal(X)^mu_a + cal(O)(epsilon^2) quad ==> quad cases(epsilon^a -> a^nu, cal(X)^mu_a -> delta^mu_nu) $
-$ A_mu (x) --> A'_mu (x') = A_mu (x) quad ==> quad A'_mu (x) = A_mu (T^(-1) x) = A_mu (x + a) quad (attach(=, t: !) A_mu (x) + a^nu Delta_nu), $
+$
+  x^mu --> x'^mu = x^mu - a^nu delta^mu_nu, quad x^mu --> x'^mu = x^mu - epsilon^a cal(X)^mu_a + cal(O)(epsilon^2) quad ==> quad cases(epsilon^a -> a^nu, cal(X)^mu_a -> delta^mu_nu)
+$
+$
+  A_mu (x) --> A'_mu (x') = A_mu (x) quad ==> quad A'_mu (x) = A_mu (T^(-1) x) = A_mu (x + a) quad (attach(=, t: !) A_mu (x) + a^nu Delta_nu),
+$
 $ A'_mu (x) = A_mu (x) + a^nu underbrace(partial_nu A_mu (x), (Delta^A)_(mu nu)) + cal(O)(a^2), $
 where $T$ marks our spacetime transformation and $T^(-1)$ its inverse/back-transformation. Doing the same for $Psi(x)$, we see
 $
@@ -378,14 +434,18 @@ $
 Under the local $U(1)$ gauge transformation, we have
 $ Psi(x) --> e^(i alpha(x)) Psi(x), quad A_mu (x) --> A_mu + partial_mu alpha(x). $
 With $Pb -> e^(-i alpha(x)) Pb$, the fermionic term of $T^mu_nu$ changes, since the derivative also acts on the phase,
-$ i Pb gamma^mu partial_nu Psi --> i Pb e^(-i alpha(x)) gamma^mu partial_nu (e^(i alpha(x)) Psi) = i Pb gamma^mu partial_nu Psi - (partial_nu alpha(x)) Pb gamma^mu Psi. $
+$
+  i Pb gamma^mu partial_nu Psi --> i Pb e^(-i alpha(x)) gamma^mu partial_nu (e^(i alpha(x)) Psi) = i Pb gamma^mu partial_nu Psi - (partial_nu alpha(x)) Pb gamma^mu Psi.
+$
 Under the $A_mu (x)$-transformation, we obtain
 $
   F_(mu nu) = partial_mu A_nu - partial_nu A_mu --> & partial_mu A_nu + partial_mu partial_nu alpha(x) - partial_nu A_mu - partial_nu partial_mu alpha(x) \
   & = F_(mu nu) + underbrace((partial_mu partial_nu - partial_nu partial_mu), 0) alpha(x),
 $
 where the derivatives vanish by Schwarz' theorem since $alpha(x)$ is taken to have continuous second partial derivatives at all points in spacetime. So $F_(mu nu)$ and hence the second term of $T^mu_nu$ are gauge invariant, but $partial_nu A_rho -> partial_nu A_rho + partial_nu partial_rho alpha(x)$ in the first term is not. Altogether, a local $U(1)$ gauge transformation gives
-$ T^mu_nu --> T^mu_nu - F^(mu rho) partial_nu partial_rho alpha(x) - (partial_nu alpha(x)) Pb gamma^mu Psi != T^mu_nu. $
+$
+  T^mu_nu --> T^mu_nu - F^(mu rho) partial_nu partial_rho alpha(x) - (partial_nu alpha(x)) Pb gamma^mu Psi != T^mu_nu.
+$
 The two extra terms cannot cancel for arbitrary $alpha(x)$ and field configurations (e.g. the first one is present even for $Psi = 0$), rendering $T^mu_nu$ gauge variant.
 
 #task(label: "c")[
@@ -399,19 +459,29 @@ The two extra terms cannot cancel for arbitrary $alpha(x)$ and field configurati
 ]
 
 $tilde(J)^mu_a$ is conserved if its total derivative, $partial_mu tilde(J)^mu_a$, vanishes. This is the case:
-$ partial_mu tilde(J)^mu_a = partial_mu (J^mu_a + partial_nu L^(mu nu)_a) = underbrace(partial_mu J^mu_a, 0) + underbrace(partial_mu partial_nu L^(mu nu)_a, 0) = 0, $
+$
+  partial_mu tilde(J)^mu_a = partial_mu (J^mu_a + partial_nu L^(mu nu)_a) = underbrace(partial_mu J^mu_a, 0) + underbrace(partial_mu partial_nu L^(mu nu)_a, 0) = 0,
+$
 where the first term vanishes because $J^mu_a$ is conserved and the second because it is a fully contracted sum antisymmetric under the exchange of indices, i.e.
-$ partial_mu partial_nu L^(mu nu)_a = -partial_nu partial_mu L^(nu mu)_a attach(=, t: mu <-> nu) -partial_mu partial_nu L^(mu nu)_a quad ==> quad partial_mu partial_nu L^(mu nu)_a = 0, $
-$ tilde(Q)_a = integral dd(3, x) tilde(J)^0_a = underbrace(integral dd(3, x) J^0_a, Q_a) + integral dd(3, x) partial_nu L^(0 nu)_a = Q_a + underbrace(integral dd(3, x) partial_0 L^(00)_a, 0) + underbrace(integral dd(3, x) partial_i L^(0 i)_a, 0). $
+$
+  partial_mu partial_nu L^(mu nu)_a = -partial_nu partial_mu L^(nu mu)_a attach(=, t: mu <-> nu) -partial_mu partial_nu L^(mu nu)_a quad ==> quad partial_mu partial_nu L^(mu nu)_a = 0,
+$
+$
+  tilde(Q)_a = integral dd(3, x) tilde(J)^0_a = underbrace(integral dd(3, x) J^0_a, Q_a) + integral dd(3, x) partial_nu L^(0 nu)_a = Q_a + underbrace(integral dd(3, x) partial_0 L^(00)_a, 0) + underbrace(integral dd(3, x) partial_i L^(0 i)_a, 0).
+$
 Here, $L^(00)_a = 0$ because $L^(mu nu)_a = -L^(nu mu)_a$. The last term above vanishes after applying Gauss' theorem to turn it into a surface integral at infinity, where we take our current to be zero.
 
 #task(label: "ii")[
   Now, focussing on the limit $Psi, Pb -> 0$ for simplicity, use the equations of motion to find the antisymmetric tensor $Lt$ that improves the energy-momentum tensor, restoring gauge invariance, i.e.
-  #tagged(16, $ Th^mu_nu |_(Psi = Pb = 0) = (T^mu_nu + partial_rho Lt) |_(Psi = Pb = 0) = -F^(mu rho) F_(nu rho) + 1/4 delta^mu_nu F_(rho sigma) F^(rho sigma). $)
+  #tagged(16, $
+    Th^mu_nu |_(Psi = Pb = 0) = (T^mu_nu + partial_rho Lt) |_(Psi = Pb = 0) = -F^(mu rho) F_(nu rho) + 1/4 delta^mu_nu F_(rho sigma) F^(rho sigma).
+  $)
 ]
 
 In the limit $Psi, Pb -> 0$, our energy-momentum tensor becomes
-$ T^mu_nu = -F^(mu rho) partial_nu A_rho + 1/4 delta^mu_nu F_(rho sigma) F^(rho sigma) + i Pb gamma^mu partial_nu Psi quad attach(-->, t: Psi\, Pb -> 0) quad -F^(mu rho) partial_nu A_rho + 1/4 delta^mu_nu F_(rho sigma) F^(rho sigma), $
+$
+  T^mu_nu = -F^(mu rho) partial_nu A_rho + 1/4 delta^mu_nu F_(rho sigma) F^(rho sigma) + i Pb gamma^mu partial_nu Psi quad attach(-->, t: Psi\, Pb -> 0) quad -F^(mu rho) partial_nu A_rho + 1/4 delta^mu_nu F_(rho sigma) F^(rho sigma),
+$
 while the equation of motion for $A_mu (x)$ simplifies to
 $ partial_mu F^(mu nu) + Pb gamma^nu Psi = 0 quad --> quad partial_mu F^(mu nu) = 0. $
 To find $Lt$, we insert our old energy-momentum tensor $T^mu_nu$ in the $Psi, Pb -> 0$ limit into the improved energy-momentum tensor and solve for $Lt$:
@@ -426,20 +496,28 @@ $
 
 #task(label: "d")[
   Finally, massless electrodynamics has one additional symmetry: spacetime symmetries are enhanced with scale invariance,
-  #tagged(17, $ x^mu & --> x'^mu = e^(-beta) x^mu, \
+  #tagged(17, $
+    x^mu & --> x'^mu = e^(-beta) x^mu, \
     A_mu (x) & --> A'_mu (x') = e^beta A_mu (x), quad beta in RR, \
-    Psi(x) & --> Psi'(x') = e^(3/2 beta) Psi(x) quad [#text(size: 9pt)[more general:] chi_i (x) --> chi'_i (x') = e^(dim(chi_i) beta) chi_i (x)] $)
+    Psi(x) & --> Psi'(x') = e^(3/2 beta) Psi(x) quad [#text(size: 9pt)[more general:] chi_i (x) --> chi'_i (x') = e^(dim(chi_i) beta) chi_i (x)]
+  $)
   in addition to the usual Poincaré invariance.
 ]
 
-#task(label: "i")[Show that the action $S = integral dd(4, x) cal(L)_"ED"$ is invariant under scale transformations.]
+#task(
+  label: "i",
+)[Show that the action $S = integral dd(4, x) cal(L)_"ED"$ is invariant under scale transformations.]
 
 The electrodynamics Lagrangian $cal(L)_"ED"$ as given in eq. (8),
 $ cal(L)_"ED" = -1/4 F_(mu nu) F^(mu nu) + Pb gamma^mu (i partial_mu + A_mu) Psi, $
 can be seen to transform like $cal(L)_"ED" -> cal(L)'_"ED" = e^(4 beta) cal(L)_"ED"$ under scaling most easily by looking at its last term,
-$ Pb gamma^mu A_mu Psi --> Pb' gamma^mu A'_mu Psi' = e^(3/2 beta) Pb gamma^mu e^beta A_mu e^(3/2 beta) Psi = e^(4 beta) Pb gamma^mu A_mu Psi. $
+$
+  Pb gamma^mu A_mu Psi --> Pb' gamma^mu A'_mu Psi' = e^(3/2 beta) Pb gamma^mu e^beta A_mu e^(3/2 beta) Psi = e^(4 beta) Pb gamma^mu A_mu Psi.
+$
 Therefore, the action $S$ as a whole is unaffected by scaling:
-$ S --> S' = integral dd(4, x') cal(L)'_"ED" = integral dd(4, x) e^(-4 beta) e^(4 beta) cal(L)_"ED" = integral dd(4, x) cal(L)_"ED" = S. $
+$
+  S --> S' = integral dd(4, x') cal(L)'_"ED" = integral dd(4, x) e^(-4 beta) e^(4 beta) cal(L)_"ED" = integral dd(4, x) cal(L)_"ED" = S.
+$
 
 #task(label: "ii")[
   Show that the associated current, $S^mu$, can be written as
@@ -448,7 +526,9 @@ $ S --> S' = integral dd(4, x') cal(L)'_"ED" = integral dd(4, x) e^(-4 beta) e^(
 ]
 
 $S^mu$ is constructed by calculating the following terms
-$ S^mu = underbrace((partial cal(L)) / (partial(partial_mu A_nu)), -F^(mu nu)) Delta^(A)_nu + underbrace((partial cal(L)) / (partial(partial_mu Psi)), i Pb gamma^mu) Delta^Psi + underbrace((partial cal(L)) / (partial(partial_mu Pb)), 0) Delta^(Pb) - x^mu cal(L). $
+$
+  S^mu = underbrace((partial cal(L)) / (partial(partial_mu A_nu)), -F^(mu nu)) Delta^(A)_nu + underbrace((partial cal(L)) / (partial(partial_mu Psi)), i Pb gamma^mu) Delta^Psi + underbrace((partial cal(L)) / (partial(partial_mu Pb)), 0) Delta^(Pb) - x^mu cal(L).
+$
 To obtain $Delta^A_mu$ and $Delta^Psi$, we need to know how the fields transform. By Taylor expanding the transformation rules in eq. (17) to linear order, we get
 $
   A'_mu (x) & = e^beta A_mu (T^(-1) x) = e^beta A_mu (e^beta x) = A_mu (x) + beta (A_mu (x) + x^nu partial_nu A_mu (x)) + cal(O)(beta^2), \

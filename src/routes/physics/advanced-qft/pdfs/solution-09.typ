@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, tagged, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [Quantum Field Theory II -- Assignment 9],
@@ -11,20 +11,35 @@
 #let sl(body) = math.cancel(body, length: 90%, angle: 30deg)
 
 // Feynman diagrams drawn inline in text and equations
-#let diag(body, baseline: 45%, length: 1cm) = box(baseline: baseline, inset: (y: 2pt), canvas(length: length, {
-  import draw: *
-  set-style(stroke: 0.7pt)
-  body
-}))
+#let diag(body, baseline: 45%, length: 1cm) = box(baseline: baseline, inset: (y: 2pt), canvas(
+  length: length,
+  {
+    import draw: *
+    set-style(stroke: 0.7pt)
+    body
+  },
+))
 #let dashed-stroke = (dash: "dashed", thickness: 0.7pt)
 // scalar line
 #let sline(a, b) = draw.line(a, b, stroke: dashed-stroke)
 // fermion line with an arrow at its midpoint
-#let fline(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.5, pos: 50%, anchor: "center", shorten-to: none))
+#let fline(a, b) = draw.line(a, b, mark: (
+  end: "stealth",
+  fill: black,
+  scale: 0.5,
+  pos: 50%,
+  anchor: "center",
+  shorten-to: none,
+))
 // momentum arrow drawn next to a line
 #let mom(a, b, label, anchor: "south") = {
   draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.4), stroke: 0.5pt)
-  draw.content(((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2), text(size: 7pt, $#label$), anchor: anchor, padding: 2pt)
+  draw.content(
+    ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2),
+    text(size: 7pt, $#label$),
+    anchor: anchor,
+    padding: 2pt,
+  )
 }
 #let blob(c, r: 0.17) = draw.circle(c, radius: r, fill: luma(175))
 #let vtx(c) = draw.circle(c, radius: 0.04, fill: black, stroke: none)
@@ -54,11 +69,14 @@
 
 // scalar self-energy pieces
 #let sprop = diag(sline((0, 0), (1, 0)))
-#let tadpole = diag({
-  sline((0, 0), (1.3, 0))
-  draw.circle((0.65, 0.3), radius: 0.3, stroke: dashed-stroke)
-  vtx((0.65, 0))
-}, baseline: 25%)
+#let tadpole = diag(
+  {
+    sline((0, 0), (1.3, 0))
+    draw.circle((0.65, 0.3), radius: 0.3, stroke: dashed-stroke)
+    vtx((0.65, 0))
+  },
+  baseline: 25%,
+)
 #let floop(labels: false) = diag({
   sline((-0.15, 0), (0.35, 0))
   sline((1.15, 0), (1.65, 0))
@@ -158,8 +176,15 @@
   // incoming p_1, p_2 on the left, outgoing p_3, p_4 on the right
   for (x, y, l) in ((-1, 1, $p_1$), (1, 1, $p_3$), (-1, -1, $p_2$), (1, -1, $p_4$)) {
     draw.line((x * 0.14, y * 0.14), (x * 0.55, y * 0.55))
-    draw.content((x * 0.55, y * 0.55), text(size: 7pt, l), anchor: if y > 0 { "south" } else { "north" })
-    let (o, i) = ((x * 0.45 - x * 0.08, y * 0.45 + y * 0.08), (x * 0.22 - x * 0.08, y * 0.22 + y * 0.08))
+    draw.content((x * 0.55, y * 0.55), text(size: 7pt, l), anchor: if y > 0 {
+      "south"
+    } else {
+      "north"
+    })
+    let (o, i) = (
+      (x * 0.45 - x * 0.08, y * 0.45 + y * 0.08),
+      (x * 0.22 - x * 0.08, y * 0.22 + y * 0.08),
+    )
     let (a, b) = if x < 0 { (o, i) } else { (i, o) }
     draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.4), stroke: 0.5pt)
   }
@@ -169,20 +194,29 @@
   draw.line((-0.45, 0.45), (0.45, -0.45))
   blob((0, 0), r: 0.17)
 })
-#let circled(n) = box(baseline: 20%, circle(radius: 5.5pt, inset: 0pt, stroke: 0.5pt, align(center + horizon, text(size: 7pt, [#n]))))
+#let circled(n) = box(baseline: 20%, circle(radius: 5.5pt, inset: 0pt, stroke: 0.5pt, align(
+  center + horizon,
+  text(size: 7pt, [#n]),
+)))
 
 = Problem 9.1 (Renormalisation of Yukawa theory)
 
 #task[
   Consider the pseudoscalar Yukawa Lagrangian
-  $ cal(L)_"YT" = 1/2 (partial phi_0)^2 - 1/2 m_(0, phi)^2 phi_0^2 + overline(psi)_0 (i sl(partial) - m_(0, psi)) psi_0 - i g_0 phi_0 overline(psi)_0 gamma^5 psi_0, $
+  $
+    cal(L)_"YT" = 1/2 (partial phi_0)^2 - 1/2 m_(0, phi)^2 phi_0^2 + overline(psi)_0 (i sl(partial) - m_(0, psi)) psi_0 - i g_0 phi_0 overline(psi)_0 gamma^5 psi_0,
+  $
   where $phi_0$ is a real scalar field and $psi_0$ is a Dirac fermion. This Lagrangian is invariant under the parity transformation $psi(t, arrow(x)) -> gamma^0 psi(t, -arrow(x))$ and $phi(t, arrow(x)) -> -phi(t, -arrow(x))$.
 ]
 
-#task(label: "a")[Determine the superficially divergent amplitudes and work out the Feynman rules for renormalized perturbation with this Lagrangian. Show that the theory contains a superficially divergent $4 phi$-amplitude.]
+#task(
+  label: "a",
+)[Determine the superficially divergent amplitudes and work out the Feynman rules for renormalized perturbation with this Lagrangian. Show that the theory contains a superficially divergent $4 phi$-amplitude.]
 
 Since Yukawa theory differs from QED only to the extent that the gauge field $A^mu$ is replaced by the scalar field $phi$, Yukawa theory's superficial degree of divergence (SDD) $D$ may be obtained from QED's by the same substitution,
-$ D_"QED"^(d = 4) = 4 - E_gamma - 3/2 E_psi quad ==> quad D_"YT"^(d = 4) = 4 - E_phi - 3/2 E_psi =: D. $
+$
+  D_"QED"^(d = 4) = 4 - E_gamma - 3/2 E_psi quad ==> quad D_"YT"^(d = 4) = 4 - E_phi - 3/2 E_psi =: D.
+$
 Since $E_phi$, $E_psi$ appear with a negative sign in $D$, we may conclude that Yukawa theory possesses only a finite number of superficially divergent amplitudes, seven to be precise. They are
 
 #let amp(n, body, d) = (text(size: 10pt)[#n)], diag(body, baseline: 50%), $D = #d$)
@@ -192,20 +226,68 @@ Since $E_phi$, $E_psi$ appear with a negative sign in $D$, we may conclude that 
   row-gutter: 6pt,
   align: horizon,
   ..amp(1, blob((0, 0)), 4), [],
-  ..amp(5, {
-    blob((0, 0))
-    for (x, y) in ((-1, 1), (1, 1), (-1, -1), (1, -1)) { sline((x * 0.12, y * 0.12), (x * 0.6, y * 0.4)) }
-  }, 0),
-  ..amp(2, { blob((0, 0)); sline((0.17, 0), (0.8, 0)) }, 3), [],
-  ..amp(6, { fline((-0.8, 0), (-0.17, 0)); blob((0, 0)); fline((0.17, 0), (0.8, 0)) }, 1),
-  ..amp(3, { sline((-0.8, 0), (-0.17, 0)); blob((0, 0)); sline((0.17, 0), (0.8, 0)) }, 2), [],
-  ..amp(7, { fline((-0.7, -0.45), (-0.13, -0.08)); fline((-0.13, 0.08), (-0.7, 0.45)); blob((0, 0)); sline((0.17, 0), (0.8, 0)) }, 0),
-  ..amp(4, {
-    sline((-0.7, 0.4), (-0.14, 0.08))
-    sline((-0.7, -0.4), (-0.14, -0.08))
-    blob((0, 0))
-    sline((0.17, 0), (0.8, 0))
-  }, 1), [], [], [], [],
+  ..amp(
+    5,
+    {
+      blob((0, 0))
+      for (x, y) in ((-1, 1), (1, 1), (-1, -1), (1, -1)) {
+        sline((x * 0.12, y * 0.12), (x * 0.6, y * 0.4))
+      }
+    },
+    0,
+  ),
+  ..amp(
+    2,
+    {
+      blob((0, 0))
+      sline((0.17, 0), (0.8, 0))
+    },
+    3,
+  ),
+  [],
+  ..amp(
+    6,
+    {
+      fline((-0.8, 0), (-0.17, 0))
+      blob((0, 0))
+      fline((0.17, 0), (0.8, 0))
+    },
+    1,
+  ),
+  ..amp(
+    3,
+    {
+      sline((-0.8, 0), (-0.17, 0))
+      blob((0, 0))
+      sline((0.17, 0), (0.8, 0))
+    },
+    2,
+  ),
+  [],
+  ..amp(
+    7,
+    {
+      fline((-0.7, -0.45), (-0.13, -0.08))
+      fline((-0.13, 0.08), (-0.7, 0.45))
+      blob((0, 0))
+      sline((0.17, 0), (0.8, 0))
+    },
+    0,
+  ),
+  ..amp(
+    4,
+    {
+      sline((-0.7, 0.4), (-0.14, 0.08))
+      sline((-0.7, -0.4), (-0.14, -0.08))
+      blob((0, 0))
+      sline((0.17, 0), (0.8, 0))
+    },
+    1,
+  ),
+  [],
+  [],
+  [],
+  [],
 ))
 
 All other Yukawa theory amplitudes are superficially finite. Of these seven we may immediately discard amplitudes 2) and 4) as harmless since we know all purely scalar diagrams with an odd number of external legs to vanish due to the Lagrangian's invariance under parity. The remaining five amplitudes are remedied by absorbing their divergencies into the following counterterms,
@@ -233,28 +315,90 @@ Thus, looking at the Lagrangian, we see that the theory requires a total of eigh
   column-gutter: 6pt,
   row-gutter: 10pt,
   align: (right + horizon, left + horizon, center, right + horizon, left + horizon),
-  ..rule({ sline((0, 0), (1.4, 0)); mom((0.45, 0.15), (0.95, 0.15), $k$) }, $= i/(k^2 - m_phi^2)$),
+  ..rule(
+    {
+      sline((0, 0), (1.4, 0))
+      mom((0.45, 0.15), (0.95, 0.15), $k$)
+    },
+    $= i/(k^2 - m_phi^2)$,
+  ),
   [],
-  ..rule({ sline((0, 0), (1.4, 0)); xmark((0.7, 0)); mom((0.45, 0.17), (0.95, 0.17), $k$) }, $= i (k^2 delta_(Z_phi) - delta_(m_phi))$),
-  ..rule({ sline((-0.5, -0.4), (0.5, 0.4)); sline((-0.5, 0.4), (0.5, -0.4)); vtx((0, 0)) }, $= -i lambda$),
+  ..rule(
+    {
+      sline((0, 0), (1.4, 0))
+      xmark((0.7, 0))
+      mom((0.45, 0.17), (0.95, 0.17), $k$)
+    },
+    $= i (k^2 delta_(Z_phi) - delta_(m_phi))$,
+  ),
+  ..rule(
+    {
+      sline((-0.5, -0.4), (0.5, 0.4))
+      sline((-0.5, 0.4), (0.5, -0.4))
+      vtx((0, 0))
+    },
+    $= -i lambda$,
+  ),
   [],
-  ..rule({ sline((-0.5, -0.4), (0.5, 0.4)); sline((-0.5, 0.4), (0.5, -0.4)); ctvert((0, 0)) }, $= -i delta_lambda$),
-  ..rule({ fline((0, 0), (1.4, 0)); mom((0.45, 0.15), (0.95, 0.15), $p$) }, $= i/(sl(p) - m_psi) = (i (sl(p) + m_psi))/(p^2 - m_psi^2)$),
+  ..rule(
+    {
+      sline((-0.5, -0.4), (0.5, 0.4))
+      sline((-0.5, 0.4), (0.5, -0.4))
+      ctvert((0, 0))
+    },
+    $= -i delta_lambda$,
+  ),
+  ..rule(
+    {
+      fline((0, 0), (1.4, 0))
+      mom((0.45, 0.15), (0.95, 0.15), $p$)
+    },
+    $= i/(sl(p) - m_psi) = (i (sl(p) + m_psi))/(p^2 - m_psi^2)$,
+  ),
   [],
-  ..rule({ fline((0, 0), (0.7, 0)); fline((0.7, 0), (1.4, 0)); xmark((0.7, 0)); mom((0.45, 0.17), (0.95, 0.17), $p$) }, $= i (sl(p) delta_(Z_psi) - delta_(m_psi))$),
-  ..rule({ fline((-0.6, -0.4), (0, 0)); fline((0, 0), (-0.6, 0.4)); sline((0, 0), (0.7, 0)); vtx((0, 0)) }, $= g gamma^5$),
+  ..rule(
+    {
+      fline((0, 0), (0.7, 0))
+      fline((0.7, 0), (1.4, 0))
+      xmark((0.7, 0))
+      mom((0.45, 0.17), (0.95, 0.17), $p$)
+    },
+    $= i (sl(p) delta_(Z_psi) - delta_(m_psi))$,
+  ),
+  ..rule(
+    {
+      fline((-0.6, -0.4), (0, 0))
+      fline((0, 0), (-0.6, 0.4))
+      sline((0, 0), (0.7, 0))
+      vtx((0, 0))
+    },
+    $= g gamma^5$,
+  ),
   [],
-  ..rule({ fline((-0.6, -0.4), (0, 0)); fline((0, 0), (-0.6, 0.4)); sline((0, 0), (0.7, 0)); ctvert((0, 0)) }, $= delta_g gamma^5$),
+  ..rule(
+    {
+      fline((-0.6, -0.4), (0, 0))
+      fline((0, 0), (-0.6, 0.4))
+      sline((0, 0), (0.7, 0))
+      ctvert((0, 0))
+    },
+    $= delta_g gamma^5$,
+  ),
 ))
 
 Since we considered all superficially divergent amplitudes, the above Feynman rules cover all possible diagrams in Yukawa theory. No further interactions are required.
 
-#task(label: "b")[Compute the divergent part (the pole as $d -> 4$) of each counterterm, to one-loop order of perturbation theory, implementing the renormalization conditions specified in part a). Disregard finite parts of the counterterms. Since the divergent parts must have a fixed dependence on the external momenta, you can simplify this calculation by choosing the momenta the simplest possible way.]
+#task(
+  label: "b",
+)[Compute the divergent part (the pole as $d -> 4$) of each counterterm, to one-loop order of perturbation theory, implementing the renormalization conditions specified in part a). Disregard finite parts of the counterterms. Since the divergent parts must have a fixed dependence on the external momenta, you can simplify this calculation by choosing the momenta the simplest possible way.]
 
 In order to compute the divergent part of each of the four counterterms introduced in part a), we follow the standard renormalization procedure of calculating the divergent amplitudes to a given order in perturbation theory, in this case one-loop, and then specifying their divergencies by imposing renormalization conditions such that the previously divergent amplitudes are rendered finite.
 
 - #diag(blob((0, 0), r: 0.13)): trivially absorbable into $V_0$, no renormalization required.
-- #diag({ sline((-0.7, 0), (-0.13, 0)); blob((0, 0), r: 0.13) }): vanishes due to the action's invariance under parity, also no renormalization required.
+- #diag({
+    sline((-0.7, 0), (-0.13, 0))
+    blob((0, 0), r: 0.13)
+  }): vanishes due to the action's invariance under parity, also no renormalization required.
 - $ sblob = sprop + tadpole + floop() + sct + "'higher order corrections'" $
 
 The first contribution, #sprop, is finite and does not need to be considered further. Applying dimensional regularization with $d = 4 - epsilon$, we get
@@ -271,7 +415,9 @@ $
   & = m_phi^(d-2)/2 integral_0^1 (1/x - 1)^(d/2 - 1)/x dif x = m_phi^(d-2)/2 integral_0^1 x^(-d/2) (1 - x)^(d/2 - 1) dif x = m_phi^(d-2)/2 B(alpha = -d/2 + 1, beta = d/2),
 $
 where $B(alpha = -d/2 + 1, beta = d/2) = (Gamma(-d/2 + 1) Gamma(d/2))/Gamma(-d/2 + 1 + d/2) = Gamma(1 - d/2) Gamma(d/2)$. Thus,
-$ tadpole = -(i lambda)/(2 (2 pi)^d) (2 pi^(d/2))/Gamma(d/2) m_phi^(d-2)/2 Gamma(1 - d/2) Gamma(d/2) = -(i lambda m_phi^(d-2))/(2 (4 pi)^(d/2)) Gamma(1 - d/2), $
+$
+  tadpole = -(i lambda)/(2 (2 pi)^d) (2 pi^(d/2))/Gamma(d/2) m_phi^(d-2)/2 Gamma(1 - d/2) Gamma(d/2) = -(i lambda m_phi^(d-2))/(2 (4 pi)^(d/2)) Gamma(1 - d/2),
+$
 where
 $
   Gamma(1 - d/2) & = Gamma(2 - d/2)/(1 - d/2) = Gamma(epsilon/2)/(epsilon/2 - 1) = 1/(epsilon/2 - 1) (2/epsilon - gamma + cal(O)(epsilon)) = -sum_(n=0)^oo (epsilon/2)^n (2/epsilon - gamma + cal(O)(epsilon)) \
@@ -286,7 +432,9 @@ $
   & = g^2 integral (dd(d, k))/(2 pi)^d ("Tr"((sl(k) + m_psi) gamma^5 (sl(k) + sl(p) + m_psi) gamma^5))/((k^2 - m_psi^2 + i epsilon)((k + p)^2 - m_psi^2 + i epsilon)),
 $
 where we use the notation Tr for a trace in spinor space and tr for a trace over space-time indices. The overall sign stems from the fermionic loop, which reads (up to commutative bosonic factors)
-$ D = overline(psi)_1 psi_1 dot overline(psi)_2 psi_2 dots.c overline(psi)_n psi_n = (-1)^(2n - 1) "Tr"(psi_1 overline(psi)_2 dot psi_2 overline(psi)_3 dots.c psi_n overline(psi)_1) $
+$
+  D = overline(psi)_1 psi_1 dot overline(psi)_2 psi_2 dots.c overline(psi)_n psi_n = (-1)^(2n - 1) "Tr"(psi_1 overline(psi)_2 dot psi_2 overline(psi)_3 dots.c psi_n overline(psi)_1)
+$
 (with each $psi_i$ contracted with $overline(psi)_(i+1)$ and $psi_n$ with $overline(psi)_1$) for a loop with $n$ vertices along its arc. We commuted $overline(psi)_1$ through to the end earning an odd number of $2n - 1$ signs to obtain $n$ propagators and a trace since the propagators meet up after running around the loop, closing the summation over Dirac matrix indices. (In the path integral approach, the $psi_i$ are anticommuting Grassmann numbers.)
 
 #block(sticky: true)[We first simplify the numerator using gamma-matrix trace identities,]
@@ -316,9 +464,18 @@ $
   & = (4 i g^2 (p^2 - 2 m_psi^2))/(4 pi)^2 1/epsilon.
 $
 Since
-$ -i M^2 (p^2) = #diag({ sline((0, 0), (0.3, 0)); draw.circle((0.55, 0), radius: 0.25, fill: white); draw.content((0.55, 0), text(size: 6.5pt)[1PI]); sline((0.8, 0), (1.1, 0)) }) = tadpole + floop() + sct, $
+$
+  -i M^2 (p^2) = #diag({
+    sline((0, 0), (0.3, 0))
+    draw.circle((0.55, 0), radius: 0.25, fill: white)
+    draw.content((0.55, 0), text(size: 6.5pt)[1PI])
+    sline((0.8, 0), (1.1, 0))
+  }) = tadpole + floop() + sct,
+$
 our usual choice of renormalization conditions
-$ "i)" M^2 (p^2)|_(p^2 = m_phi^2) = 0 quad "and" quad "ii)" lr(dif/(dif p^2) M^2 (p^2) |)_(p^2 = m_phi^2) = 0 $
+$
+  "i)" M^2 (p^2)|_(p^2 = m_phi^2) = 0 quad "and" quad "ii)" lr(dif/(dif p^2) M^2 (p^2) |)_(p^2 = m_phi^2) = 0
+$
 amounts to the following counterterms
 $
   -i M^2 (p^2 = m_phi^2) & = (i lambda m_phi^2)/(4 pi)^2 (1/epsilon - gamma/2 + 1/2) + (4 i g^2)/(4 pi)^2 (p^2 - 2 m_psi^2) 1/epsilon + i(p^2 delta_(Z_phi) - delta_(m_phi))|_(p^2 = m_phi^2) \
@@ -327,13 +484,17 @@ $
 $
 
 #line(length: 30%, stroke: 0.4pt)
-#text(size: 9.5pt)[$*_1$ _Remark:_ Diagrams of Yukawa theory (and QED) always have symmetry factor one, since the fields $phi$, $overline(psi)$, $psi$ ($A_mu$, $overline(psi)$, $psi$) cannot substitute for one another in contractions.]
+#text(
+  size: 9.5pt,
+)[$*_1$ _Remark:_ Diagrams of Yukawa theory (and QED) always have symmetry factor one, since the fields $phi$, $overline(psi)$, $psi$ ($A_mu$, $overline(psi)$, $psi$) cannot substitute for one another in contractions.]
 
 = Problem 9.2 (Asymptotic behavior of diagrams in $phi^4$-theory)
 
 #task[
   Compute the leading terms in the S-matrix element for boson-boson scattering in $phi^4$-theory in the limit $s -> oo$, $t$ fixed. Ignore all masses on internal lines and keep external masses non-zero only as infrared regulators where these are needed. Show that
-  #tagged(3, $ i M(s, t) prop -i lambda - (i lambda^2)/(4 pi)^2 log(s) - (5 i lambda^3)/(2 (4 pi)^4) log^2(s) + dots.c $)
+  #tagged(3, $
+    i M(s, t) prop -i lambda - (i lambda^2)/(4 pi)^2 log(s) - (5 i lambda^3)/(2 (4 pi)^4) log^2(s) + dots.c
+  $)
 ]
 
 The process of boson-boson scattering in $lambda phi^4$-theory is represented by
@@ -388,8 +549,12 @@ $
   & = (3 i lambda^3)/(4 pi)^4 (1/epsilon^2 - 1/(2 epsilon) ln(s) + 1/8 ln^2(s)),
 $
 In all two-loop diagrams, we only keep the terms that contribute to $ln^2(s)$ or to the momentum-dependent poles $ln(s) \/ epsilon$. Momentum-independent poles such as $-gamma \/ epsilon$ above (and the analogous ones from $Gamma(epsilon/2) = 2/epsilon - gamma + cal(O)(epsilon)$ in $V$, which we approximated by $2 \/ epsilon$ in #circled(6) and #circled(9)) are local and absorbed by the two-loop counterterm #circled(11), while finite single logarithms such as $gamma ln(s)$ are subleading to $ln^2(s)$ as $s -> oo$. With this, the momentum-dependent poles cancel and
-$ sum_("sum over" \ "2-loop diagrams") (s"-channel") = (i lambda^3)/(4 pi)^4 (3/epsilon^2 - 3/4 ln^2(s) + dots.c), $
+$
+  sum_("sum over" \ "2-loop diagrams") (s"-channel") = (i lambda^3)/(4 pi)^4 (3/epsilon^2 - 3/4 ln^2(s) + dots.c),
+$
 where the dots denote local poles and terms of at most single-logarithmic order.
 
-#align(center, box(stroke: 0.6pt, inset: 8pt, $ blob4 = -i lambda - (i lambda^2)/(4 pi)^2 ln(s) - (3 i lambda^3)/(2 (4 pi)^4) ln^2(s). $))
+#align(center, box(stroke: 0.6pt, inset: 8pt, $
+  blob4 = -i lambda - (i lambda^2)/(4 pi)^2 ln(s) - (3 i lambda^3)/(2 (4 pi)^4) ln^2(s).
+$))
 The $ln^2(s)$ coefficient $3/2$ falls short of the $5/2$ in eq. (3), so the two-loop diagrams evaluated above (only those in the $s$- and $u$-channel) do not capture all $ln^2(s)$ contributions.

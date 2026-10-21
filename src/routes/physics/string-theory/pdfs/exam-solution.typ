@@ -1,8 +1,8 @@
-#import "/notes.typ": note, notes, task, vb, eps, ev, bra, ket, tag, eqby
-#import "/string-theory/sheet.typ": SP, NO
+#import "/notes.typ": bra, eps, eqby, ev, ket, note, notes, tag, task, vb
+#import "/string-theory/sheet.typ": NO, SP
 #import "/string-theory/brane-table.typ": brane-table
 #import "/string-theory/worldsheets.typ": ws-topologies
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": bezier-pts, curve-arrow
 
 #show: notes.with(
@@ -15,7 +15,12 @@
 
 #let (bX, bpsi, ba, bA, bphi) = ($vb(X)$, $vb(psi)$, $vb(alpha)$, $vb(A)$, $vb(phi)$)
 // list item with a free-form label, e.g. "2. & 3." for a case that yields two of the states
-#let case(label, body) = grid(columns: (3.4em, 1fr), column-gutter: 0.4em, row-gutter: 0pt, align(right, label), body)
+#let case(label, body) = grid(
+  columns: (3.4em, 1fr),
+  column-gutter: 0.4em,
+  row-gutter: 0pt,
+  align(right, label), body,
+)
 
 // Mexican hat potential V(|phi|) = lambda (|phi|^2 - v)^2 as a surface in oblique projection,
 // with the unstable maximum A and a point B of the degenerate vacuum
@@ -49,7 +54,11 @@
   circle(top, radius: 0.08, fill: luma(150), stroke: 0.3pt)
   content(top, [A], anchor: "south-west", padding: (left: 4pt, bottom: 2pt))
   circle(proj(1, 30deg), radius: 0.08, fill: luma(150), stroke: 0.3pt)
-  curve-arrow(bezier-pts((0.5, 1.5), (2.1, 1), (1.1, 1.7), (1.5, 0.95)), head: (scale: 0.5), stroke: 0.4pt)
+  curve-arrow(
+    bezier-pts((0.5, 1.5), (2.1, 1), (1.1, 1.7), (1.5, 0.95)),
+    head: (scale: 0.5),
+    stroke: 0.4pt,
+  )
   content((2.1, 1), [B], anchor: "west", padding: 3pt)
 })
 
@@ -57,7 +66,9 @@
 
 #task[
   The Polyakov action for an $n$-dimensional membrane in flat $d$-dimensional spacetime is given by
-  $ SP [X] = -1/(2 pi) integral_Sigma dif tau dif^n sigma sqrt(-h) h^(a b) partial_a X^mu partial_b X_mu, $ <eq:polyakov>
+  $
+    SP [X] = -1/(2 pi) integral_Sigma dif tau dif^n sigma sqrt(-h) h^(a b) partial_a X^mu partial_b X_mu,
+  $ <eq:polyakov>
   with $h = det(vb(h))$.
   #set enum(numbering: "a)")
   + Show how $SP [X]$ transforms under the Weyl rescaling
@@ -67,7 +78,9 @@
   + What is a Majorana spinor?
 
   Consider the RNS superstring action in conformal gauge
-  $ S_"RNS" = -1/(16 pi) integral_Sigma dif tau dif sigma (2/alpha' partial_a X^mu partial^a X_mu + 2 i macron(psi)^mu gamma^a partial_a psi_mu), $ <eq:rns>
+  $
+    S_"RNS" = -1/(16 pi) integral_Sigma dif tau dif sigma (2/alpha' partial_a X^mu partial^a X_mu + 2 i macron(psi)^mu gamma^a partial_a psi_mu),
+  $ <eq:rns>
   where $psi^mu$ is a $d$-plet of Majorana fermions and the matrices $gamma^a$, $a in {0, 1} equiv {tau, sigma}$ are given by
   $ gamma^0 = mat(0, 1; -1, 0), #h(3em) gamma^1 = mat(0, 1; 1, 0). $
   With respect to this basis write $psi^mu = (psi_+^mu, psi_-^mu)^"T"$. Let $eps = (eps_+, eps_-)^"T"$ be an anticommuting infinitesimal Majorana spinor.
@@ -78,7 +91,9 @@
     *Hint:* Use the equation of motion and the chiral condition $gamma^b gamma^a partial_b eps(xi) = 0$.
 
   Consider the boundary conditions
-  $ bpsi_+ delta psi_+ - bpsi_- delta psi_-|_(sigma = 0) limits(=)^! bpsi_+ delta psi_+ - bpsi_- delta psi_-|_(sigma = l) $ <eq:boundary>
+  $
+    bpsi_+ delta psi_+ - bpsi_- delta psi_-|_(sigma = 0) limits(=)^! bpsi_+ delta psi_+ - bpsi_- delta psi_-|_(sigma = l)
+  $ <eq:boundary>
   #set enum(numbering: "a)", start: 5)
   + State the two string solutions corresponding to these boundaries.
   + Give the four sectors of these boundaries and name if they are bosonic or fermionic.
@@ -86,9 +101,13 @@
 
 #set enum(numbering: "a)")
 + There are only two quantities in the Polyakov action @eq:polyakov affected by the Weyl rescaling @eq:weyl: The metric $h^(a b)$ itself and its determinant $h$,
-  $ sqrt(-h) limits(-->)^tag("eq:weyl") sqrt(-h') = sqrt(-det(vb(h)')) = sqrt(-det[Omega(sigma) vb(h)]) = Omega^((n+1)/2) (sigma) sqrt(-det(vb(h))) = Omega^((n+1)/2) (sigma) sqrt(-h). $
+  $
+    sqrt(-h) limits(-->)^tag("eq:weyl") sqrt(-h') = sqrt(-det(vb(h)')) = sqrt(-det[Omega(sigma) vb(h)]) = Omega^((n+1)/2) (sigma) sqrt(-det(vb(h))) = Omega^((n+1)/2) (sigma) sqrt(-h).
+  $
   Thus the whole action Weyl rescales as
-  $ SP [X] limits(-->)^tag("eq:weyl") S'_"P" [X] = -1/(2 pi) integral_Sigma dif tau dif^n sigma Omega^((n+1)/2) (sigma) sqrt(-h) Omega^(-1) h^(a b) partial_a X^mu partial_b X_mu. $
+  $
+    SP [X] limits(-->)^tag("eq:weyl") S'_"P" [X] = -1/(2 pi) integral_Sigma dif tau dif^n sigma Omega^((n+1)/2) (sigma) sqrt(-h) Omega^(-1) h^(a b) partial_a X^mu partial_b X_mu.
+  $
   Precisely for the case $n = 1$ of a one-dimensional membrane, i.e. a string, do we recover the original Polyakov action. In this sense, strings are special as their theory enjoys symmetries not encountered with higher-dimensional objects.
 
 + The tachyonic ground state encountered in bosonic string theory is entirely due to the normal-ordering ambiguity that arises when moving from the classical to the quantum theory.
@@ -101,16 +120,22 @@
     which looks like
     #align(center, mexican-hat)
     As the image illustrates, the field is unstable at $phi = 0$ and will, at the slightest perturbation, condense into its true vacuum. Setting the derivative equal to zero,
-    $ partial_(|phi|) V(|phi|) = 4 lambda |phi| (|phi|^2 - v) limits(=)^! 0 wide => wide |phi| = 0 "or" |phi| = sqrt(v), $
+    $
+      partial_(|phi|) V(|phi|) = 4 lambda |phi| (|phi|^2 - v) limits(=)^! 0 wide => wide |phi| = 0 "or" |phi| = sqrt(v),
+    $
     we find that the vacuum lies anywhere on the circle $|phi| = sqrt(v)$. From the sketch, we know that the other extremum at $|phi| = 0$ is a maximum, rendering the second derivative, and consequently the mass of the field at this point, negative.
-    $ m_phi^2|_(phi = 0) = partial_(|phi|)^2 V(|phi|)|_(phi = 0) = 12 lambda |phi|^2 - 4 lambda v|_(phi = 0) = -4 lambda v < 0. $
+    $
+      m_phi^2|_(phi = 0) = partial_(|phi|)^2 V(|phi|)|_(phi = 0) = 12 lambda |phi|^2 - 4 lambda v|_(phi = 0) = -4 lambda v < 0.
+    $
     It is at this point still unclear if the same occurs in string theory in the sense that the bosonic string is related, by tachyon condensation, to the superstring theory.
   ]
 
 + A Majorana spinor $psi$ is one that fulfills the Majorana condition $psi^* = psi$, i.e. is real.
 
 + The Jacobian of the transformation $vec(tau, sigma) -> vec(xi^+, xi^-) = vec(tau + sigma, tau - sigma)$ from worldsheet to lightcone coordinates has determinant
-  $ |det(vb(J))| = abs(det mat(partial_tau xi^+, partial_sigma xi^+; partial_tau xi^-, partial_sigma xi^-)) = abs(det mat(1, 1; 1, -1)) = 2. $
+  $
+    |det(vb(J))| = abs(det mat(partial_tau xi^+, partial_sigma xi^+; partial_tau xi^-, partial_sigma xi^-)) = abs(det mat(1, 1; 1, -1)) = 2.
+  $
   Hence, $partial_tau plus.minus partial_sigma = 2 partial_(xi^plus.minus) equiv 2 partial_plus.minus$ and the bosonic term in the RNS action @eq:rns becomes#footnote[$bX = (X^0, ..., X^25)$ and $bpsi = (psi^0, ..., psi^25)$ denote the entire bosonic and fermionic spacetime vectors, respectively.]
   $
     partial_a bX dot partial^a bX & = partial_tau bX dot partial^tau bX + partial_sigma bX dot partial^sigma bX = partial_tau bX dot h^(tau b) partial_b bX + partial_sigma bX dot h^(sigma b) partial_b bX \
@@ -125,7 +150,9 @@
     & = -2 bpsi_+ dot partial_- bpsi_+ - 2 bpsi_- dot partial_+ bpsi_-,
   $ <eq:fermion-lc>
   where we used in the second step that since the $bpsi$ are Majorana spinors, we have
-  $ macron(bpsi)^mu = bpsi^dagger gamma^0 = bpsi^"T" gamma^0 = (bpsi_+, bpsi_-) mat(0, 1; -1, 0) = (-bpsi_-, bpsi_+). $ <eq:majorana-conj>
+  $
+    macron(bpsi)^mu = bpsi^dagger gamma^0 = bpsi^"T" gamma^0 = (bpsi_+, bpsi_-) mat(0, 1; -1, 0) = (-bpsi_-, bpsi_+).
+  $ <eq:majorana-conj>
   Inserting eqs. @eq:boson-lc and @eq:fermion-lc into eq. @eq:rns, we obtain the RNS action in lightcone coordinates,
   $
     S_"RNS" [bX, bpsi] & = -1/(16 pi) integral_Sigma (1/2 dif xi^+ dif xi^-) [2/alpha' (-4 partial_+ bX dot partial_- bX) + 2 i (-2 bpsi_+ dot partial_- bpsi_+ - 2 bpsi_- dot partial_+ bpsi_-)] \
@@ -133,21 +160,31 @@
   $ <eq:rns-lc>
   #note[Bosons and fermions have mass dimensions $[X] = -1$ and $[psi] = 1/2$, respectively, explaining the relative factor of $1/alpha'$. Also, the objects $bpsi_plus.minus$ are Majorana-Weyl spinors, meaning they are both real and chiral, where chiral in this case refers to having a definite eigenvalue of $plus.minus 1$ w.r.t. the operator $gamma equiv gamma^0 gamma^1$. Such Majorana-Weyl spinors exist only in $2 mod 8$ dimensions.]
   Since to obtain the RNS action @eq:rns, we simply added the canonical kinetic term for Majorana fermions to that of the free boson, the bosonic e.o.m. remains unchanged,
-  $ (delta S_"RNS")/(delta bX) = -1/(2 pi alpha') partial_+ partial_- bX limits(=)^! 0. $ <eq:boson-eom>
+  $
+    (delta S_"RNS")/(delta bX) = -1/(2 pi alpha') partial_+ partial_- bX limits(=)^! 0.
+  $ <eq:boson-eom>
   On-shell fermions, on the other hand, are governed by the Dirac equation $gamma^a partial_a bpsi = 0$, which i.t.o. the Majorana-Weyl spinors reads
-  $ (delta S_"RNS")/(delta bpsi_+) = i/(4 pi) partial_- bpsi_+ limits(=)^! 0, wide (delta S_"RNS")/(delta bpsi_-) = i/(4 pi) partial_+ bpsi_- limits(=)^! 0. $ <eq:fermion-eom>
+  $
+    (delta S_"RNS")/(delta bpsi_+) = i/(4 pi) partial_- bpsi_+ limits(=)^! 0, wide (delta S_"RNS")/(delta bpsi_-) = i/(4 pi) partial_+ bpsi_- limits(=)^! 0.
+  $ <eq:fermion-eom>
   Thus the $bpsi_plus.minus$ are chiral also in the sense that they are functions of $xi^plus.minus$ only.
 
   We now have all the tools to show that the RNS action is invariant under the combined transformation of eqs. @eq:susy-x and @eq:susy-psi. Broken into chiral and antichiral components, these read
-  $ delta bX = i sqrt(alpha'/2) macron(eps) bpsi eqby("eq:majorana-conj") i sqrt(alpha'/2) (-eps_-, eps_+) vec(bpsi_+, bpsi_-) = i sqrt(alpha'/2) (eps_+ bpsi_- - eps_- bpsi_+), $ <eq:delta-x>
+  $
+    delta bX = i sqrt(alpha'/2) macron(eps) bpsi eqby("eq:majorana-conj") i sqrt(alpha'/2) (-eps_-, eps_+) vec(bpsi_+, bpsi_-) = i sqrt(alpha'/2) (eps_+ bpsi_- - eps_- bpsi_+),
+  $ <eq:delta-x>
   $
     delta bpsi & = vec(delta bpsi_+, delta bpsi_-) = 1/2 sqrt(2/alpha') gamma^a partial_a bX eps = 1/2 sqrt(2/alpha') (gamma^0 partial_tau + gamma^1 partial_sigma) bX vec(eps_+, eps_-) \
     & = 1/2 sqrt(2/alpha') [mat(0, 1; -1, 0) partial_tau + mat(0, 1; 1, 0) partial_sigma] bX vec(eps_+, eps_-) = sqrt(2/alpha') vec(+eps_- partial_+ bX, -eps_+ partial_- bX).
   $ <eq:delta-psi>
   Before inserting these into the action @eq:rns-lc, we spell out the chirality condition $gamma^b gamma^a partial_b eps(xi) = 0$ in components,
-  $ gamma^b gamma^0 partial_b eps = (underbrace(gamma^0 gamma^0, -mat(1, 0; 0, 1)) partial_tau + underbrace(gamma^1 gamma^0, mat(-1, 0; 0, 1)) partial_sigma) eps = -mat(partial_tau + partial_sigma, 0; 0, partial_tau - partial_sigma) vec(eps_+, eps_-) = -2 vec(partial_+ eps_+, partial_- eps_-) = 0, $ <eq:chirality>
+  $
+    gamma^b gamma^0 partial_b eps = (underbrace(gamma^0 gamma^0, -mat(1, 0; 0, 1)) partial_tau + underbrace(gamma^1 gamma^0, mat(-1, 0; 0, 1)) partial_sigma) eps = -mat(partial_tau + partial_sigma, 0; 0, partial_tau - partial_sigma) vec(eps_+, eps_-) = -2 vec(partial_+ eps_+, partial_- eps_-) = 0,
+  $ <eq:chirality>
   i.e. $eps_plus.minus$ depends only on $xi^minus.plus$. To first order in $eps$ and after integrating by parts (dropping boundary terms), the bosonic part of the action changes by
-  $ delta S_"B" = 1/(4 pi alpha') integral_Sigma dif xi^+ dif xi^- (partial_+ delta bX dot partial_- bX + partial_+ bX dot partial_- delta bX) = -1/(2 pi alpha') integral_Sigma dif xi^+ dif xi^- delta bX dot partial_+ partial_- bX. $ <eq:boson-variation>
+  $
+    delta S_"B" = 1/(4 pi alpha') integral_Sigma dif xi^+ dif xi^- (partial_+ delta bX dot partial_- bX + partial_+ bX dot partial_- delta bX) = -1/(2 pi alpha') integral_Sigma dif xi^+ dif xi^- delta bX dot partial_+ partial_- bX.
+  $ <eq:boson-variation>
   For the anticommuting fermions, an integration by parts gives $integral bpsi_+ dot partial_- delta bpsi_+ = -integral partial_- bpsi_+ dot delta bpsi_+ = integral delta bpsi_+ dot partial_- bpsi_+$ (likewise for $bpsi_-$), so that
   $
     delta S_"F" & = i/(4 pi) integral_Sigma dif xi^+ dif xi^- (delta bpsi_+ dot partial_- bpsi_+ + delta bpsi_- dot partial_+ bpsi_-) \
@@ -175,9 +212,13 @@
   - $phi_plus.minus = 1/2$ as the Neveu-Schwarz sector.
 
   The Ramond sector has strictly periodic boundary conditions and must hence be integer moded with a string expansion of the form
-  $ bpsi_plus.minus (xi^plus.minus) = sqrt((2 pi)/l) sum_(n in ZZ) vb(b)_n^plus.minus e^(-(2 pi)/l i n xi^plus.minus). $
+  $
+    bpsi_plus.minus (xi^plus.minus) = sqrt((2 pi)/l) sum_(n in ZZ) vb(b)_n^plus.minus e^(-(2 pi)/l i n xi^plus.minus).
+  $
   The Neveu-Schwarz sector is antiperiodic which leads to a half-integer moded string expansion,
-  $ bpsi_plus.minus (xi^plus.minus) = sqrt((2 pi)/l) sum_(n in ZZ + 1/2) vb(b)_n^plus.minus e^(-(2 pi)/l i n xi^plus.minus). $
+  $
+    bpsi_plus.minus (xi^plus.minus) = sqrt((2 pi)/l) sum_(n in ZZ + 1/2) vb(b)_n^plus.minus e^(-(2 pi)/l i n xi^plus.minus).
+  $
 
 + The following table gives the statistics of each of the four sectors.
   #align(center, table(
@@ -203,7 +244,9 @@
   $ ev(psi(z) psi(w)) = kappa/(z - w), #h(3em) kappa in RR. $
   #set enum(numbering: "a)")
   + Use Wick's theorem to show that for an appropriate $alpha kappa$, the OPE $T(z) psi(w)$ is given by
-    $ cal(R)[T(z) psi(w)] = (h psi(w))/(z - w)^2 + (partial_w psi(w))/(z - w) + "(terms non-singular at" z = w")" $ <eq:ope>
+    $
+      cal(R)[T(z) psi(w)] = (h psi(w))/(z - w)^2 + (partial_w psi(w))/(z - w) + "(terms non-singular at" z = w")"
+    $ <eq:ope>
     and determine the constant $h$.
   + What is the conformal dimension of $psi$? Is $psi$ a primary or a quasi-primary field?
   + How does $psi$ transform under $z -> f(z)$, where $f$ is a conformal transformation?
@@ -213,7 +256,7 @@
   $
     cal(R)[T(z) psi(w)] & = alpha cal(R)[NO[psi(z) partial_z psi(z)] psi(w)] \
     & limits(=)^"W.T." alpha [underbrace(NO[psi(z) partial_z psi(z) psi(w)], "non-singular at" z = w) - underbrace(ev(psi(z) psi(w)), kappa/(z - w)) underbrace(partial_z psi(z), partial_w psi(w) + cal(O)(z - w)) \
-    & #h(4em) + underbrace(ev(partial_z psi(z) psi(w)), -kappa/(z - w)^2) underbrace(psi(z), psi(w) + partial_w psi(w) (z - w) + cal(O)[(z - w)^2])] \
+      & #h(4em) + underbrace(ev(partial_z psi(z) psi(w)), -kappa/(z - w)^2) underbrace(psi(z), psi(w) + partial_w psi(w) (z - w) + cal(O)[(z - w)^2])] \
     & = -alpha kappa psi(w)/(z - w)^2 - 2 alpha kappa (partial_w psi(w))/(z - w) + "(terms non-singular at" z = w"),"
   $ <eq:wick>
   where the minus sign in front of the first contraction arises from anticommuting $psi(w)$ past $partial_z psi(z)$, and the self-contraction $ev(NO[psi(z) partial_z psi(z)]) = 0$ vanishes by normal ordering. Thus for $alpha kappa = -1/2$, we reproduce eq. @eq:ope, which makes $h = 1/2$.
@@ -227,17 +270,23 @@
 
 #task[
   Assume a lightcone-gauged open string with
-  $ cases(reverse: #true, "NN", "DD", "ND", "DN") "boundary conditions in dimensions" cases({X^+, X^-, X^i | i in I} quad & "with" |I| = n_"NN"\,, {X^j | j in J} & "with" |J| = n_"DD"\,, {X^k | k in K} & "with" |K| = n_"ND"\,, {X^l | l in L} & "with" |L| = n_"DN"\,) $
+  $
+    cases(reverse: #true, "NN", "DD", "ND", "DN") "boundary conditions in dimensions" cases({X^+, X^-, X^i | i in I} quad & "with" |I| = n_"NN"\,, {X^j | j in J} & "with" |J| = n_"DD"\,, {X^k | k in K} & "with" |K| = n_"ND"\,, {X^l | l in L} & "with" |L| = n_"DN"\,)
+  $
   and
   $ L_m equiv 1/2 sum_(n=-infinity)^infinity NO(ba_(m-n) dot ba_n). $
   #set enum(numbering: "a)")
   + Show that
     $ L_0 = 1/2 ba_0^2 + sum_(n=1)^infinity ba_(-n) dot ba_n. $
   + Use the physical state condition to show that the mass condition is given by
-    $ M^2 = 1/alpha' (N_"NN" + N_"DD" + N_"ND" + N_"DN" - a) + T^2 sum_(j in J) (x_l^j - x_0^j)^2, $ <eq:mass>
+    $
+      M^2 = 1/alpha' (N_"NN" + N_"DD" + N_"ND" + N_"DN" - a) + T^2 sum_(j in J) (x_l^j - x_0^j)^2,
+    $ <eq:mass>
     where $N_(x y)$, $x, y in {N, D}$ are the number operators of subsections, $T = 1/(2 pi alpha')$ is the string tension, and $x_0^j$, $x_l^j$ are the endpoints of the string in DD dimensions. \
     You can use
-    $ alpha_0^i = sqrt(2 alpha') p^i, #h(3em) alpha_0^j = 1/sqrt(2 pi^2 alpha') (x_l^j - x_0^j), $ <eq:zero-modes>
+    $
+      alpha_0^i = sqrt(2 alpha') p^i, #h(3em) alpha_0^j = 1/sqrt(2 pi^2 alpha') (x_l^j - x_0^j),
+    $ <eq:zero-modes>
     and recall that
     $ a = (n_"NN" + n_"DD")/24 - (n_"ND" + n_"DN")/48 $ <eq:a>
     where $n_(x y)$, $x, y in {N, D}$ are the number of dimensions excluding $X^plus.minus$ with the indexed combination of boundary conditions.
@@ -249,12 +298,14 @@
 ]
 
 + Normal ordering is defined as
-  $ NO(alpha_m^mu alpha_n^nu) = cases(alpha_m^mu alpha_n^nu quad & "for" m <= n\,, alpha_n^nu alpha_m^mu & "for" n < m.) $
+  $
+    NO(alpha_m^mu alpha_n^nu) = cases(alpha_m^mu alpha_n^nu quad & "for" m <= n\,, alpha_n^nu alpha_m^mu & "for" n < m.)
+  $
   We can therefore rewrite the level-zero Virasoro generator as follows,
   $
     L_0 & = 1/2 ba_0^2 + 1/2 sum_(n=-infinity)^(-1) NO(ba_(-n) dot ba_n) + 1/2 sum_(n=1)^infinity NO(ba_(-n) dot ba_n) \
-        & = 1/2 ba_0^2 + 1/2 sum_(n=-infinity)^(-1) ba_n dot ba_(-n) + 1/2 sum_(n=1)^infinity ba_(-n) dot ba_n \
-        & = 1/2 ba_0^2 + sum_(n=1)^infinity ba_(-n) dot ba_n.
+    & = 1/2 ba_0^2 + 1/2 sum_(n=-infinity)^(-1) ba_n dot ba_(-n) + 1/2 sum_(n=1)^infinity ba_(-n) dot ba_n \
+    & = 1/2 ba_0^2 + sum_(n=1)^infinity ba_(-n) dot ba_n.
   $
 + The mass shell#footnote[Note that the word shell is important here since eq. @eq:mass only holds on-shell, i.e. upon use of the equations of motion of the worldsheet metric $h^(a b)$.] condition @eq:mass is a result of the Virasoro constraints#footnote[In the open string sector, no $tilde(L)_m$ appears since left- and right-moving oscillations on the string are reflected into each other at the endpoints by the boundary conditions.]
   $ L_m limits(=)^! 0, #h(3em) forall m in ZZ. $ <eq:virasoro>
@@ -262,7 +313,9 @@
     $ T_(a b) equiv (4 pi)/sqrt(-h) (delta SP)/(delta h^(a b)) limits(=)^! 0, $
     must vanish on-shell after use of Hamilton's principle.]
   Equation @eq:virasoro is a classical expression. When moving to the quantized theory, it must be implemented as the operator equation
-  $ (L_m - a delta_(m,0)) ket(phi) = 0, #h(3em) forall m >= 0 and ket(phi) in cal(H)_"phys", $ <eq:physical-state>
+  $
+    (L_m - a delta_(m,0)) ket(phi) = 0, #h(3em) forall m >= 0 and ket(phi) in cal(H)_"phys",
+  $ <eq:physical-state>
   where $cal(H)_"phys"$ denotes the Hilbert space of physical quantum states. Indeed, $(L_m - a delta_(m,0)) ket(phi) = 0$ implies $bra(phi) (L_m - a delta_(m,0)) ket(phi) = 0 thick forall m in ZZ$.
 
   To derive the mass shell condition from eq. @eq:physical-state, we are interested in the $m = 0$-case, $(L_0 - a) ket(phi) = 0$. Recalling our result from part a), we can rewrite $L_0$ as
@@ -286,14 +339,18 @@
 + There are three different types of D-branes present and each open string has two ends, hence there are a total of $3 dot 3 = 9$ combinations of boundary conditions possible. Each combination has its own set of string states. Which ones are massless depends on
   #set enum(numbering: "1.")
   + the set's normal ordering constant $a$ given by eq. @eq:a, which can be rewritten as
-    $ a = overbrace(n_"NN" + n_"DD" + n_"ND" + n_"DN", D - 2)/24 - (n_"ND" + n_"DN")/16 = 1 - (n_"ND" + n_"DN")/16, $ <eq:a-rewritten>
+    $
+      a = overbrace(n_"NN" + n_"DD" + n_"ND" + n_"DN", D - 2)/24 - (n_"ND" + n_"DN")/16 = 1 - (n_"ND" + n_"DN")/16,
+    $ <eq:a-rewritten>
   + the state's excitation level $n in 1/2 NN_0$, i.e. its eigenvalue w.r.t. the number operator $N$, and
   + the separation of branes $Delta x^j = x_l^j - x_0^j$ in Dirichlet dimensions.
 
   Let's consider each combination of boundary conditions in turn.
   #case[1.][
     *D25-D25 strings* have Neumann boundary conditions in all dimensions, hence $a = 1$ and the mass is zero if
-    $ M^2 ket(phi) = 1/alpha' (N_"NN" - 1) ket(phi) limits(=)^! 0, wide "i.e. for" quad N_"NN" ket(phi) = ket(phi). $ <eq:d25-mass>
+    $
+      M^2 ket(phi) = 1/alpha' (N_"NN" - 1) ket(phi) limits(=)^! 0, wide "i.e. for" quad N_"NN" ket(phi) = ket(phi).
+    $ <eq:d25-mass>
     Any state fulfilling eq. @eq:d25-mass must be of the form
     $ ket(phi) = sum_(i=2)^25 A_i alpha_(-1)^i ket(0\, vb(p)), $ <eq:d25-state>
     where we did not have to write any Chan-Paton factors because the D25 is a solitary brane. The $A_i$ form a gauge field, i.e. a massless transverse vector that transforms in the fundamental representation of $S O(24)$.#footnote[Note that $S O(24)$ is not brane gauge group here but one living in regular spacetime. Hence the transformation behavior we stated refers to how the $A_i$ transform as a spacetime vector.]
@@ -306,7 +363,9 @@
     Since $n_"ND" = n_"DN" = 0$, we still have $a = 1$. The branes are all coincident, $Delta x^j = 0$, so there is no mass contribution from tension. The mass vanishes if
     $ M^2 ket(phi) = 1/alpha' (N_"NN" + N_"DD" - 1) ket(phi) limits(=)^! 0. $
     There are two possibilities here. Since $N_"NN"$ and $N_"DD"$ take eigenvalues in $NN_0$, we have either one excitation parallel or one orthogonal to the branes. The corresponding state with Chan-Paton factors $r$, $s$ can be written as
-    $ ket(phi) = sum_(r,s=1)^7 (sum_(i=2)^9 bA_i^(r s) alpha_(-1)^i + sum_(j=10)^25 bphi_j^(r s) alpha_(-1)^j) ket(0\, vb(p)\, r s), $ <eq:d9-state>
+    $
+      ket(phi) = sum_(r,s=1)^7 (sum_(i=2)^9 bA_i^(r s) alpha_(-1)^i + sum_(j=10)^25 bphi_j^(r s) alpha_(-1)^j) ket(0\, vb(p)\, r s),
+    $ <eq:d9-state>
     where the parallel excitations $bA_i^(r s)$ form a set of $7^2 = 49$ massless vector bosons ($i$ is the vector index) that transform under the adjoint representation of the $U(7)$ gauge group hosted by the coincident D9-branes.#footnote[Note that the $bA_i^(r s)$ now serve two purposes: Just like in eq. @eq:d25-state, they still form a spacetime vector. In addition, they are also $N^2$ $N times N$-matrices (which we indicate by using boldface), one for every combination of Chan-Paton factors $r$ and $s$. These matrices span the Lie algebra of the $U(N)$ gauge group brought into being by the coincident branes. In our case, $N = 7$ due to the 7 coincident D9 branes.] The orthogonal excitations $bphi_j^(r s)$ form 49 sets of $n_"DD" = 16$ scalars each (since $j in {10, ..., 25}$) that transform under the adjoint of $U(7)$. These are the Goldstone bosons associated with spontaneous breaking of the 26-dimensional Poincaré symmetry by the D9-branes.
   ]
   #case[4. & 5.][
@@ -317,7 +376,9 @@
     Also, $a = 1$ and $Delta x^j = 0$. The mass again vanishes if
     $ M^2 ket(phi) = 1/alpha' (N_"NN" + N_"DD" - 1) ket(phi) limits(=)^! 0, $
     so the state can be written in the same way as eq. @eq:d9-state with some slight modifications,
-    $ ket(phi) = sum_(r,s=1)^11 (sum_(i in I) bA_i^(r s) alpha_(-1)^i + sum_(j in J) bphi_j^(r s) alpha_(-1)^j) ket(0\, vb(p)\, r s). $
+    $
+      ket(phi) = sum_(r,s=1)^11 (sum_(i in I) bA_i^(r s) alpha_(-1)^i + sum_(j in J) bphi_j^(r s) alpha_(-1)^j) ket(0\, vb(p)\, r s).
+    $
     The $bA_i^(r s)$ now form a set of $11^2 = 121$ massless vector bosons that transform in the adjoint representation of the $U(11)$ gauge group living on the coincident D17-branes. The orthogonal excitations $bphi_j^(r s)$ form 121 sets of $n_"DD" = 8$ scalars each that transform under the adjoint representation of $U(11)$.
   ]
   #case[6.][
@@ -335,7 +396,9 @@
     - mixed Neumann-Dirichlet (Dirichlet-Neumann) boundary conditions in dimensions $X^(k(l))$, $k(l) in K(L) = {5, 6, 7, 8, 9, 23, 24, 25}$.
 
     Inserting $n_"ND" + n_"DN" = 8$ into eq. @eq:a-rewritten, we get a normal ordering constant of $a = 1 - 8/16 = 1/2$. The ground state is thus tachyonic, but the first half-integer excitation in an ND (DN) direction, $N = 1/2$, is massless,
-    $ ket(phi) = sum_(r(s)=1)^11 sum_(k(l) in K(L)) psi_(k(l))^(r(s)) alpha_(-1/2)^(k(l)) ket(0\, vb(p)\, r(s)). $
+    $
+      ket(phi) = sum_(r(s)=1)^11 sum_(k(l) in K(L)) psi_(k(l))^(r(s)) alpha_(-1/2)^(k(l)) ket(0\, vb(p)\, r(s)).
+    $
     These are $n_"ND" = 8$ massless scalars in the (anti-)fundamental representation of $U(11)$, again charged under the $U(1)$ of the D25-brane.
   ]
   #case[–][
@@ -345,7 +408,9 @@
     - mixed boundary conditions in the $n_"ND" + n_"DN" = 5 + 13 = 18$ dimensions $X^5, ..., X^22$.
 
     This gives a normal ordering constant of $a = 1 - 18/16 = -1/8$, so that
-    $ M^2 = 1/alpha' (N_"NN" + N_"DD" + N_"ND" + N_"DN" + 1/8) + T^2 sum_(j in J) (Delta x^j)^2 > 0. $
+    $
+      M^2 = 1/alpha' (N_"NN" + N_"DD" + N_"ND" + N_"DN" + 1/8) + T^2 sum_(j in J) (Delta x^j)^2 > 0.
+    $
     Since all terms are non-negative and the stretching contribution is non-zero, there are no massless states in this sector. The lightest states are massive and transform in the (anti-)bifundamental representation of $U(7) times U(11)$.
   ]
 
@@ -355,13 +420,17 @@
   #set enum(numbering: "a)")
   + State the worldsheet topology for the vacuum diagram of the oriented open and closed strings at tree- and one-loop-level. Name their corresponding Euler characteristics, too.
   + The S-matrix describing the scattering of $n$ string states can be written as
-    $ S_(j_1, ..., j_n) (k_1, ..., k_n) = sum_("compact" \ "topologies") (integral cal(D) X integral cal(D) h)/"Vol"_("Diff" times "Weyl") e^(-SP - lambda chi) product_(i=1)^n V_(j_i) (k_i) $ <eq:s-matrix>
+    $
+      S_(j_1, ..., j_n) (k_1, ..., k_n) = sum_("compact" \ "topologies") (integral cal(D) X integral cal(D) h)/"Vol"_("Diff" times "Weyl") e^(-SP - lambda chi) product_(i=1)^n V_(j_i) (k_i)
+    $ <eq:s-matrix>
     Briefly describe the purpose of each term.
   + Which mechanisms protect oriented closed and open strings from UV divergences in the one-loop vacuum amplitudes?
 ]
 
 + When calculating scattering amplitudes via the path integral, we must sum over all possible worldsheet topologies. To characterize the types of worldsheets that have to be considered at each level of its perturbative expansion, string theory makes use of the following theorem:
-  #note(label: [Theorem:])[Every compact, connected, oriented two-dimensional manifold is topologically equivalent to a sphere with $g$ handles ($g$ for genus) and $b$ boundaries. A topological invariant of two-dimensional oriented surfaces is the Euler characteristic $chi = 2 - 2 g - b$.]
+  #note(
+    label: [Theorem:],
+  )[Every compact, connected, oriented two-dimensional manifold is topologically equivalent to a sphere with $g$ handles ($g$ for genus) and $b$ boundaries. A topological invariant of two-dimensional oriented surfaces is the Euler characteristic $chi = 2 - 2 g - b$.]
   What this boils down to is that we can obtain the topological characteristics of higher and higher loop-level worldsheet topologies by successively increasing in one-step increments the number of handles $g$ in case of the closed string and the number of boundaries $b$ for the open sector. We thus get the following topologies for the vacuum diagram of the two sectors up to one-loop level:
   #align(center, table(
     columns: 5,
@@ -373,7 +442,11 @@
     table.hline(stroke: 0.5pt),
     table.cell(rowspan: 2)[open string], [tree-level], [disk $bb(D)^2$], [$(0, 1)$], [$chi = 1$],
     [one-loop], [cylinder $bb(C)^2$], [$(0, 2)$], [$chi = 0$],
-    table.cell(rowspan: 2)[closed string], [tree-level], [sphere $bb(S)^2$], [$(0, 0)$], [$chi = 2$],
+    table.cell(rowspan: 2)[closed string],
+    [tree-level],
+    [sphere $bb(S)^2$],
+    [$(0, 0)$],
+    [$chi = 2$],
     [one-loop], [torus $bb(T)^2$], [$(1, 0)$], [$chi = 0$],
     table.hline(stroke: 0.8pt),
   ))

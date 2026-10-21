@@ -1,5 +1,5 @@
-#import "/notes.typ": dd, notes, vb, bra, ket, braket
-#import "@preview/cetz:0.5.2": canvas, decorations, draw
+#import "/notes.typ": bra, braket, dd, ket, notes, vb
+#import "@preview/cetz:0.5.3": canvas, decorations, draw
 
 #show: notes.with(
   title: [Oral Exam Transcript],
@@ -72,7 +72,9 @@ If you're trying to gauge how much time you should allow for your own preparatio
 #set enum(spacing: 1.4em)
 
 + #q[Write down the Polyakov action of the bosonic string.]
-  $ S_"P" [X, h] = -T/2 integral_Sigma dd(2, xi) sqrt(-h) h^(a b) partial_a X^mu partial_b X^nu eta_(mu nu). $
+  $
+    S_"P" [X, h] = -T/2 integral_Sigma dd(2, xi) sqrt(-h) h^(a b) partial_a X^mu partial_b X^nu eta_(mu nu).
+  $
 
 + #q[What are each of the objects you just wrote down?]
 
@@ -124,7 +126,9 @@ If you're trying to gauge how much time you should allow for your own preparatio
   That is not the whole story, though. To arrive at a consistent quantum theory, we also need to find the Hilbert space of physical states $cal(H)_"phys"$. To that end, we can use that any vector space $H$ with a nilpotent Hermitian operator $Q : H -> H$ acting on it contains two subspaces, namely the kernel $ker(Q)$ and the image $"Im"(Q)$ of $Q$.
 
   Since for $ket(psi) = Q ket(xi) in "Im"(Q)$ and $ket(chi) in ker(Q)$, we have
-  $ braket(psi, psi) = bra(xi) underbrace(Q^2, 0) ket(xi) = 0, #h(5em) braket(psi, chi) = bra(xi) underbrace(Q ket(chi), 0) = 0, $
+  $
+    braket(psi, psi) = bra(xi) underbrace(Q^2, 0) ket(xi) = 0, #h(5em) braket(psi, chi) = bra(xi) underbrace(Q ket(chi), 0) = 0,
+  $
   vectors in the image of $Q$ are null, i.e. orthogonal to all vectors including themselves. This motivates defining the space of physical states with positive norm as the cohomology of $Q$,
   $ cal(H)_"phys" equiv cal(C)(Q) = ker(Q)/"Im"(Q). $
 
@@ -135,7 +139,9 @@ If you're trying to gauge how much time you should allow for your own preparatio
 + #q[Where does $Q$ come from? Why are we even considering it?]
 
   This can only be understood after introducing the Faddeev-Popov ghost $c_a$ and antighost $b_(a b)$. With them in place, one finds that even after gauge fixing, the combined ghost plus string action still exhibits a fermionic, residual symmetry called the BRST symmetry. The conserved, nilpotent, Hermitian charge operator $Q$ generates that symmetry via the (anti-)commutator,
-  $ epsilon [Q, X^mu] = delta_epsilon X^mu, #h(4em) epsilon {Q, c_a} = delta_epsilon c_a, #h(4em) epsilon {Q, b_(a b)} = delta_epsilon b_(a b). $
+  $
+    epsilon [Q, X^mu] = delta_epsilon X^mu, #h(4em) epsilon {Q, c_a} = delta_epsilon c_a, #h(4em) epsilon {Q, b_(a b)} = delta_epsilon b_(a b).
+  $
   $epsilon$ is just a global Grassmann-valued parameter that makes the transformation fermionic.
 
   Should I write down the actual transformations?
@@ -143,7 +149,9 @@ If you're trying to gauge how much time you should allow for your own preparatio
 + #q[Yes.]
 
   $Q$ acts on both the bosonic string and the ghost like a conformal Killing vector $vb(epsilon.alt) = (epsilon.alt^+, epsilon.alt^-)$:
-  $ delta_epsilon X^mu = epsilon (epsilon.alt^+ partial_+ + epsilon.alt^- partial_-) X^mu, #h(6em) delta_epsilon c^plus.minus = epsilon (epsilon.alt^+ partial_+ + epsilon.alt^- partial_-) c^plus.minus. $
+  $
+    delta_epsilon X^mu = epsilon (epsilon.alt^+ partial_+ + epsilon.alt^- partial_-) X^mu, #h(6em) delta_epsilon c^plus.minus = epsilon (epsilon.alt^+ partial_+ + epsilon.alt^- partial_-) c^plus.minus.
+  $
 
 + #q[How are the ghost fields related to the conformal Killing vectors?]
 
@@ -152,7 +160,9 @@ If you're trying to gauge how much time you should allow for your own preparatio
 + #q[Right. So how could we rewrite the transformations you just wrote down?]
 
   We could replace the $epsilon.alt^plus.minus$ by $c^plus.minus$, i.e.
-  $ delta_epsilon X^mu = epsilon (c^+ partial_+ + c^- partial_-) X^mu, #h(6em) delta_epsilon c^plus.minus = epsilon (c^+ partial_+ + c^- partial_-) c^plus.minus. $
+  $
+    delta_epsilon X^mu = epsilon (c^+ partial_+ + c^- partial_-) X^mu, #h(6em) delta_epsilon c^plus.minus = epsilon (c^+ partial_+ + c^- partial_-) c^plus.minus.
+  $
 
 + #q[Exactly, so these are the gauge transformations with the gauge parameter replaced by the Grassmann field which makes sense precisely for the reason you mentioned. But why does it also make sense to restrict our Hilbert space in such a way and why is it consistent with interactions?]
 
@@ -227,7 +237,9 @@ If you're trying to gauge how much time you should allow for your own preparatio
 + #q[Precisely!]
 
   In that case, a multitude of interactions are possible. The $sigma$-model couples the string field to all of its own massless excitations which, decomposed into irreducible representations of the stabilizer $S O(24)$, are the graviton $g_(mu nu)$, the Kalb-Ramond gauge field $B_(mu nu)$ and the scalar dilaton $phi$. The corresponding action is of the form#footnote[I did not include all indices nor the prefactors during the exam but only gave the general form to make clear what couples with what.]
-  $ S_sigma [X, g, B, phi] = T/2 integral_Sigma dd(2, xi) [partial_a X^mu partial_b X^nu (eta^(a b) g_(mu nu) (X) + i epsilon.alt^(a b) B_(mu nu) (X)) + alpha' cal(R) phi(X)], $
+  $
+    S_sigma [X, g, B, phi] = T/2 integral_Sigma dd(2, xi) [partial_a X^mu partial_b X^nu (eta^(a b) g_(mu nu) (X) + i epsilon.alt^(a b) B_(mu nu) (X)) + alpha' cal(R) phi(X)],
+  $
   where $eta^(a b)$ is the gauge-fixed worldsheet metric, the prefactor of the antisymmetric Kalb-Ramond field $epsilon.alt^(a b)$ is an equally antisymmetrized worldsheet tensor, and $cal(R)$ is the Ricci scalar.
 
   This action describes the propagation of strings in a curved _target_ space. In particular, this model admits one very interesting discovery concerning the dilaton ...

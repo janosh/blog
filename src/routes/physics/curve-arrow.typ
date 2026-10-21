@@ -2,7 +2,7 @@
 // direction at its end, so one barb runs along the shaft while the other splays out. These helpers
 // sample the curve and end it in a short straight chord that carries the head, which lines the head
 // up with the shaft.
-#import "@preview/cetz:0.5.2": draw
+#import "@preview/cetz:0.5.3": draw
 
 // points of an elliptical (or circular) arc swept from start to stop about center
 #let arc-pts(center, start, stop, radius, samples: 48) = {
@@ -22,7 +22,10 @@
     // de Casteljau: blend neighbouring nodes until one point is left
     let level = nodes
     while level.len() > 1 {
-      level = level.slice(0, -1).zip(level.slice(1)).map(((a, b)) => a.zip(b).map(((p, q)) => (1 - t) * p + t * q))
+      level = level
+        .slice(0, -1)
+        .zip(level.slice(1))
+        .map(((a, b)) => a.zip(b).map(((p, q)) => (1 - t) * p + t * q))
     }
     level.first()
   })
@@ -51,7 +54,13 @@
   let start = if both { pts.len() - 1 - cut(pts.rev()) } else { 0 }
   assert(start <= stop, message: "curve-arrow: curve too short for a head at both ends")
   let ends = if both { (pts.first(),) } else { () }
-  draw.line(..ends, ..pts.slice(start, stop + 1), pts.last(), mark: (start: if both { head }, end: head), ..style)
+  draw.line(
+    ..ends,
+    ..pts.slice(start, stop + 1),
+    pts.last(),
+    mark: (start: if both { head }, end: head),
+    ..style,
+  )
 })
 
 // Style for the axes cetz-plot draws with axis-style "school-book" or "left", whose default open

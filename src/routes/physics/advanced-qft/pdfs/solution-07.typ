@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [Quantum Field Theory II -- Assignment 7],
@@ -35,11 +35,23 @@
 }
 
 #let fprop = fd(draw.line((-0.8, 0), (0.8, 0)))
-#let ct-prop = fd({ draw.line((-0.8, 0), (0.8, 0)); xmark((0, 0)) })
-#let full-prop = fd({ draw.line((-0.8, 0), (0.8, 0)); hblob((0, 0)) })
+#let ct-prop = fd({
+  draw.line((-0.8, 0), (0.8, 0))
+  xmark((0, 0))
+})
+#let full-prop = fd({
+  draw.line((-0.8, 0), (0.8, 0))
+  hblob((0, 0))
+})
 #let vertex = fd(xlegs())
-#let ct-vertex = fd({ xlegs(); otimes((0, 0)) })
-#let full-vertex = fd({ xlegs(); hblob((0, 0)) })
+#let ct-vertex = fd({
+  xlegs()
+  otimes((0, 0))
+})
+#let full-vertex = fd({
+  xlegs()
+  hblob((0, 0))
+})
 #let tadpole = fd({
   draw.line((-0.9, 0), (0.9, 0))
   draw.circle((0, 0.35), radius: 0.35)
@@ -90,11 +102,13 @@ $
   & = 1/2 (partial phi)^2 - 1/2 m^2 phi^2 - lambda/4! phi^4 + 1/2 delta_Z (partial phi)^2 - 1/2 delta_m phi^2 - delta_lambda/4! phi^4,
 $
 where we expressed it in the first line in terms of the bare field $phi_0$, and the bare mass and coupling, $m_0$ and $lambda_0$. In the second line, we split each term in two such that the first contains only finite so-called renormalized quantities with values as they would be measured in experiment, and the second part absorbs all the divergence in so-called counterterms. Specifically, we here defined
-$ phi = Z^(-1/2) phi_0, quad delta_Z = Z - 1, quad delta_m = m_0^2 Z - m^2, quad delta_lambda = lambda_0 Z^2 - lambda. $
+$
+  phi = Z^(-1/2) phi_0, quad delta_Z = Z - 1, quad delta_m = m_0^2 Z - m^2, quad delta_lambda = lambda_0 Z^2 - lambda.
+$
 From the split-up Lagrangian, we read off the following Feynman rules
 $
-  #fprop & = i/(p^2 - m^2 + i epsilon), quad && #ct-prop = i(p^2 delta_Z - delta_m), \
-  #vertex & = -i lambda, quad && #ct-vertex = -i delta_lambda.
+   #fprop & = i/(p^2 - m^2 + i epsilon), quad && #ct-prop = i(p^2 delta_Z - delta_m), \
+  #vertex & = -i lambda, quad                 && #ct-vertex = -i delta_lambda.
 $
 Before taking care of the fully resummed propagator, #full-prop, we briefly investigate the divergence structure of $lambda phi^4$-theory by calculating the superficial degree of divergence $D$. For this, we note that every loop contributes a four-momentum integral while every propagator carries two powers of momentum in the denominator. Thus,
 $ D = 4L - 2P, quad L: "number of loops", quad P: "number of propagators". $
@@ -116,13 +130,17 @@ $ #full-prop = i/(p^2 - m^2 - M^2 (p^2)) = #fprop + #tadpole + #ct-prop + O(lamb
 where we wrote the fully resummed propagator using the renormalized mass $m$ and the renormalized field $phi$, explaining why no factor of $Z$ appears in the numerator. Here, $-i M^2 (p^2)$ is the amplitude of all 1PI amputated diagrams, which up to one-loop order are
 $ -i M^2 (p^2) = #tadpole + #ct-prop + O(lambda^2). $
 We define the renormalized parameters in our Lagrangian, $m$ and $lambda$, by imposing the following renormalization conditions (as many as we found superficially divergent amplitudes),
-$ #full-prop attach(=, t: !) i/(p^2 - m^2) quad "at" p^2 = m^2, quad #full-vertex attach(=, t: !) -i lambda quad "at" s = 4m^2, t = u = 0, $
+$
+  #full-prop attach(=, t: !) i/(p^2 - m^2) quad "at" p^2 = m^2, quad #full-vertex attach(=, t: !) -i lambda quad "at" s = 4m^2, t = u = 0,
+$
 which, in case of the first condition, implies for $M^2 (p^2)$
 $ M^2 (p^2)|_(p^2 = m^2) = 0, quad lr(dif/(dif p^2) M^2 (p^2) |)_(p^2 = m^2) = 0, $
 to fix both the position of the pole at $p^2 = m^2$ and its residue of 1.
 
 What remains is to actually calculate the divergent contributions in the expansion of #full-prop (using dim. regularization with $d = 4 - epsilon$)
-$ #tadpole = -(i lambda)/2 integral (dd(d, p))/(2 pi)^d i/(p^2 - m^2 + i epsilon) attach(=, t: p^0 = i p_E^0) -(i lambda)/2 integral (dd(d, p_E))/(2 pi)^d 1/(p_E^2 + m^2) = -(i lambda)/(2 (2 pi)^d) integral dd(Omega_d) integral_0^oo dd(p_E) p_E^(d-1)/(p_E^2 + m^2), $
+$
+  #tadpole = -(i lambda)/2 integral (dd(d, p))/(2 pi)^d i/(p^2 - m^2 + i epsilon) attach(=, t: p^0 = i p_E^0) -(i lambda)/2 integral (dd(d, p_E))/(2 pi)^d 1/(p_E^2 + m^2) = -(i lambda)/(2 (2 pi)^d) integral dd(Omega_d) integral_0^oo dd(p_E) p_E^(d-1)/(p_E^2 + m^2),
+$
 #block(sticky: true)[where the area of the $d$-dimensional unit sphere is given by]
 $
   sqrt(pi)^d & = (integral_(-oo)^oo dd(x) e^(-x^2))^d = integral dd(d, x) e^(-sum_(i=1)^d x_i^2) = integral dd(Omega_d) integral_0^oo dd(x) x^(d-1) e^(-x^2), quad "subst." t = x^2 \
@@ -136,7 +154,9 @@ $
   & = -(i m^(d-2) lambda)/(2 (4 pi)^(d/2)) Gamma(1 - d/2).
 $
 To finally bring out the divergence, we expand $Gamma(1 - d/2) = Gamma(-1 + epsilon/2)$ around $epsilon = 0$
-$ Gamma(-1 + epsilon/2) = 1/(-1 + epsilon/2) Gamma(epsilon/2) = -1/(1 - epsilon/2) (2/epsilon - gamma + underbrace(O(epsilon), "vanishing as" epsilon -> 0)) = -(2/epsilon - gamma + 1 + O(epsilon)). $
+$
+  Gamma(-1 + epsilon/2) = 1/(-1 + epsilon/2) Gamma(epsilon/2) = -1/(1 - epsilon/2) (2/epsilon - gamma + underbrace(O(epsilon), "vanishing as" epsilon -> 0)) = -(2/epsilon - gamma + 1 + O(epsilon)).
+$
 Thus, resetting $d = 4$ and letting $1/epsilon$ diverge, we find
 $
   #tadpole & = (i m^2 lambda)/(16 pi^2) (1/epsilon - gamma/2 + 1/2) quad "and" \
@@ -149,7 +169,9 @@ $
 $
 Notice that at 1-loop $M^2 (p^2) = 0 thick forall p$. Non-trivial corrections to the propagator only start to appear at the 2-loop order.
 
-#task(label: "b")[the vertex, i.e. the two-particle scattering amplitude $i cal(M)(p_1 p_2 -> p_3 p_4)$.]
+#task(
+  label: "b",
+)[the vertex, i.e. the two-particle scattering amplitude $i cal(M)(p_1 p_2 -> p_3 p_4)$.]
 
 $
   i cal(M)(p_1 p_2 -> p_3 p_4) & = #fd(s: 0.85, {
@@ -184,7 +206,9 @@ $
   }) = 1/2 (-i lambda)^2 integral (dd(d, k))/(2 pi)^d i/(k^2 - m^2 + i epsilon) i/((p + k)^2 - m^2 + i epsilon) =: (-i lambda)^2 i V(p^2),
 $
 except that $p^2$ is in turn $s = p^2 = (p_1 + p_2)^2$, $t = p^2 = (p_1 - p_3)^2$, $u = p^2 = (p_1 - p_4)^2$. So we need to calculate $V(p^2)$. This computation follows the standard procedure of introducing a Feynman parameter, shifting the integration variable, Wick rotating to Euclidean space and finally performing the momentum integral.
-$ V(p^2) = i/2 integral_0^1 dd(x) integral (dd(d, k))/(2 pi)^d 1/[x((p + k)^2 - m^2 + i epsilon) + (1 - x)(k^2 - m^2 + i epsilon)]^2. $
+$
+  V(p^2) = i/2 integral_0^1 dd(x) integral (dd(d, k))/(2 pi)^d 1/[x((p + k)^2 - m^2 + i epsilon) + (1 - x)(k^2 - m^2 + i epsilon)]^2.
+$
 We can simplify the denominator and complete the square in $k$,
 $
   & x p^2 + 2 x p k + x(k^2 - m^2 + i epsilon) + k^2 - m^2 + i epsilon - x(k^2 - m^2 + i epsilon) \
@@ -202,11 +226,17 @@ $
 Here we use $Gamma(epsilon/2) = 2/epsilon - gamma + O(epsilon)$ and
 $ x^(-epsilon/2) = e^(-epsilon/2 ln(x)) = 1 - epsilon/2 ln(x) + O(epsilon^2) $
 to obtain
-$ V(p^2) = -1/(32 pi^2) integral_0^1 dd(x) (2/epsilon - gamma + ln(4 pi) - ln(m^2 - x(1 - x) p^2) + O(epsilon)). $
+$
+  V(p^2) = -1/(32 pi^2) integral_0^1 dd(x) (2/epsilon - gamma + ln(4 pi) - ln(m^2 - x(1 - x) p^2) + O(epsilon)).
+$
 At this point, we need to decide on a renormalization condition that yields a finite $i cal(M)(p_1 p_2 -> p_3 p_4)$, as $V(p^2)$ is clearly divergent when $d -> 4$, $epsilon -> 0$. We go with setting $lambda$ equal to the magnitude of the scattering amplitude at zero momentum, i.e.
-$ (#full-vertex)_"amputated" = -i lambda quad "at" p_1 = p_2 = p_3 = p_4 = 0 quad ==> quad s = 4 m^2, t = u = 0. $
+$
+  (#full-vertex)_"amputated" = -i lambda quad "at" p_1 = p_2 = p_3 = p_4 = 0 quad ==> quad s = 4 m^2, t = u = 0.
+$
 Inserting what we learned about the contributions to the scattering at 1-loop, this condition amounts to
-$ i cal(M)|_"1-loop" = -i lambda + (-i lambda)^2 (i V(s = 4 m^2) + i V(t = 0) + i V(u = 0)) - i delta_lambda attach(=, t: !) -i lambda, $
+$
+  i cal(M)|_"1-loop" = -i lambda + (-i lambda)^2 (i V(s = 4 m^2) + i V(t = 0) + i V(u = 0)) - i delta_lambda attach(=, t: !) -i lambda,
+$
 at $s = 4 m^2$, $t = u = 0$. Therefore
 $
   delta_lambda & = (-i lambda)^2 (V(4 m^2) + 2 V(0)) \
@@ -216,7 +246,7 @@ If we reinsert this expression into our divergent amplitude $i cal(M)(p_1 p_2 ->
 $
   i cal(M)(p_1 p_2 -> p_3 p_4)|_"1-loop" & = -i lambda + (-i lambda)^2 (i V(s) + i V(t) + i V(u)) - i delta_lambda \
   & = -i lambda - (i lambda^2)/(32 pi^2) integral_0^1 dd(x) (ln((m^2 - x(1 - x) s)/(m^2 - x(1 - x) 4 m^2)) \
-  & quad + ln((m^2 - x(1 - x) t)/m^2) + ln((m^2 - x(1 - x) u)/m^2)).
+    & quad + ln((m^2 - x(1 - x) t)/m^2) + ln((m^2 - x(1 - x) u)/m^2)).
 $
 
 = Problem 7.2 (Field strength renormalization in $phi^4$-theory)

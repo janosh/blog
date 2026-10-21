@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, tagged, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [Quantum Field Theory II -- Assignment 10],
@@ -14,7 +14,9 @@
 
 #task(label: "a")[Compute the one-loop $beta$-function in QED.]
 
-$ beta_e (mu) = mu partial / (partial mu) (-e delta_1 + e delta_2 + e/2 delta_3), quad "where" quad -mu^2 = 4 m^2, "i.e." quad mu prop m. $
+$
+  beta_e (mu) = mu partial / (partial mu) (-e delta_1 + e delta_2 + e/2 delta_3), quad "where" quad -mu^2 = 4 m^2, "i.e." quad mu prop m.
+$
 $
   delta_1 = -e^2 / (4 pi)^(d\/2) integral_0^1 dd(z) (1 - z) & (Gamma(2 - d/2) / ((1 - z)^2 m^2 + z M^2)^(2 - d\/2) 1/2 (2 - epsilon)^2 \
     & + Gamma(3 - d/2) / ((1 - z)^2 m^2 + z M^2)^(3 - d\/2) (2(1 - 4 z + z^2) - epsilon (1 - z)^2) m^2),
@@ -39,7 +41,7 @@ $
 Thus, putting everything together, we get
 $
   beta_e (mu) & = mu partial / (partial mu) (-e delta_1 + e delta_2 + e/2 delta_3) \
-  & = -e e^2 / (8 pi^2) + e e^2 / (8 pi^2) + e/2 e^2 / (6 pi^2) = e^3 / (12 pi^2).
+              & = -e e^2 / (8 pi^2) + e e^2 / (8 pi^2) + e/2 e^2 / (6 pi^2) = e^3 / (12 pi^2).
 $
 
 #task(label: "b")[
@@ -55,7 +57,9 @@ $
   & = -3/2 pi (1 / alpha(mu) - 1 / alpha(mu^*)),
 $
 while the right-hand side gives
-$ integral_(mu^*)^mu dif log(mu') = log(mu / mu^*) attach(=, t: !) 3/2 pi (1 / alpha(mu^*) - 1 / alpha(mu)) quad ==> quad 1 / alpha(mu) = 1 / alpha(mu^*) - 2 / (3 pi) log(mu / mu^*) $
+$
+  integral_(mu^*)^mu dif log(mu') = log(mu / mu^*) attach(=, t: !) 3/2 pi (1 / alpha(mu^*) - 1 / alpha(mu)) quad ==> quad 1 / alpha(mu) = 1 / alpha(mu^*) - 2 / (3 pi) log(mu / mu^*)
+$
 $ ==> quad alpha(mu) = alpha(mu^*) / (1 - 2 / (3 pi) alpha(mu^*) log(mu / mu^*)). $
 
 #grid(
@@ -92,9 +96,13 @@ $ ==> quad alpha(mu) = alpha(mu^*) / (1 - 2 / (3 pi) alpha(mu^*) log(mu / mu^*))
   Consider a two-point function $G_2 (p; lambda, mu)$ of a massless scalar theory and rewrite it as
   #tagged(4, $ G_2 (p; lambda, mu) = i / p^2 f(-p^2 / mu^2) $)
   with an a priori arbitrary function $f$. Show that the Callan-Symanzik equation
-  #tagged(5, $ (mu partial / (partial mu) + beta(lambda) partial / (partial lambda) + 2 gamma(lambda)) G_2 (p; lambda, mu) = 0 $)
+  #tagged(5, $
+    (mu partial / (partial mu) + beta(lambda) partial / (partial lambda) + 2 gamma(lambda)) G_2 (p; lambda, mu) = 0
+  $)
   can be cast into the form
-  #tagged(6, $ (p partial / (partial p) - beta(lambda) partial / (partial lambda) + 2 - 2 gamma(lambda)) G_2 (p; lambda, mu) = 0, $)
+  #tagged(6, $
+    (p partial / (partial p) - beta(lambda) partial / (partial lambda) + 2 - 2 gamma(lambda)) G_2 (p; lambda, mu) = 0,
+  $)
   where $p = sqrt(-p^2)$.
 ]
 
@@ -105,13 +113,19 @@ $
   & = -2 G_2 (p; lambda, mu) - (2 i) / mu^2 f'(-p^2 / mu^2).
 $
 Thus, we found the relation $mu partial / (partial mu) G_2 (p; lambda, mu) = -p partial / (partial p) G_2 (p; lambda, mu) - 2 G_2 (p; lambda, mu)$. Insertion into eq. (5) yields
-$ (p partial / (partial p) - beta(lambda) partial / (partial lambda) + 2 (1 - gamma)) G_2 (p; lambda, mu) = 0. $
+$
+  (p partial / (partial p) - beta(lambda) partial / (partial lambda) + 2 (1 - gamma)) G_2 (p; lambda, mu) = 0.
+$
 
 #task(label: "b")[
   Integrate this equation to find
-  #tagged(7, $ G_2 (p; lambda, mu) = i / p^2 cal(F)(lb(p; lambda)) exp(2 integral_(p' = mu)^p dif[log p' / mu] gamma(lb(p'; lambda))), $)
+  #tagged(7, $
+    G_2 (p; lambda, mu) = i / p^2 cal(F)(lb(p; lambda)) exp(2 integral_(p' = mu)^p dif[log p' / mu] gamma(lb(p'; lambda))),
+  $)
   where $lb(p; lambda)$ is the running coupling, which is defined such that $p partial / (partial p) lb(p; lambda) = beta(lb(p; lambda))$ with the initial condition $lb(mu; lambda) = lambda$, and $cal(F)(x)$ is some a priori unknown function. _Hint:_ Compare eq. (6) with
-  #tagged(8, $ (p dif / (dif p) + 2 - 2 gamma(lambda)) G_2 lr((p; lb(mu^2 / p; lambda^*), mu) |)_(lambda^* = lb(p; lambda)) = 0. $)
+  #tagged(8, $
+    (p dif / (dif p) + 2 - 2 gamma(lambda)) G_2 lr((p; lb(mu^2 / p; lambda^*), mu) |)_(lambda^* = lb(p; lambda)) = 0.
+  $)
   Note that $lb(mu^2 \/ p; x)$ is the inverse of $lb(p; x)$, i.e. $lb(mu^2 / p; lb(p; x)) = x$.
 ]
 
@@ -128,9 +142,13 @@ where we used the hint that $lb(mu^2 / p; lb(p; lambda)) = lambda$.
 Inserting this equality into eq. (8), we immediately reobtain eq. (6). Here, $lambda$ in $gamma(lambda)$ denotes the coupling argument of $G_2$, i.e. $lb(mu^2 \/ p; lambda^*)$, which equals $lambda$ once we set $lambda^* = lb(p; lambda)$. Thus we may integrate eq. (8) and rest assured that our result for $G_2 (p; lambda, mu)$ also fulfills eq. (6). At fixed $lambda^*$, eq. (8) is a first-order differential equation in $p$ for $g(p) := G_2 (p; lb(mu^2 \/ p; lambda^*), mu)$,
 $ p (dif g)/(dif p) = -2 (1 - gamma(lb(mu^2 \/ p; lambda^*))) g, $
 which we solve by separation of variables:
-$ ln g(p) - ln g(mu) = -2 integral_mu^p dif ln(p') + 2 integral_mu^p dif ln(p') gamma(lb(mu^2 \/ p'; lambda^*)). $
+$
+  ln g(p) - ln g(mu) = -2 integral_mu^p dif ln(p') + 2 integral_mu^p dif ln(p') gamma(lb(mu^2 \/ p'; lambda^*)).
+$
 Now we set $lambda^* = lb(p; lambda)$. Then $g(p) = G_2 (p; lambda, mu)$, while by eq. (4) $g(mu) = G_2 (mu; lb(mu; lambda^*), mu) = G_2 (mu; lambda^*, mu) = i / mu^2 f(-1; lb(p; lambda))$, where we made the coupling dependence of $f$ explicit. Since the running coupling depends on $p$ only through $log(p \/ mu)$, it composes as $lb(p_2; lb(p_1; x)) = lb(p_1 p_2 \/ mu; x)$ (the hinted inverse is the special case $p_1 p_2 = mu^2$). Hence $gamma(lb(mu^2 \/ p'; lb(p; lambda))) = gamma(lb(mu p \/ p'; lambda))$, and substituting $p'' = mu p \/ p'$, which maps $[mu, p]$ onto $[p, mu]$ with $dif ln(p') = -dif ln(p'')$, turns the last integral into $integral_mu^p dif ln(p'') gamma(lb(p''; lambda))$. Since $e^(-2 integral_mu^p dif ln(p')) = mu^2 \/ p^2$, we arrive at
-$ G_2 (p; lambda, mu) = i / p^2 f(-1; lb(p; lambda)) exp(2 integral_(p' = mu)^p dif[log p' / mu] gamma(lb(p'; lambda))), $
+$
+  G_2 (p; lambda, mu) = i / p^2 f(-1; lb(p; lambda)) exp(2 integral_(p' = mu)^p dif[log p' / mu] gamma(lb(p'; lambda))),
+$
 which is eq. (7) with $cal(F)(lb(p; lambda)) = f(-1; lb(p; lambda))$.
 
 #task(label: "c")[
@@ -142,5 +160,7 @@ which is eq. (7) with $cal(F)(lb(p; lambda)) = f(-1; lb(p; lambda))$.
 For $beta(lambda^*) = 0$, eq. (6) reads at $lambda = lambda^*$
 $ (dif G_2 (p; lambda^*, mu)) / (G_2 (p; lambda^*, mu)) = -2 (1 - gamma(lambda^*)) (dif p) / p. $
 Integrating and exponentiating, we find
-$ ln(G_2 (p; lambda^*, mu)) = -2 (1 - gamma(lambda^*)) ln(p) + c quad ==> quad G_2 (p; lambda^*, mu) = e^c p^(-2 (1 - gamma(lambda^*))) prop (1 / p^2)^(1 - gamma(lambda^*)), $
+$
+  ln(G_2 (p; lambda^*, mu)) = -2 (1 - gamma(lambda^*)) ln(p) + c quad ==> quad G_2 (p; lambda^*, mu) = e^c p^(-2 (1 - gamma(lambda^*))) prop (1 / p^2)^(1 - gamma(lambda^*)),
+$
 i.e. $G_2 (p; lambda^*, mu)$ has non-integer -- anomalous -- dimension of momentum.

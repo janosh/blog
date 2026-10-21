@@ -1,6 +1,6 @@
-#import "/notes.typ": task, eqby, pd
+#import "/notes.typ": eqby, pd, task
 #import "/statistical-physics/sheet.typ": points, sheet
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: sheet.with(1, [November 4th, 2016])
 
@@ -34,7 +34,12 @@
   line(..bottom, stroke: navy + 1pt)
   line(a, d, stroke: navy + 1pt)
   line(b, c, stroke: navy + 1pt)
-  for (pt, name, anchor) in ((a, $a$, "south"), (b, $b$, "west"), (c, $c$, "west"), (d, $d$, "east")) {
+  for (pt, name, anchor) in (
+    (a, $a$, "south"),
+    (b, $b$, "west"),
+    (c, $c$, "west"),
+    (d, $d$, "east"),
+  ) {
     circle(pt, radius: 0.04, fill: black)
     content(pt, name, anchor: anchor, padding: 3pt)
   }
@@ -69,13 +74,17 @@
   $ Delta U = W_(a b) + Q_(b c) + W_(c d) + Q_(d a) = 0. $ <eq:delta-u>
   @eq:delta-u reflects that along $a -> b -> c$, the system loses energy, which is replaced by first doing work on and then adding heat to it in $c -> d -> a$. \
   The efficiency is given by the net work _performed_ by the system (thus the minus sign) divided by the heat _added_ to it,#footnote[The sign in front of the work appears because we define $Delta U = Q + W$, i.e. work being done on the system counts positive.]
-  $ eta = -(W_(c d) + W_(a b))/Q_(d a) eqby("eq:delta-u") (Q_(b c) + Q_(d a))/Q_(d a) = 1 + Q_(b c)/Q_(d a). $ <eq:efficiency>
+  $
+    eta = -(W_(c d) + W_(a b))/Q_(d a) eqby("eq:delta-u") (Q_(b c) + Q_(d a))/Q_(d a) = 1 + Q_(b c)/Q_(d a).
+  $ <eq:efficiency>
   The isochoric heat change in an ideal gas is determined by the temperature difference,
   $ Q_(i f) = integral_(T_i)^(T_f) C_V dif T = C_V (T_f - T_i), $ <eq:isochoric>
   where $C_V = 3/2 n R$ for a monatomic ideal gas. Inserting @eq:isochoric into @eq:efficiency gives
   $ eta = 1 + (T_b - T_c)/(T_d - T_a). $
   By the second law of thermodynamics, a reversible process is isentropic, i.e. it produces no entropy. Thus
-  $ integral.cont dif S = integral.cont (delta Q)/T = C_V integral_(T_b)^(T_c) (dif T)/T + C_V integral_(T_d)^(T_a) (dif T)/T = C_V ln(T_a/T_d) + C_V ln(T_c/T_b) = C_V ln(T_a/T_d T_c/T_b) limits(=)^! 0. $
+  $
+    integral.cont dif S = integral.cont (delta Q)/T = C_V integral_(T_b)^(T_c) (dif T)/T + C_V integral_(T_d)^(T_a) (dif T)/T = C_V ln(T_a/T_d) + C_V ln(T_c/T_b) = C_V ln(T_a/T_d T_c/T_b) limits(=)^! 0.
+  $
   From the last equality, it follows that $T_a/T_d = T_b/T_c$, and so
   $ eta = 1 - T_b/T_a (1 - T_c \/ T_b)/(1 - T_d \/ T_a) = 1 - T_b/T_a. $
   In order to express this i.t.o. the compression ratio $V_min \/ V_max$, we make use of the fact that along adiabatic processes such as $a -> b$ we have $dif S = delta Q \/ T = 0$. Since $dif U = T dif S - p dif V$ and $dif U = C_V dif T$, this yields the adiabatic equation
@@ -102,11 +111,17 @@
   In the case of $mu$,
   $ A(x, y, z) = x z^2 + y z, wide B(y, z) = y z, wide C(x, z) = x z. $ <eq:coefficients>
   $Q$ is exact on a domain $D subset RR^3$ if there exists a scalar function $V(x, y, z)$ on $D$ such that $dif V = Q$, where
-  $ dif V = lr((partial V)/(partial x) |)_(y,z) dif x + lr((partial V)/(partial y) |)_(x,z) dif y + lr((partial V)/(partial z) |)_(x,y) dif z. $ <eq:dv>
+  $
+    dif V = lr((partial V)/(partial x) |)_(y,z) dif x + lr((partial V)/(partial y) |)_(x,z) dif y + lr((partial V)/(partial z) |)_(x,y) dif z.
+  $ <eq:dv>
   Comparing coefficients of @eq:one-form and @eq:dv, we see that exactness requires
-  $ A(x, y, z) = lr((partial V)/(partial x) |)_(y,z), wide B(x, y, z) = lr((partial V)/(partial y) |)_(x,z), wide C(x, y, z) = lr((partial V)/(partial z) |)_(x,y). $
+  $
+    A(x, y, z) = lr((partial V)/(partial x) |)_(y,z), wide B(x, y, z) = lr((partial V)/(partial y) |)_(x,z), wide C(x, y, z) = lr((partial V)/(partial z) |)_(x,y).
+  $
   At this point, we may recall Schwarz's theorem, which states that partial derivatives of a function commute if it is twice continuously partially differentiable. So if $V(x, y, z)$ was twice continuously differentiable, the following would have to hold,
-  $ lr((partial A)/(partial y) |)_(x,z) = lr((partial B)/(partial x) |)_(y,z), wide lr((partial A)/(partial z) |)_(x,y) = lr((partial C)/(partial x) |)_(y,z), wide lr((partial B)/(partial z) |)_(x,y) = lr((partial C)/(partial y) |)_(x,z). $ <eq:schwarz>
+  $
+    lr((partial A)/(partial y) |)_(x,z) = lr((partial B)/(partial x) |)_(y,z), wide lr((partial A)/(partial z) |)_(x,y) = lr((partial C)/(partial x) |)_(y,z), wide lr((partial B)/(partial z) |)_(x,y) = lr((partial C)/(partial y) |)_(x,z).
+  $ <eq:schwarz>
   So @eq:schwarz is necessary for $V(x, y, z)$ to exist. Conversely, on a simply connected domain such as $RR^3$, it is also sufficient (this is Poincaré's lemma, see the alternative solution below). Going back to @eq:coefficients, we see
   $ lr((partial A)/(partial y) |)_(x,z) = z != 0 = lr((partial B)/(partial x) |)_(y,z), $
   and similarly for the other coefficients. Thus $mu$ is inexact.#footnote[If $mu$ were exact, then its integral through Euclidean three-space from some initial point $bold(x)_i$ to some final point $bold(x)_f$ would be path-independent, i.e. $integral_C mu = V(bold(x)_f) - V(bold(x)_i)$ for all paths $C$ that start at $bold(x)_i$ and end at $bold(x)_f$. If $mu$ could furthermore be interpreted as the differential of some thermodynamic quantity, it would constitute a state function.]
@@ -116,7 +131,7 @@
   Calculating the exterior derivative of $mu$ yields
   $
     dif mu & = -z dif x and dif y - (2 x z + y) dif x and dif z - y dif y and dif z + z dif x and dif z, \
-           & = -z dif x and dif y - (2 x z + y - z) dif x and dif z - y dif y and dif z,
+    & = -z dif x and dif y - (2 x z + y - z) dif x and dif z - y dif y and dif z,
   $
   which is obviously unequal zero, meaning $mu$ is neither closed nor exact on a contractible domain.
 + An integrating factor is a function by which an inexact differential can be multiplied to turn it into an exact differential.#footnote[For instance, in thermodynamics $1 \/ T$ is the integrating factor that turns the inexact heat differential $delta Q$ into the exact entropy differential $dif S = delta Q \/ T$.] \

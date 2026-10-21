@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, tagged, task
-#import "@preview/cetz:0.5.2": canvas, decorations, draw
+#import "@preview/cetz:0.5.3": canvas, decorations, draw
 
 #show: notes.with(
   title: [Quantum Field Theory II -- Assignment 11],
@@ -12,13 +12,23 @@
 #let ex(body) = $chevron.l body chevron.r$
 
 // Feynman diagrams
-#let diag(body, baseline: 50%, length: 1cm) = box(baseline: baseline, inset: (y: 2pt), canvas(length: length, {
-  import draw: *
-  set-style(stroke: 0.7pt)
-  body
-}))
+#let diag(body, baseline: 50%, length: 1cm) = box(baseline: baseline, inset: (y: 2pt), canvas(
+  length: length,
+  {
+    import draw: *
+    set-style(stroke: 0.7pt)
+    body
+  },
+))
 // fermion line with an arrow at its midpoint
-#let fline(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.5, pos: 50%, anchor: "center", shorten-to: none))
+#let fline(a, b) = draw.line(a, b, mark: (
+  end: "stealth",
+  fill: black,
+  scale: 0.5,
+  pos: 50%,
+  anchor: "center",
+  shorten-to: none,
+))
 // gauge boson (wavy) line
 #let gline(a, b) = decorations.wave(draw.line(a, b), amplitude: 0.07, segment-length: 0.16)
 // momentum arrow drawn parallel to a line, offset to its left (o > 0) or right (o < 0)
@@ -32,7 +42,12 @@
   let c = (a.at(0) + 0.5 * dx + 2 * nx, a.at(1) + 0.5 * dy + 2 * ny)
   draw.content(c, text(size: 7pt, label))
 }
-#let lbl(pt, body, anchor: "center") = draw.content(pt, text(size: 7pt, body), anchor: anchor, padding: 2.5pt)
+#let lbl(pt, body, anchor: "center") = draw.content(
+  pt,
+  text(size: 7pt, body),
+  anchor: anchor,
+  padding: 2.5pt,
+)
 
 = Problem 11.1 (Critical exponents)
 
@@ -53,13 +68,17 @@ $ beta_m = (-2 + lambda^* /(16 pi^2)) g_m. $
 Plugging $beta_m (lambda^*)$ into eq. (2) gives a first order differential equation
 $ mu dif/(dif mu) g_m (lambda(mu)) = (-2 + lambda^* /(16 pi^2)) g_m, $
 which we can solve by separating the variables and integrating:
-$ integral_(mu^*)^mu (dif g_m (lambda(mu')))/(g_m (lambda(mu'))) = integral_(mu^*)^mu (dif mu')/mu' (-2 + lambda^* /(16 pi^2)) quad ==> quad ln((g_m (lambda(mu)))/(g_m (lambda^*))) = (-2 + lambda^* /(16 pi^2)) ln(mu/mu^*). $
+$
+  integral_(mu^*)^mu (dif g_m (lambda(mu')))/(g_m (lambda(mu'))) = integral_(mu^*)^mu (dif mu')/mu' (-2 + lambda^* /(16 pi^2)) quad ==> quad ln((g_m (lambda(mu)))/(g_m (lambda^*))) = (-2 + lambda^* /(16 pi^2)) ln(mu/mu^*).
+$
 We exponentiate and solve for $g_m (lambda(mu))$,
 $ g_m (lambda(mu)) = g_m (lambda^*) (mu/mu^*)^(-2 + lambda^* /(16 pi^2)), $
 from which we read off
 $ nu = 1/(2 - lambda^* /(16 pi^2)). $
 
-#block(breakable: false)[#task(label: "b")[Give the mass dimension of the coupling $lambda$ in $d$ dimensions and define the appropriate dimensionless coupling $g_lambda$. Give its renormalization group equation and its $beta$-function. Use this to determine the location of a non-trivial IR fixed point $lambda^*$ if $d < 4$. What happens to this fixed point if $d = 4$ and if $d > 4$?]]
+#block(breakable: false)[#task(
+  label: "b",
+)[Give the mass dimension of the coupling $lambda$ in $d$ dimensions and define the appropriate dimensionless coupling $g_lambda$. Give its renormalization group equation and its $beta$-function. Use this to determine the location of a non-trivial IR fixed point $lambda^*$ if $d < 4$. What happens to this fixed point if $d = 4$ and if $d > 4$?]]
 
 The $lambda phi^4$-theory Lagrangian reads
 $ cal(L) = 1/2 partial_mu phi partial^mu phi - 1/2 m^2 phi^2 - lambda/4! phi^4. $
@@ -101,16 +120,24 @@ $
 This can be evaluated as a complex contour integral by deforming the integration into the upper complex plane, where it wraps around the branch cut starting at $|arrow(p)| = +i m$. In the end, setting w.l.o.g. $t = 0$, we get for large $|arrow(x)|$
 $ ex(phi(x) phi(0)) prop e^(-m |arrow(x)|) = e^(-|arrow(x)| \/ xi), quad "if" xi = 1/m. $
 We go on to show that $xi = g_m^(-nu) (mu^*)$ by using eq. (3), i.e.
-$ g_m (lambda(mu)) = g_m (lambda^*) (mu/mu^*)^(-1/nu) quad ==> quad mu^* /mu = ((g_m (mu^*))/(g_m (lambda(mu))))^(-nu) $
+$
+  g_m (lambda(mu)) = g_m (lambda^*) (mu/mu^*)^(-1/nu) quad ==> quad mu^* /mu = ((g_m (mu^*))/(g_m (lambda(mu))))^(-nu)
+$
 to rewrite
-$ xi = mu^* /p_0 = ((g_m (mu^*))/(g_m (p_0)))^(-nu) = g_m^(-nu) (mu^*), quad "since" g_m (p_0) = 1. $
+$
+  xi = mu^* /p_0 = ((g_m (mu^*))/(g_m (p_0)))^(-nu) = g_m^(-nu) (mu^*), quad "since" g_m (p_0) = 1.
+$
 At the Wilson-Fisher fixed point of part b), $gamma_(phi^2) = g_lambda^* \/ (16 pi^2) = (4 - d)/3$, so that by part a)
 $ nu = 1/(2 - gamma_(phi^2)) = 1/(2 - (4 - d)/3) = 3/(d + 2), $
 e.g. $nu = 3/5$ in $d = 3$ dimensions.
 
-#task(label: "d")[According to Landau theory, a ferromagnet can be described by a 3-dim. Euclidean field theory of the form $cal(L) = 1/2 (nabla M)^2 + b (T - T_c) M^2 + c M^4$. Argue that near $T_c$ the correlation length $xi$ diverges.]
+#task(
+  label: "d",
+)[According to Landau theory, a ferromagnet can be described by a 3-dim. Euclidean field theory of the form $cal(L) = 1/2 (nabla M)^2 + b (T - T_c) M^2 + c M^4$. Argue that near $T_c$ the correlation length $xi$ diverges.]
 
-$ phi <--> M, quad m^2/2 <--> b (T - T_c), quad lambda/4! <--> c quad --> quad xi = 1/m prop (T - T_c)^(-1/2) attach(-->, t: T -> T_c) oo. $
+$
+  phi <--> M, quad m^2/2 <--> b (T - T_c), quad lambda/4! <--> c quad --> quad xi = 1/m prop (T - T_c)^(-1/2) attach(-->, t: T -> T_c) oo.
+$
 
 = Problem 11.2 (Fermion-anti-fermion annihilation in Yang-Mills theory at tree-level)
 
@@ -122,7 +149,9 @@ $ phi <--> M, quad m^2/2 <--> b (T - T_c), quad lambda/4! <--> c quad --> quad x
 
 #task(label: "a")[
   Use the Feynman rules as stated in the lecture to compute the sum of the first two diagrams. Show that if the second outgoing gauge boson is in polarization state $epsilon_mu (k_2) = (k_2)_mu$, this expression becomes
-  #tagged(7, $ i M^(mu nu) epsilon_mu^* (k_1) (k_2)_nu = (-i g)^2 overline(v)(p_1) (-i gamma^mu [t_r^a, t_r^b]) u(p_2) epsilon_mu^* (k_1). $)
+  #tagged(7, $
+    i M^(mu nu) epsilon_mu^* (k_1) (k_2)_nu = (-i g)^2 overline(v)(p_1) (-i gamma^mu [t_r^a, t_r^b]) u(p_2) epsilon_mu^* (k_1).
+  $)
   _Hint:_ Use that $(gamma dot p_2 - m) u(p_2) = 0 = overline(v)(p_1) (-gamma dot p_1 - m)$.
 ]
 
@@ -137,9 +166,13 @@ $ F_(mu nu)^a = partial_mu A_nu^a - partial_nu A_mu^a + g f^(a b c) A_mu^b A_nu^
 where $f^(a b c)$ are the structure constants of $G$. They are independent of the particular representation $r$ chosen for $G$. The covariant derivative, however, is defined in terms of the representation matrices $t_r^a$, $a in {1, 2, ..., dim(G)}$:
 $ D_mu = partial_mu - i g A_mu^a t_r^a. $
 To give a comprehensive list of Feynman rules for Yang-Mills theory, we first derive the propagators and then expand the Lagrangian to investigate the interaction terms. The fermion propagator is given by
-$ ex(psi_(alpha i) (x) overline(psi)_(beta j) (y)) = integral (dd(4, p))/(2 pi)^4 (i/(sl(p) - m))_(alpha beta) delta_(i j) e^(-i p (x - y)), $
+$
+  ex(psi_(alpha i) (x) overline(psi)_(beta j) (y)) = integral (dd(4, p))/(2 pi)^4 (i/(sl(p) - m))_(alpha beta) delta_(i j) e^(-i p (x - y)),
+$
 with $alpha, beta$ Dirac indices, and $i, j in {1, 2, ..., dim(r)}$ indices of the representation $r$. The propagator of the vector fields is
-$ ex(A_mu^a (x) A_nu^b (y)) = integral (dd(4, k))/(2 pi)^4 ((-i g_(mu nu))/k^2) delta^(a b) e^(-i k (x - y)), $
+$
+  ex(A_mu^a (x) A_nu^b (y)) = integral (dd(4, k))/(2 pi)^4 ((-i g_(mu nu))/k^2) delta^(a b) e^(-i k (x - y)),
+$
 where again $a, b in {1, 2, ..., dim(G)}$. To derive Feynman rules for the vertices, we look for terms beyond quadratic order in the fields:
 $
   cal(L)_"YM" & = -1/4 F_(mu nu)^a F^(a mu nu) + overline(psi) (i sl(partial) + g sl(A)^a t_r^a - m) psi \
@@ -168,42 +201,62 @@ with $4!$ possible contractions of which sets of four are equal. Assembling all 
   column-gutter: 6pt,
   row-gutter: 12pt,
   align: (right + horizon, left + horizon),
-  ..rule({
-    fline((0, 0), (1.6, 0))
-    mom((0, 0), (1.6, 0), $p$)
-    lbl((0, 0), $alpha, i$, anchor: "east")
-    lbl((1.6, 0), $beta, j$, anchor: "west")
-  }, $= (i/(sl(p) - m))_(alpha beta) delta_(i j)$),
-  ..rule({
-    fline((-0.6, -0.45), (0, 0))
-    fline((0, 0), (0.6, -0.45))
-    gline((0, 0), (0, 0.7))
-    lbl((0, 0.7), $a, mu$, anchor: "south")
-  }, $= i g gamma^mu t_r^a$),
-  ..rule({
-    gline((0, 0), (1.6, 0))
-    mom((0, 0), (1.6, 0), $k$, o: 0.22)
-    lbl((0, 0), $a, mu$, anchor: "east")
-    lbl((1.6, 0), $b, nu$, anchor: "west")
-  }, $= (-i g_(mu nu))/k^2 delta^(a b)$),
-  ..rule({
-    gline((0, 0.8), (0, 0))
-    gline((-0.75, -0.45), (0, 0))
-    gline((0.75, -0.45), (0, 0))
-    mom((0, 0.8), (0, 0), $k_1$, o: 0.2)
-    mom((-0.75, -0.45), (0, 0), $k_2$, o: 0.22)
-    mom((0.75, -0.45), (0, 0), $k_3$, o: 0.22)
-    lbl((0, 0.8), $a, mu$, anchor: "south")
-    lbl((-0.75, -0.45), $b, nu$, anchor: "east")
-    lbl((0.75, -0.45), $c, rho$, anchor: "west")
-  }, $= g f^(a b c) [g^(mu nu) (k_1 - k_2)^rho + g^(nu rho) (k_2 - k_3)^mu + g^(rho mu) (k_3 - k_1)^nu]$),
-  ..rule({
-    for (x, y, l) in ((-0.6, 0.6, $a, mu$), (0.6, 0.6, $b, nu$), (-0.6, -0.6, $c, rho$), (0.6, -0.6, $d, sigma$)) {
-      gline((x, y), (0, 0))
-      lbl((x, y), l, anchor: if x < 0 { "east" } else { "west" })
-    }
-  }, $= & -i g^2 [f^(a b e) f^(c d e) (g^(mu rho) g^(nu sigma) - g^(mu sigma) g^(nu rho)) + f^(a c e) f^(b d e) (g^(mu nu) g^(rho sigma) - g^(mu sigma) g^(nu rho)) \
-    & + f^(a d e) f^(b c e) (g^(mu nu) g^(rho sigma) - g^(mu rho) g^(nu sigma))]$),
+  ..rule(
+    {
+      fline((0, 0), (1.6, 0))
+      mom((0, 0), (1.6, 0), $p$)
+      lbl((0, 0), $alpha, i$, anchor: "east")
+      lbl((1.6, 0), $beta, j$, anchor: "west")
+    },
+    $= (i/(sl(p) - m))_(alpha beta) delta_(i j)$,
+  ),
+  ..rule(
+    {
+      fline((-0.6, -0.45), (0, 0))
+      fline((0, 0), (0.6, -0.45))
+      gline((0, 0), (0, 0.7))
+      lbl((0, 0.7), $a, mu$, anchor: "south")
+    },
+    $= i g gamma^mu t_r^a$,
+  ),
+  ..rule(
+    {
+      gline((0, 0), (1.6, 0))
+      mom((0, 0), (1.6, 0), $k$, o: 0.22)
+      lbl((0, 0), $a, mu$, anchor: "east")
+      lbl((1.6, 0), $b, nu$, anchor: "west")
+    },
+    $= (-i g_(mu nu))/k^2 delta^(a b)$,
+  ),
+  ..rule(
+    {
+      gline((0, 0.8), (0, 0))
+      gline((-0.75, -0.45), (0, 0))
+      gline((0.75, -0.45), (0, 0))
+      mom((0, 0.8), (0, 0), $k_1$, o: 0.2)
+      mom((-0.75, -0.45), (0, 0), $k_2$, o: 0.22)
+      mom((0.75, -0.45), (0, 0), $k_3$, o: 0.22)
+      lbl((0, 0.8), $a, mu$, anchor: "south")
+      lbl((-0.75, -0.45), $b, nu$, anchor: "east")
+      lbl((0.75, -0.45), $c, rho$, anchor: "west")
+    },
+    $= g f^(a b c) [g^(mu nu) (k_1 - k_2)^rho + g^(nu rho) (k_2 - k_3)^mu + g^(rho mu) (k_3 - k_1)^nu]$,
+  ),
+  ..rule(
+    {
+      for (x, y, l) in (
+        (-0.6, 0.6, $a, mu$),
+        (0.6, 0.6, $b, nu$),
+        (-0.6, -0.6, $c, rho$),
+        (0.6, -0.6, $d, sigma$),
+      ) {
+        gline((x, y), (0, 0))
+        lbl((x, y), l, anchor: if x < 0 { "east" } else { "west" })
+      }
+    },
+    $= & -i g^2 [f^(a b e) f^(c d e) (g^(mu rho) g^(nu sigma) - g^(mu sigma) g^(nu rho)) + f^(a c e) f^(b d e) (g^(mu nu) g^(rho sigma) - g^(mu sigma) g^(nu rho)) \
+      & + f^(a d e) f^(b c e) (g^(mu nu) g^(rho sigma) - g^(mu rho) g^(nu sigma))]$,
+  ),
 ))
 
 With these rules, we are finally equipped to compute some actual diagrams. The ones given in fig. 1 for fermion-anti-fermion annihilation at tree-level are
@@ -260,6 +313,7 @@ With these rules, we are finally equipped to compute some actual diagrams. The o
       lbl((-1.1, 1.1), $a, mu$, anchor: "south")
       lbl((1.1, 1.1), $b, nu$, anchor: "south")
     }),
+
     [1], [2], [3],
   ),
   caption: [Diagrams contributing to fermion-anti-fermion annihilation into two gauge bosons.],
@@ -272,7 +326,9 @@ $
   & = i M_(1,2)^(mu nu a b) epsilon_mu^(*a) (k_1) epsilon_nu^(*b) (k_2).
 $
 We now investigate $i M_(1,2)$ for the case that one of the gauge boson polarization vectors is given by $epsilon_nu^(*b) (k_2) = (k_2)_nu$:
-$ i M_(1,2) = (i g)^2 overline(v)(p_1) [gamma^mu t_r^a i/(sl(p)_2 - sl(k)_2 - m) sl(k)_2 t_r^b + sl(k)_2 t_r^b i/(sl(p)_2 - sl(k)_1 - m) gamma^mu t_r^a] u(p_2) epsilon_mu^(*a) (k_1). $
+$
+  i M_(1,2) = (i g)^2 overline(v)(p_1) [gamma^mu t_r^a i/(sl(p)_2 - sl(k)_2 - m) sl(k)_2 t_r^b + sl(k)_2 t_r^b i/(sl(p)_2 - sl(k)_1 - m) gamma^mu t_r^a] u(p_2) epsilon_mu^(*a) (k_1).
+$
 Using now, as hinted, $(sl(p)_2 - m) u(p_2) = 0 = overline(v)(p_1) (sl(p)_1 + m)$, we can write $sl(k)_2 u(p_2) = -(sl(p)_2 - sl(k)_2 - m) u(p_2)$ and, since $k_2 - p_1 = p_2 - k_1$, $overline(v)(p_1) sl(k)_2 = overline(v)(p_1) (sl(p)_2 - sl(k)_1 - m)$. This exactly cancels the denominators,
 $
   i M_(1,2) & = (i g)^2 overline(v)(p_1) [gamma^mu t_r^a (-i) t_r^b + t_r^b (i) gamma^mu t_r^a] u(p_2) epsilon_mu^(*a) (k_1) \
@@ -281,7 +337,9 @@ $
 
 #task(label: "b")[
   Use the Feynman rules to compute the third diagram and verify that again for the second outgoing gauge boson in polarization state $epsilon_mu^* (k_2) = (k_2)_mu$, the result is
-  #tagged(8, $ i M^(mu nu) epsilon_mu^* (k_1) (k_2)_nu = g^2 overline(v)(p_1) gamma^mu u(p_2) epsilon_mu^* (k_1) f^(a b c) T^c $)
+  #tagged(8, $
+    i M^(mu nu) epsilon_mu^* (k_1) (k_2)_nu = g^2 overline(v)(p_1) gamma^mu u(p_2) epsilon_mu^* (k_1) f^(a b c) T^c
+  $)
   provided we make the further assumption that the other gauge boson is transversely polarized, i.e. $epsilon_mu^* (k_1) (k_1)^mu = 0$. Show that the sum of all three diagrams cancels for the second outgoing gauge boson in polarization state $epsilon_mu^* (k_2) = (k_2)_mu$ and for $epsilon_mu^* (k_1) k_1^mu = 0$.
 ]
 
@@ -300,19 +358,25 @@ $
   & quad - g^(rho mu) k_1^2 + g^(rho mu) k_3^2 = g^(rho mu) k_3^2 - k_3^mu k_3^rho - g^(rho mu) k_1^2 + k_1^mu k_1^rho.
 $
 Further providing that the gauge boson of momentum $k_1$ is transversely polarized, i.e. $epsilon_mu^(*a) (k_1) k_1^mu = 0$, and using that as an external particle, it should be on-shell, i.e. $k_1^2 = 0$, the long bracket shrinks to just
-$ (g^(mu rho) k_3^2 - k_3^mu k_3^rho - g^(mu rho) k_1^2 + k_1^mu k_1^rho) epsilon_mu^(*a) (k_1) = (g^(mu rho) k_3^2 - k_3^mu k_3^rho) epsilon_mu^(*a) (k_1). $
+$
+  (g^(mu rho) k_3^2 - k_3^mu k_3^rho - g^(mu rho) k_1^2 + k_1^mu k_1^rho) epsilon_mu^(*a) (k_1) = (g^(mu rho) k_3^2 - k_3^mu k_3^rho) epsilon_mu^(*a) (k_1).
+$
 Reinsertion into the scattering amplitude $i M_3$ yields
 $
   i M_3 & = i g overline(v)(p_1) gamma_rho t_r^c u(p_2) (-i)/k_3^2 g f^(a b c) (g^(mu rho) k_3^2 - k_3^mu k_3^rho) epsilon_mu^(*a) (k_1) \
   & = g^2 overline(v)(p_1) gamma^mu f^(a b c) t_r^c u(p_2) epsilon_mu^(*a) (k_1),
 $
 where the second term vanishes because
-$ overline(v)(p_1) gamma_rho u(p_2) k_3^mu k_3^rho = overline(v)(p_1) underbrace(sl(k)_3, -sl(p)_1 - sl(p)_2 + m - m) u(p_2) k_3^mu = [underbrace(overline(v)(p_1) (-sl(p)_1 - m), 0) - underbrace((sl(p)_2 - m) u(p_2), 0)] k_3^mu. $
+$
+  overline(v)(p_1) gamma_rho u(p_2) k_3^mu k_3^rho = overline(v)(p_1) underbrace(sl(k)_3, -sl(p)_1 - sl(p)_2 + m - m) u(p_2) k_3^mu = [underbrace(overline(v)(p_1) (-sl(p)_1 - m), 0) - underbrace((sl(p)_2 - m) u(p_2), 0)] k_3^mu.
+$
 Our result for $i M_3$ exactly cancels the contribution from $i M_(1,2)$, meaning that, at tree level, the fermion-anti-fermion annihilation scattering amplitude into one longitudinally and one transversely polarized gauge boson is zero.
 
 #task(label: "c")[
   Now consider only the last diagram, which is absent in an abelian gauge theory. Evaluate it for the situation where $epsilon(k_1) = epsilon^+ (k_1)$ and $epsilon(k_2) = epsilon^- (k_2)$ and show that it takes the non-vanishing form
-  #tagged(9, $ -i g overline(v)(p_1) gamma_rho t_r^c u(p_2) (-i)/k_3^2 g f^(a b c) k_1^rho (|arrow(k)_1|)/(|arrow(k)_2|). $)
+  #tagged(9, $
+    -i g overline(v)(p_1) gamma_rho t_r^c u(p_2) (-i)/k_3^2 g f^(a b c) k_1^rho (|arrow(k)_1|)/(|arrow(k)_2|).
+  $)
   Here, the forward/backward light-like polarization vectors are defined as
   #tagged(10, $ epsilon^plus.minus (k) = (k^0, plus.minus arrow(k)). $)
   This demonstrates that in contrast to QED, in non-abelian Yang-Mills theory non-physical null states are produced in scattering. Why is this not a problem?
@@ -321,7 +385,9 @@ Our result for $i M_3$ exactly cancels the contribution from $i M_(1,2)$, meanin
 With the unnormalized polarization vectors of eq. (10), the result below picks up an extra factor $2 |arrow(k)_1| |arrow(k)_2|$. To arrive at eq. (9), they need to be normalized as
 $ epsilon^plus.minus (k) = 1/(sqrt(2) |arrow(k)|) (k^0, plus.minus arrow(k)). $
 Note that $epsilon^- (k_2)$ is not longitudinal, since it is not proportional to $k_2$: $k_2 dot epsilon^- (k_2) = ((k_2^0)^2 + |arrow(k)_2|^2) \/ (sqrt(2) |arrow(k)_2|) = sqrt(2) |arrow(k)_2| != 0$, so the simplification of part b) does not apply. We work in the centre-of-mass frame of the annihilating pair, $arrow(p)_1 + arrow(p)_2 = 0$, where $arrow(k)_2 = -arrow(k)_1$ and $k_1^0 = k_2^0 = |arrow(k)_1| = |arrow(k)_2|$. Both polarization vectors are then real and equal,
-$ epsilon^+ (k_1) = k_1/(sqrt(2) |arrow(k)_1|), quad epsilon^- (k_2) = 1/(sqrt(2) |arrow(k)_2|) (k_2^0, -arrow(k)_2) = k_1/(sqrt(2) |arrow(k)_1|). $
+$
+  epsilon^+ (k_1) = k_1/(sqrt(2) |arrow(k)_1|), quad epsilon^- (k_2) = 1/(sqrt(2) |arrow(k)_2|) (k_2^0, -arrow(k)_2) = k_1/(sqrt(2) |arrow(k)_1|).
+$
 Contracting the bracket of the unsimplified $i M_3$ from part b) with them, using $k_1^2 = 0$, $k_3 = -k_1 - k_2$ and $k_1 dot k_2 = k_1^0 k_2^0 - arrow(k)_1 dot arrow(k)_2 = 2 |arrow(k)_1|^2$, gives
 $
   & [g^(mu nu) (k_2 - k_1)^rho + g^(nu rho) (k_3 - k_2)^mu + g^(rho mu) (k_1 - k_3)^nu] k_(1 mu) k_(1 nu) \
@@ -329,7 +395,9 @@ $
   & = k_1^rho [(-k_1 - 2 k_2) dot k_1 + (2 k_1 + k_2) dot k_1] = -(k_1 dot k_2) k_1^rho = -2 |arrow(k)_1|^2 k_1^rho.
 $
 With the normalization $1 \/ (2 |arrow(k)_1|^2)$ of the two polarization vectors, we obtain
-$ i M_3 = i g overline(v)(p_1) gamma_rho t_r^c u(p_2) (-i)/k_3^2 g f^(a b c) (-k_1^rho) = -i g overline(v)(p_1) gamma_rho t_r^c u(p_2) (-i)/k_3^2 g f^(a b c) k_1^rho (|arrow(k)_1|)/(|arrow(k)_2|), $
+$
+  i M_3 = i g overline(v)(p_1) gamma_rho t_r^c u(p_2) (-i)/k_3^2 g f^(a b c) (-k_1^rho) = -i g overline(v)(p_1) gamma_rho t_r^c u(p_2) (-i)/k_3^2 g f^(a b c) k_1^rho (|arrow(k)_1|)/(|arrow(k)_2|),
+$
 which is eq. (9), since $|arrow(k)_1| = |arrow(k)_2|$ in the centre-of-mass frame. It does not vanish for generic spinors.
 
 This is not a problem because such unphysical polarization states decouple from physical observables: in sums over polarizations, their contributions are cancelled by those of the Faddeev-Popov ghosts at every order in perturbation theory, so only the transverse polarizations contribute.

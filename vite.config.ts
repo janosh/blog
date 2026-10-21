@@ -45,21 +45,30 @@ const docs = markdown_vite(
 
 const svelte_config = {
   extensions: [`.svelte`, `.md`],
-
   preprocess: [docs.preprocess, asset_imports()],
-
   adapter: adapter(),
   // lets the prerender crawler follow absolute og:image URLs (e.g. PNG copies of SVG covers)
   paths: { origin: homepage },
 }
 
-export default {
-  ...make_config(),
-  plugins: [sveltekit(svelte_config), docs.plugin, yaml_plugin()],
+const base_config = make_config()
 
+export default {
+  ...base_config,
+  staged: {
+    ...base_config.staged,
+    // typstyle version is pinned in dotfiles, physics notes have their own Typst root
+    '*.typ': (files: readonly string[]) => [
+      `${process.env.HOME}/dev/dotfiles/scripts/typstyle.sh -i --line-width 100 ${files.join(` `)}`,
+      ...files.map((file) => {
+        const root = file.includes(`/routes/physics/`) ? `src/routes/physics` : `.`
+        return `typst compile --format pdf --root ${root} ${file} /dev/null`
+      }),
+    ],
+  },
+  plugins: [sveltekit(svelte_config), docs.plugin, yaml_plugin()],
   server: { port: 3000 },
   preview: { port: 3000 },
-
   test: {
     include: [`tests/**/*.test.ts`],
     restoreMocks: true,

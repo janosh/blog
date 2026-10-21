@@ -29,20 +29,20 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "@sveltejs/adapter-static": "^4.0.0",
-    "@sveltejs/kit": "^3.1.0",
-    "@types/node": "^26.6.5",
-    "@wooorm/starry-night": "^3.11.0",
-    "matterviz": "^0.8.0",
-    "pagefind": "^1.5.2",
-    "pdfjs-dist": "^6.4.299",
-    "sharp": "^0.35.5",
-    "svelte": "^5.57.2",
-    "svelte-check": "^4.7.7",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@types/node": "^26.6.12",
+    "@wooorm/starry-night": "^3.12.0",
+    "matterviz": "github:janosh/matterviz#main",
+    "pagefind": "^1.6.0",
+    "pdfjs-dist": "^6.5.438",
+    "sharp": "^0.35.6",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "svelte-widgets": "github:janosh/svelte-widgets#main",
-    "temml": "^0.14.0",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.3.0",
-    "vite-plus": "1.3.0"
+    "temml": "^0.14.1",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vite-plus": "1.10.0"
   },
-  "packageManager": "pnpm@12.14.0"
+  "packageManager": "pnpm@12.29.0"
 }

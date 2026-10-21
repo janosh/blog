@@ -1,5 +1,5 @@
 #import "/notes.typ": notes
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": arc-pts, bezier-pts, curve-arrow
 
 #show: notes.with(
@@ -12,7 +12,9 @@
 #let aside(body) = text(size: 9pt, fill: luma(80), body)
 
 *Def:* A _(linear) representation_ of a group $G$ is a group homomorphism
-$ rho: G -> #box(stroke: 0.5pt, inset: 3pt, $"GL"(V) = {"invertible, linear transf. of" V}$), quad V: "vector space (repr. space)". $
+$
+  rho: G -> #box(stroke: 0.5pt, inset: 3pt, $"GL"(V) = {"invertible, linear transf. of" V}$), quad V: "vector space (repr. space)".
+$
 #aside[$"GL"(V)$ is the _general linear group_ on $V$: the group of all automorphisms of $V$, i.e. the set of all bijective linear transformations $V -> V$ (isomorphisms from an object to itself) together with functional composition as group operation. Loosely speaking, the "symmetry group of the object".]
 
 *Remark:* If #box(stroke: 0.5pt, inset: 3pt, $dim(V) = n < oo$) (the _dimension of the representation_), then by choosing a basis, one can think of a representation as a collection of invertible $n times n$ matrices $rho(g)$, $g in G$, s.t.
@@ -49,7 +51,10 @@ $ rho([a]) = mat(cos((2 pi)/n a), sin((2 pi)/n a); -sin((2 pi)/n a), cos((2 pi)/
       line(..pts, close: true)
       for (i, a) in (180deg, 300deg, 60deg).enumerate() {
         let (c, s) = (calc.cos(a), calc.sin(a))
-        line((1.2 * r * c, 1.2 * r * s), (-1.0 * r * c, -1.0 * r * s), stroke: (dash: "dashed", thickness: 0.5pt))
+        line((1.2 * r * c, 1.2 * r * s), (-1.0 * r * c, -1.0 * r * s), stroke: (
+          dash: "dashed",
+          thickness: 0.5pt,
+        ))
         content((-1.3 * r * c, -1.3 * r * s), $S_#i$)
       }
       // S_0 flip: curved double-headed arrow just right of the vertical edge
@@ -86,7 +91,9 @@ $
   e.g. $G = S_n$ \
   (i) has a trivial one-dimensional representation, $rho(g) = 1$, \
   (ii) has a non-trivial one-dim. repr.: the _sign representation_
-  $ rho(g) = (-1)^("length"(g)) quad [ "remember:" (-1)^("length"(g)): S_n -> ZZ_2 ], quad ker(rho) = A_n "(alternating group)". $
+  $
+    rho(g) = (-1)^("length"(g)) quad [ "remember:" (-1)^("length"(g)): S_n -> ZZ_2 ], quad ker(rho) = A_n "(alternating group)".
+  $
   $rho$ descends to a faithful representation of $S_n \/ A_n = ZZ_2$.
 
 - *Building representations:* Given representations#footnote[All the representations that we will consider are representations of a $"GL"$ of a vector space.]
@@ -96,10 +103,14 @@ $
   $
     rho_1 plus.o rho_2 (g) = rho_1 (g) plus.o rho_2 (g) = mat(rho_1 (g), 0; 0, rho_2 (g), augment: #(hline: 1, vline: 1)), quad V_(rho_1 plus.o rho_2) = V_1 plus.o V_2,
   $
-  $ dim(rho_1 plus.o rho_2) = dim(rho_1) + dim(rho_2), quad dim(rho) = "dim. of the representation vector space". $
+  $
+    dim(rho_1 plus.o rho_2) = dim(rho_1) + dim(rho_2), quad dim(rho) = "dim. of the representation vector space".
+  $
 
   (ii) _Tensor product_: $V_(rho_1 times.o rho_2) = V_(rho_1) times.o V_(rho_2)$,
-  $ rho_1 times.o rho_2 (g) = rho_1 (g) times.o rho_2 (g), quad dim(rho_1 times.o rho_2) = dim(rho_1) dot dim(rho_2). $
+  $
+    rho_1 times.o rho_2 (g) = rho_1 (g) times.o rho_2 (g), quad dim(rho_1 times.o rho_2) = dim(rho_1) dot dim(rho_2).
+  $
 
   (iii) _Dual representation_
   $ rho: G -> "GL"(V), quad "dual v.s." V^* := "Hom"(V, KK), $
@@ -118,7 +129,9 @@ $
   $rho|_W: G -> "GL"(W)$ is a #underline[representation] on its own.
 
   *Def:* $rho$ is called _irreducible_ if there are #underline[no] invariant subspaces except ${0}$ and $V$. Otherwise (if it's not irreducible) it is called _reducible_. In matrix form (in a particular basis) this means
-  $ rho(g) = mat(rho|_W (g), *; 0, *, augment: #(hline: 1, vline: 1)) quad ("reducible representation"). $
+  $
+    rho(g) = mat(rho|_W (g), *; 0, *, augment: #(hline: 1, vline: 1)) quad ("reducible representation").
+  $
 
 - A repr. $rho$ is called _decomposable_ if it is a direct sum $rho = rho_1 plus.o rho_2$. In matrix form (in a particular basis):
   $ rho(g) = mat(rho_1 (g), 0; 0, rho_2 (g), augment: #(hline: 1, vline: 1)). $
@@ -130,7 +143,9 @@ $
 *Examples*
 
 (i) $rho: ZZ -> "GL"(2)$,
-$ rho(n) = mat(1, n; 0, 1), quad rho(n) rho(m) = rho(n + m): quad mat(1, n; 0, 1) mat(1, m; 0, 1) = mat(1, m + n; 0, 1). $
+$
+  rho(n) = mat(1, n; 0, 1), quad rho(n) rho(m) = rho(n + m): quad mat(1, n; 0, 1) mat(1, m; 0, 1) = mat(1, m + n; 0, 1).
+$
 There is an invariant subspace (reducible): $RR^2 = "span"(e_1, e_2)$, $W = "span"(e_1)$ is invariant. But it is #underline[not decomposable], because $rho(n)$ cannot be diagonalised. $rho|_W$ is the trivial representation.
 
 (ii) $G = S_3$, $V = "span"{e_1, e_2, e_3}$, $rho(pi)(e_i) = e_(pi(i))$. In basis:
@@ -151,7 +166,9 @@ $ rho_r: ZZ_n -> "GL"(CC), quad rho_r ([a]) = e^((2 pi i r a)/n). $
 (i) Direct sum:
 $ rho_r plus.o rho_s ([a]) = mat(e^((2 pi i r a)/n), 0; 0, e^((2 pi i s a)/n)). $
 (ii) Tensor product: $CC times.o CC = CC$ $~>$ we'll get again a 1-dim representation:
-$ rho_r times.o rho_s ([a]) = rho_r ([a]) times.o rho_s ([a]) = e^((2 pi i (r + s) a)/n) = rho_(r+s) ([a]). $
+$
+  rho_r times.o rho_s ([a]) = rho_r ([a]) times.o rho_s ([a]) = e^((2 pi i (r + s) a)/n) = rho_(r+s) ([a]).
+$
 (iii) Dual representation: $CC^* = CC$,
 $ overline(rho)_r ([a]) = rho_r ([a]^(-1)) = rho_r ([-a]) = e^(-(2 pi i r a)/n) = rho_(-r) ([a]). $
 $ overline(rho)_r = rho_(-r), quad rho_r times.o rho_s = rho_(r+s). $
@@ -161,7 +178,9 @@ Special representations compatible with some structures:
 - *Unitary representation*
 
   *Def:* A _unitary representation_ $rho$ is a repr. on a Hermitian vector space $(V, chevron.l dot, dot chevron.r)$, $chevron.l a, b chevron.r = overline(chevron.l b\, a chevron.r)$, s.t.
-  $ rho: G -> cal(U)(V) = {T in "GL"(V) mid(|) chevron.l T a, T b chevron.r = chevron.l a, b chevron.r med forall a, b in V} subset "GL"(V), $
+  $
+    rho: G -> cal(U)(V) = {T in "GL"(V) mid(|) chevron.l T a, T b chevron.r = chevron.l a, b chevron.r med forall a, b in V} subset "GL"(V),
+  $
   where the condition means $(T^*)^t T = T^dagger T = "id"_V$.
 
   Unitary representations are nice:
@@ -170,7 +189,9 @@ Special representations compatible with some structures:
 
   _Proof._ Assume $rho: G -> U(V)$, $W subset V$ is an invariant subspace $=>$ $W^perp$ is an invariant subspace as well:
   $ W^perp = {v in V mid(|) chevron.l v, w chevron.r = 0 med forall w in W}. $
-  $ forall v in W^perp, w in W: quad 0 = chevron.l v, w chevron.r = chevron.l v, rho(g) w chevron.r = chevron.l rho(g^(-1)) v, w chevron.r $
+  $
+    forall v in W^perp, w in W: quad 0 = chevron.l v, w chevron.r = chevron.l v, rho(g) w chevron.r = chevron.l rho(g^(-1)) v, w chevron.r
+  $
   $=> W^perp$ is an invariant subspace as well $=> rho = rho|_W plus.o rho|_(W^perp)$. Iteratively,
   $ rho = plus.o.big_i rho_i quad (rho_i: "irreducible representations"). $
   #h(1fr) $square$ \
@@ -212,9 +233,13 @@ Special representations compatible with some structures:
   *Remark:* $"Im"(f)$ (image of $f$) and $ker(f)$ are invariant subspaces.
 
   _Proof._
-  - $ rho_2 (g) underbrace(f(v), in "Im"(f)) attach(=, b: #stack(spacing: 2pt, [def. of], [intertwiner])) underbrace(f compose rho_1 (g)(v), in "Im"(f)) quad => quad "Im"(f) "is an invariant subspace." $
+  - $
+      rho_2 (g) underbrace(f(v), in "Im"(f)) attach(=, b: #stack(spacing: 2pt, [def. of], [intertwiner])) underbrace(f compose rho_1 (g)(v), in "Im"(f)) quad => quad "Im"(f) "is an invariant subspace."
+    $
   - $f(v) = 0$, i.e. $v in ker(f)$:
-    $ underbrace(rho_2 (g) f(v), 0) = f compose rho_1 (g) v quad => quad rho_1 (g) v in ker(f) quad -> ker(f) "is an invariant subspace." $
+    $
+      underbrace(rho_2 (g) f(v), 0) = f compose rho_1 (g) v quad => quad rho_1 (g) v in ker(f) quad -> ker(f) "is an invariant subspace."
+    $
     #h(1fr) $square$
 
 #block(stroke: 0.6pt, inset: 9pt, radius: 2pt, width: 100%)[
@@ -237,7 +262,9 @@ $ => f' = (f - lambda "id") equiv 0. $
 This shows (ii). #h(1fr) $square$
 
 *Remark:* If two irreducible representations over $CC$ are equivalent as in (ii), then all the intertwiners are multiples of each other:
-$ f_1, f_2: V_1 -> V_2, quad f_2 != 0 quad => quad underbrace(f_2^(-1) f_1, lambda "id"): V_1 -> V_1 quad => quad #box(stroke: 0.5pt, inset: 3pt, $f_1 = lambda f_2$), quad lambda in CC. $
+$
+  f_1, f_2: V_1 -> V_2, quad f_2 != 0 quad => quad underbrace(f_2^(-1) f_1, lambda "id"): V_1 -> V_1 quad => quad #box(stroke: 0.5pt, inset: 3pt, $f_1 = lambda f_2$), quad lambda in CC.
+$
 Note: this works over $CC$!
 
 _Aside:_ $RR$ is not algebraically closed

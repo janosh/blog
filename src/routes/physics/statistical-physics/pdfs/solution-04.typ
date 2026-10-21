@@ -1,6 +1,6 @@
-#import "/notes.typ": task, vb, kB, unit, pd, eqby
+#import "/notes.typ": eqby, kB, pd, task, unit, vb
 #import "/statistical-physics/sheet.typ": points, sheet
-#import "@preview/cetz:0.5.2": canvas
+#import "@preview/cetz:0.5.3": canvas
 #import "@preview/cetz-plot:0.1.4": plot
 
 #show: sheet.with(4, [November 25th, 2016])
@@ -28,7 +28,9 @@
         (p0, red, $p_0 = R T \/ v$),
         (p1, blue, $p_1 = p_0 + B_1 \/ v^2$),
         (p2, orange, $p_2 = p_1 + B_2 \/ v^3$),
-      ) { plot.add(f, domain: (0.5, 5.5), samples: 200, style: (stroke: paint + 0.8pt), label: label) }
+      ) {
+        plot.add(f, domain: (0.5, 5.5), samples: 200, style: (stroke: paint + 0.8pt), label: label)
+      }
     },
   )
 })
@@ -52,7 +54,13 @@
     legend-style: (item: (spacing: 0.15)),
     {
       for (T, paint) in ((100, red), (300, rgb("#e6c200")), (1000, blue)) {
-        plot.add(P(T), domain: (0, 8000), samples: 200, style: (stroke: paint + 0.8pt), label: [#T~K])
+        plot.add(
+          P(T),
+          domain: (0, 8000),
+          samples: 200,
+          style: (stroke: paint + 0.8pt),
+          label: [#T~K],
+        )
       }
     },
   )
@@ -86,7 +94,9 @@ $ B_2 (T) = R T (b - a/(2 R T))^2 + a^2/(4 R T), $
 which is non-negative for all $a, b in RR$ and $R, T >= 0$, meaning $B_2 < 0$ is not a physical choice.
 #align(center, virial-isotherms)
 This plot shows that higher order virial corrections become negligible for large volumes $v$. This is expected since an expansion in $1 \/ v$ converges quickly for large $v$. On the other hand, at intermediate $v approx 1$, higher order corrections change the pressure dependence substantially. For small $v$, we expect the virial approximation to break down. Indeed, the maximum of the $p_2$-isotherm is situated at
-$ v^2 + (2 B_1)/(R T) v - (3 |B_2|)/(R T) limits(=)^! 0 wide => wide v_max = -B_1/(R T) + sqrt(B_1^2/(R T)^2 + 3 (|B_2|)/(R T)). $
+$
+  v^2 + (2 B_1)/(R T) v - (3 |B_2|)/(R T) limits(=)^! 0 wide => wide v_max = -B_1/(R T) + sqrt(B_1^2/(R T)^2 + 3 (|B_2|)/(R T)).
+$
 For volumes below $v_max$, the approximation $p_2$ loses validity as evidenced by the fact that it predicts a rapid drop in pressure (even reaching negative values) with decreasing volume.
 
 = Specific heat #points(2)
@@ -100,7 +110,9 @@ $ C_V = pd(U, T, V) = T pd(S, T, V). $
 The second equality follows from the first law $dif U = T dif S - p dif V$ by expanding both $dif U$ and $dif S$ as functions of $V$ and $T$ and comparing coefficients of $dif T$. Differentiating w.r.t. $V$ at constant $T$ and inserting the Maxwell relation
 $ pd(S, V, T) = pd(p, T, V) $
 that derives from $dif F = -S dif T - p dif V$, we obtain
-$ pd(C_V, V, T) = T (partial^2 S)/(partial T partial V) = T lr((partial^2 p)/(partial T^2) |)_V. $ <eq:cv-derivative>
+$
+  pd(C_V, V, T) = T (partial^2 S)/(partial T partial V) = T lr((partial^2 p)/(partial T^2) |)_V.
+$ <eq:cv-derivative>
 Van der Waals' equation states that pressure is an affine function of the temperature,
 $ p = (R T)/(v - b) - a/v^2. $ <eq:vdw>
 Thus, inserting @eq:vdw into @eq:cv-derivative, we conclude that $C_V (T)$ is independent of the volume. The same, of course, holds for $c_V$.
@@ -112,7 +124,9 @@ $ pd(c_V, v, T) = (partial^2 u)/(partial T partial v) = 0. $
 To find the adiabatic equation of a van der Waals gas of $n$ moles with volume $V = n v$, we set $delta Q = 0$ to obtain
 $ dif U = pd(U, T, V) dif T + pd(U, V, T) dif V = delta W = -p dif V. $ <eq:adiabatic>
 To compute the partial derivatives of $U$, we need van der Waals's caloric equation of state. It can be derived by integrating the first equality in @eq:adiabatic at constant $T$,
-$ integral_(V_0)^V dif U = integral_(V_0)^V pd(U, V, T) dif V eqby("eq:helmholtz") integral_(V_0)^V T^2 lr(partial/(partial T) p/T |)_V dif V eqby("eq:vdw-p-t") integral_(V_0)^V (a n^2)/V^2 dif V, $ <eq:caloric>
+$
+  integral_(V_0)^V dif U = integral_(V_0)^V pd(U, V, T) dif V eqby("eq:helmholtz") integral_(V_0)^V T^2 lr(partial/(partial T) p/T |)_V dif V eqby("eq:vdw-p-t") integral_(V_0)^V (a n^2)/V^2 dif V,
+$ <eq:caloric>
 where we used the Helmholtz equation
 $ pd(U, V, T) = T^2 lr(partial/(partial T) p/T |)_V, $ <eq:helmholtz>
 and inserted the van der Waals equation of state @eq:vdw for $n$ moles,
@@ -136,7 +150,9 @@ with $beta = e^alpha$ an integration constant, or equivalently $(v - b) T^(c_V \
 ]
 
 Since the Maxwell distribution is a Gaussian, its integral in any number of dimensions $d$ factorizes into $d$ identical one-dimensional integrals, each again a Gaussian.
-$ integral_(RR^d) w(vb(v)) dif^d v = cal(N) (integral_(-infinity)^infinity e^(-(m v^2)/(2 kB T)) dif v)^d = cal(N) ((2 pi kB T)/m)^(d/2) limits(=)^! 1. $
+$
+  integral_(RR^d) w(vb(v)) dif^d v = cal(N) (integral_(-infinity)^infinity e^(-(m v^2)/(2 kB T)) dif v)^d = cal(N) ((2 pi kB T)/m)^(d/2) limits(=)^! 1.
+$
 Thus
 $ cal(N) = (m/(2 pi kB T))^(d/2). $ <eq:norm>
 The mean velocity $macron(v)$ is the expectation value of $v$ w.r.t. the Maxwell distribution,
@@ -151,9 +167,13 @@ where we first used the substitution $x = v^2$, $dif x = 2 v dif v$ and then int
 The most probable velocity, $v_p$, is simply the one for which the Maxwell distribution $w(vb(v)) dif^3 v$ maximizes. One must be careful at this point not to jump to the conclusion $v_p = 0$ based on
 $ e^(-(m v^2)/(2 kB T)) < 1 #h(3em) forall vb(v)^2 > 0. $
 This would neglect the velocity-dependence of the measure itself. Reverting again to spherical coordinates, we can write
-$ w(vb(v)) dif^3 v = underbrace(4 pi cal(N) v^2 e^(-(m v^2)/(2 kB T)), P(v)) dif v, $ <eq:speed-dist>
+$
+  w(vb(v)) dif^3 v = underbrace(4 pi cal(N) v^2 e^(-(m v^2)/(2 kB T)), P(v)) dif v,
+$ <eq:speed-dist>
 where all $v$-dependence is now explicit. To find the magnitude of the velocity $v_p$ at which @eq:speed-dist maximizes, we set its derivative to zero,
-$ dif/(dif v) (v^2 e^(-(m v^2)/(2 kB T))) = (2 v - v^2 (m v)/(kB T)) e^(-(m v^2)/(2 kB T)) limits(=)^! 0. $ <eq:max>
+$
+  dif/(dif v) (v^2 e^(-(m v^2)/(2 kB T))) = (2 v - v^2 (m v)/(kB T)) e^(-(m v^2)/(2 kB T)) limits(=)^! 0.
+$ <eq:max>
 @eq:max is satisfied for $v = 0$, which is obviously not a maximum since $P(v = 0) = 0$, and for
 $ v_p = sqrt((2 kB T)/m). $
 Evaluating the second derivative of $v^2 e^(-(m v^2)/(2 kB T))$ at this point gives $-4/e < 0$, which identifies $v_p$ as a maximum. Plotting the Maxwell-Boltzmann distribution at different temperatures, we indeed find that the most probable velocity scales with $v_p prop sqrt(T)$.#footnote[In this plot, we set the mass $m = 1 unit("u") approx 1.66 times 10^(-27) unit("kg")$ to one atomic mass unit.]
@@ -169,23 +189,33 @@ We skip the one-dimensional case. In three dimensions, the $mu$-space volume ele
 To show that the volume of $dif^3 x dif^3 p$ is conserved under time evolution despite any warping that may take place (as long as the external force is velocity-independent), we Taylor expand
 $ (vb(x)'(t), vb(p)'(t)) equiv (vb(x)(t + delta t), vb(p)(t + delta t)) $
 around $t$ for $delta t << 1$,
-$ (vb(x)'(t), vb(p)'(t)) = (vb(x)(t), vb(p)(t)) + (dot(vb(x))(t), dot(vb(p))(t)) delta t + cal(O)(delta t^2). $
+$
+  (vb(x)'(t), vb(p)'(t)) = (vb(x)(t), vb(p)(t)) + (dot(vb(x))(t), dot(vb(p))(t)) delta t + cal(O)(delta t^2).
+$
 Defining $vb(w) = (vb(x), vb(p))$ and $vb(w)' = (vb(x)', vb(p)')$, we can write this as
 $ vb(w)'(t) = vb(w)(t) + dot(vb(w)) delta t + cal(O)(delta t^2). $
 Using component notation and differentiating w.r.t. $w_j$ gives the Jacobian of time evolution,
-$ J_(i j) = (partial w'_i)/(partial w_j) = delta_(i j) + (partial dot(w)'_i)/(partial w_j) delta t + cal(O)(delta t^2) tilde.eq exp((partial dot(w)'_i)/(partial w_j) delta t) + cal(O)(delta t^2), wide i, j in {1, ..., 6}, $
+$
+  J_(i j) = (partial w'_i)/(partial w_j) = delta_(i j) + (partial dot(w)'_i)/(partial w_j) delta t + cal(O)(delta t^2) tilde.eq exp((partial dot(w)'_i)/(partial w_j) delta t) + cal(O)(delta t^2), wide i, j in {1, ..., 6},
+$
 which allows us to write the relation between the two volume elements as
 $ dif^6 w' = det(J) dif^6 w. $
 For any matrix $M$ we have $ln det(M) = "tr" ln(M)$, hence
 $
   ln det(J) & = "tr" ln(J) = "tr"((partial dot(w)'_i)/(partial w_j)) delta t + cal(O)(delta t^2) \
-            & = sum_(i=1)^6 ((partial dot(w)'_i)/(partial w_i)) delta t + cal(O)(delta t^2) = (vb(nabla)_w dot dot(vb(w))) delta t + cal(O)(delta t^2).
+  & = sum_(i=1)^6 ((partial dot(w)'_i)/(partial w_i)) delta t + cal(O)(delta t^2) = (vb(nabla)_w dot dot(vb(w))) delta t + cal(O)(delta t^2).
 $
 Under time evolution, the volume element therefore scales with
-$ dif^3 x' dif^3 p' = exp[(vb(nabla)_w dot dot(vb(w))) delta t] dif^3 x dif^3 p + cal(O)(delta t^2). $ <eq:volume-scaling>
+$
+  dif^3 x' dif^3 p' = exp[(vb(nabla)_w dot dot(vb(w))) delta t] dif^3 x dif^3 p + cal(O)(delta t^2).
+$ <eq:volume-scaling>
 From this expression, we infer that it is the divergence of $dot(vb(w))$ alone that governs the time evolution of a volume element in phase space. Reexpanding $vb(nabla)_w dot dot(vb(w))$, we get
-$ vb(nabla)_w dot dot(vb(w)) = (partial dot(x)_i)/(partial x_i) + (partial dot(p)_j)/(partial p_j) = 1/m (partial p_i)/(partial x_i) + 1/m (partial dot(p)_j)/(partial dot(x)_j) = 0. $ <eq:divergence>
+$
+  vb(nabla)_w dot dot(vb(w)) = (partial dot(x)_i)/(partial x_i) + (partial dot(p)_j)/(partial p_j) = 1/m (partial p_i)/(partial x_i) + 1/m (partial dot(p)_j)/(partial dot(x)_j) = 0.
+$ <eq:divergence>
 The first term vanishes because $p_i$ and $x_i$ are independent variables. In the second term, $dot(p)_j$ is simply the force in $j$-direction which is assumed not to depend on velocity. Inserting @eq:divergence into @eq:volume-scaling gives
 $ dif^3 x' dif^3 p' = dif^3 x dif^3 p. $
 This result holds not only for infinitesimal time steps but the error $cal(O)(delta t^2)$ vanishes even across a finite time span $Delta t = N delta t$ with $N -> infinity$ as $delta t -> 0$ such that $Delta t$ remains constant, since
-$ lim_(N -> infinity) (1 + cal(O)(delta t^2))^N = exp[N cal(O)(delta t^2)] = exp[(Delta t)/(delta t) cal(O)(delta t^2)] limits(-->)^(delta t -> 0) 1. $
+$
+  lim_(N -> infinity) (1 + cal(O)(delta t^2))^N = exp[N cal(O)(delta t^2)] = exp[(Delta t)/(delta t) cal(O)(delta t^2)] limits(-->)^(delta t -> 0) 1.
+$

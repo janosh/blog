@@ -1,6 +1,6 @@
-#import "/notes.typ": notes, task, vb, eps, kB, ev, ket
-#import "/statistical-physics/sheet.typ": points, cS
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "/notes.typ": eps, ev, kB, ket, notes, task, vb
+#import "/statistical-physics/sheet.typ": cS, points
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": plot-axis-heads
 #import "@preview/cetz-plot:0.1.4": plot
 
@@ -28,10 +28,20 @@
     for j in range(-3, 4) { circle((i, j * 0.75), radius: 0.05, fill: black) }
   }
   content((-1.6, 1.85), text(fill: blue, $N(k)$))
-  line((2.1, -2.25), (2.9, -2.25), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.4), stroke: 0.4pt)
+  line(
+    (2.1, -2.25),
+    (2.9, -2.25),
+    mark: (start: "stealth", end: "stealth", fill: black, scale: 0.4),
+    stroke: 0.4pt,
+  )
   // the fraction's ascent reaches above its box top, so leave room under the arrow shaft
   content((2.5, -2.4), text(size: 8pt, $(2 pi)/L_x$), anchor: "north")
-  line((3.2, -1.5), (3.2, -2.25), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.4), stroke: 0.4pt)
+  line(
+    (3.2, -1.5),
+    (3.2, -2.25),
+    mark: (start: "stealth", end: "stealth", fill: black, scale: 0.4),
+    stroke: 0.4pt,
+  )
   content((3.25, -1.9), text(size: 8pt, $(2 pi)/L_y$), anchor: "west")
 })
 
@@ -53,12 +63,29 @@
     y-min: 0,
     y-max: 1.15,
     {
-      plot.add(x => 1 / (calc.exp((x - 1) * 5) + 1), domain: (0, 2.3), samples: 200, style: (stroke: red + 0.8pt), label: $kB T = mu \/ 5$)
-      plot.add(x => 1 / (calc.exp((x - 1) * 25) + 1), domain: (0, 2.3), samples: 300, style: (stroke: rgb("#ff8000") + 0.8pt), label: $kB T = mu \/ 25$)
+      plot.add(
+        x => 1 / (calc.exp((x - 1) * 5) + 1),
+        domain: (0, 2.3),
+        samples: 200,
+        style: (stroke: red + 0.8pt),
+        label: $kB T = mu \/ 5$,
+      )
+      plot.add(
+        x => 1 / (calc.exp((x - 1) * 25) + 1),
+        domain: (0, 2.3),
+        samples: 300,
+        style: (stroke: rgb("#ff8000") + 0.8pt),
+        label: $kB T = mu \/ 25$,
+      )
       plot.add(((0, 1), (1, 1), (1, 0), (2.3, 0)), style: (stroke: blue + 0.8pt), label: $T = 0$)
       plot.add-vline(0.75, 1.25, style: (stroke: (dash: "dashed", thickness: 0.5pt)))
       plot.annotate({
-        line((0.75, 1.07), (1.25, 1.07), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.25), stroke: 0.5pt)
+        line(
+          (0.75, 1.07),
+          (1.25, 1.07),
+          mark: (start: "stealth", end: "stealth", fill: black, scale: 0.25),
+          stroke: 0.5pt,
+        )
         content((1, 1.07), text(size: 8pt, $prop 1 \/ beta$), anchor: "south", padding: 2pt)
       })
     },
@@ -82,7 +109,9 @@
 
 #set enum(numbering: "a)")
 + The expected number of bosons/fermions in a state $ket(nu)$ with energy $E_nu$ is determined by Bose-Einstein/Fermi-Dirac statistics,
-  $ ev(n_nu^plus.minus) = -1/beta partial/(partial E_nu) ln(Z_g^plus.minus) = g_nu/(e^(beta (E_nu - mu)) minus.plus 1), $
+  $
+    ev(n_nu^plus.minus) = -1/beta partial/(partial E_nu) ln(Z_g^plus.minus) = g_nu/(e^(beta (E_nu - mu)) minus.plus 1),
+  $
   where $g_nu$ counts the degeneracy of $E_nu$ and $beta = 1/(kB T)$.
 + Since the particles are non-interacting, the partition function factorizes. For a single particle,
   $ Z_c^1 = sum_(i=1)^3 e^(-beta eps_i) = e^(beta eps) + 1 + e^(-beta eps). $
@@ -110,18 +139,22 @@
   Its derivative w.r.t. temperature gives
   $
     C_V = (partial ev(E))/(partial T) & = 1/Z_c sum_i E_i E_i/(kB T^2) e^(-beta E_i) - 1/Z_c (partial Z_c)/(partial T) ev(E) \
-                                      & = 1/(kB T^2) (ev(E^2) - ev(E)^2) = 1/(kB T^2) sigma_E^2.
+    & = 1/(kB T^2) (ev(E^2) - ev(E)^2) = 1/(kB T^2) sigma_E^2.
   $
   Thus in the canonical ensemble, heat capacity and energy fluctuations are directly related. \
   In the grand canonical ensemble, the expected particle number is
-  $ ev(N) = 1/Z_g sum_(N=0)^infinity N z^N Z_c = 1/Z_g 1/beta partial/(partial mu) sum_(N=0)^infinity z^N Z_c = 1/beta partial/(partial mu) ln Z_g. $
+  $
+    ev(N) = 1/Z_g sum_(N=0)^infinity N z^N Z_c = 1/Z_g 1/beta partial/(partial mu) sum_(N=0)^infinity z^N Z_c = 1/beta partial/(partial mu) ln Z_g.
+  $
   The number fluctuations can be written
   $
     1/beta^2 (partial^2)/(partial mu^2) ln Z_g = 1/beta partial/(partial mu) ev(N) & = 1/Z_g sum_(N=0)^infinity N^2 z^N Z_c - (1/Z_g sum_(N=0)^infinity N z^N Z_c)^2 \
     & = ev(N^2) - ev(N)^2 = sigma_N^2.
   $
   Thus
-  $ sigma_N^2 = -1/beta (partial^2 Omega)/(partial mu^2) = V/beta (partial^2 p)/(partial mu^2), $ <eq:number-fluctuations>
+  $
+    sigma_N^2 = -1/beta (partial^2 Omega)/(partial mu^2) = V/beta (partial^2 p)/(partial mu^2),
+  $ <eq:number-fluctuations>
   where we identified the grand potential $Omega = -1/beta ln Z_g$, inserted $Omega = -p V$ and used that the grand canonical ensemble keeps the volume fixed. The (isothermal) compressibility is defined
   $ kappa_T = -1/V (partial V)/(partial p) = V^2/N^2 (partial^2 p)/(partial mu^2), $
   i.t.o. which @eq:number-fluctuations reads
@@ -142,13 +175,17 @@
 + The partition function is the sum over all $2^N$ possible states $s = {s_1, ..., s_N} in cS_N = {plus.minus 1}^N$ weighted by their energy $H(s)$ according to Boltzmann's factor $e^(-beta H(s))$,
   $
     Z_c & = sum_(s in cS_N) e^(-beta H(s)) = sum_(s_1 in {plus.minus 1}) ... sum_(s_N in {plus.minus 1}) e^(beta J sum_(n=1)^(N-1) s_n s_(n+1)) = product_(n=1)^(N-1) sum_(s_n in {plus.minus 1}) e^(beta J s_n s_(n+1)) sum_(s_N in {plus.minus 1}) \
-        & = 2 product_(j=1)^(N-1) (e^(beta J) + e^(-beta J)) = 2 [2 cosh(beta J)]^(N-1),
+    & = 2 product_(j=1)^(N-1) (e^(beta J) + e^(-beta J)) = 2 [2 cosh(beta J)]^(N-1),
   $
   where we used that $sum_(s_n in {plus.minus 1}) e^(beta J s_n s_(n+1)) = 2 cosh(beta J)$ regardless of the sign of $s_(n+1)$.
 + The Ising chain's energy is
-  $ U = -(partial ln Z_c)/(partial beta) = -(N - 1) sinh(beta J)/cosh(beta J) J = -(N - 1) J tanh(beta J), $
+  $
+    U = -(partial ln Z_c)/(partial beta) = -(N - 1) sinh(beta J)/cosh(beta J) J = -(N - 1) J tanh(beta J),
+  $
   which results in the per-spin heat capacity
-  $ c = C/N = 1/N (partial U)/(partial T) = 1/N (partial U)/(partial beta) (partial beta)/(partial T) = ((N - 1) J)/(N kB T^2) (J - (sinh^2 (beta J))/(cosh^2 (beta J)) J) approx kB (beta^2 J^2)/(cosh^2 (beta J)), $
+  $
+    c = C/N = 1/N (partial U)/(partial T) = 1/N (partial U)/(partial beta) (partial beta)/(partial T) = ((N - 1) J)/(N kB T^2) (J - (sinh^2 (beta J))/(cosh^2 (beta J)) J) approx kB (beta^2 J^2)/(cosh^2 (beta J)),
+  $
   where we used $sinh^2 (x) = cosh^2 (x) - 1$ and $N >> 1$.
 
 = Ideal quantum gases #points(10)
@@ -175,7 +212,9 @@
     $ N(k) = (pi k^2)/(2 pi^2 \/ A) = (A k^2)/(2 pi). $ <eq:n-of-k>
     #align(center, k-space)
   + The (single-particle) density of states is
-    $ D(eps) = partial/(partial eps) N(k) = partial/(partial eps) A/(2 pi) (2 m)/planck^2 eps = (A m)/(pi planck^2), $
+    $
+      D(eps) = partial/(partial eps) N(k) = partial/(partial eps) A/(2 pi) (2 m)/planck^2 eps = (A m)/(pi planck^2),
+    $
     independent of $eps$.
   + We can calculate the system's total energy $E$ by integrating $eps$ times the density of states $D(eps)$ times the number $n(eps)$ of particles with energy $eps$ over all energies,
     $ E = integral_0^infinity eps D(eps) n(eps) dif eps, $ <eq:energy-integral>
@@ -184,18 +223,26 @@
     plotted below for different temperatures.
     #align(center, fermi-dirac)
     At $T = 0$, $n(eps)$ becomes a step function dropping from one to zero at the chemical potential $mu$. Thus the integral @eq:energy-integral simplifies to
-    $ E = integral_0^mu eps D(eps) dif eps = 1/2 (A m)/(pi planck^2) mu^2 = (N mu)/2 = (pi planck^2)/(2 A m) N^2, $ <eq:fermi-energy>
+    $
+      E = integral_0^mu eps D(eps) dif eps = 1/2 (A m)/(pi planck^2) mu^2 = (N mu)/2 = (pi planck^2)/(2 A m) N^2,
+    $ <eq:fermi-energy>
     where we inserted the Fermi energy $eps_upright(F)$ for $mu(T = 0)$ obtained from @eq:n-of-k rewritten as
-    $ N(eps) = (A m)/(pi planck^2) eps_upright(F) wide => wide eps_upright(F) = (pi planck^2 N)/(A m). $
+    $
+      N(eps) = (A m)/(pi planck^2) eps_upright(F) wide => wide eps_upright(F) = (pi planck^2 N)/(A m).
+    $
     At $T = 0$ all energy levels from $eps = 0$ up to the chemical potential $mu$ are fully occupied. Thus the second-to-last expression in @eq:fermi-energy reflects that the total energy is just the average single-particle energy $mu/2$ times the number of particles.
 + #block(sticky: true)[Ideal Bose gas] // sticky: keep the label on the same page as its first sub-item
   #set enum(numbering: "i)")
   + Since the bosons are indistinguishable, a state of the system is fully specified by the occupation numbers $(n_1, n_2, n_3)$ with $n_1 + n_2 + n_3 = N$. For $n_3 = n$ bosons in the excited state $Upsilon_3$, the remaining $N - n$ can be distributed among $Upsilon_1$ and $Upsilon_2$ in $N - n + 1$ ways. With $x = e^(-beta Delta)$, the partition function is thus
-    $ Z(T) = sum_(n=0)^N (N - n + 1) e^(-beta n Delta) = ((N + 1) - (N + 2) x + x^(N+2))/(1 - x)^2. $
+    $
+      Z(T) = sum_(n=0)^N (N - n + 1) e^(-beta n Delta) = ((N + 1) - (N + 2) x + x^(N+2))/(1 - x)^2.
+    $
     Note that the classical $1/N! (2 + e^(-beta Delta))^N$ would be wrong here, since it doesn't count multiply occupied states correctly.
   + At low temperatures $kB T << N Delta$, $x^(N+2) = e^(-(N+2) beta Delta)$ is negligible and
     $ ln Z approx ln((N + 1) - (N + 2) x) - 2 ln(1 - x). $
     Using $(partial x)/(partial beta) = -Delta x$, the internal energy is
-    $ E = -(partial ln Z)/(partial beta) = Delta x (2/(1 - x) - (N + 2)/((N + 1) - (N + 2) x)) attach(approx, t: N >> 1) (Delta x)/(1 - x) = Delta/(e^(beta Delta) - 1). $ <eq:bose-energy>
+    $
+      E = -(partial ln Z)/(partial beta) = Delta x (2/(1 - x) - (N + 2)/((N + 1) - (N + 2) x)) attach(approx, t: N >> 1) (Delta x)/(1 - x) = Delta/(e^(beta Delta) - 1).
+    $ <eq:bose-energy>
     For $T -> 0$, $E -> 0$: all bosons occupy the two zero-energy states.
   + @eq:bose-energy does not depend on $N$. The two degenerate zero-energy states act as a particle reservoir that pins the chemical potential at $mu approx 0$, so the excited state $Upsilon_3$ is occupied by $ev(n_3) = 1/(e^(beta Delta) - 1)$ bosons on average, as for a single bosonic mode, regardless of how many particles the system contains. Doubling the system therefore does not double $E$.

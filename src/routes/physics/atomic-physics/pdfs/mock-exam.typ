@@ -1,6 +1,6 @@
-#import "/notes.typ": vb, unit, ev
-#import "/atomic-physics/sheet.typ": fig, sheet, pts
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "/notes.typ": ev, unit, vb
+#import "/atomic-physics/sheet.typ": fig, pts, sheet
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": plot-axis-heads
 #import "@preview/cetz-plot:0.1.4": plot
 
@@ -32,8 +32,12 @@
       column-gutter: 1.5em,
       row-gutter: 0.5em,
       fig("mock-exam-radial-wavefunctions.png"), fig("mock-exam-radial-densities.png"),
-      text(size: 9pt)[*(a)* Radialer Anteil $R_(n l)(r)$ der elektronischen Wasserstoff-Wellenfunktion.],
-      text(size: 9pt)[*(b)* Radiale Wahrscheinlichkeitsdichte $r^2 R_(n l)^2 (r)$ des Elektrons im Wasserstoffatom.],
+      text(
+        size: 9pt,
+      )[*(a)* Radialer Anteil $R_(n l)(r)$ der elektronischen Wasserstoff-Wellenfunktion.],
+      text(
+        size: 9pt,
+      )[*(b)* Radiale Wahrscheinlichkeitsdichte $r^2 R_(n l)^2 (r)$ des Elektrons im Wasserstoffatom.],
     ),
     caption: [Abszissenbeschriftung in Å.],
   )
@@ -99,8 +103,22 @@
       line((3.35, 0), (3.35, down + 0.03), mark: (end: "stealth", fill: black), stroke: 0.6pt)
       content((3.35, up + 0.3), small[$F = 2$])
       content((3.35, down - 0.3), small[$F = 1$])
-      content((3.35, up / 2), small[$3A\/4$], fill: white, frame: "rect", stroke: none, padding: 1pt)
-      content((3.35, down / 2), small[$5A\/4$], fill: white, frame: "rect", stroke: none, padding: 1pt)
+      content(
+        (3.35, up / 2),
+        small[$3A\/4$],
+        fill: white,
+        frame: "rect",
+        stroke: none,
+        padding: 1pt,
+      )
+      content(
+        (3.35, down / 2),
+        small[$5A\/4$],
+        fill: white,
+        frame: "rect",
+        stroke: none,
+        padding: 1pt,
+      )
       content((0.8, 0.3), small[$3^2 S_(1\/2)$])
       content((4.8, 0), small[$nu = 1772 unit("MHz")$], anchor: "west")
       content((0, 2.4), small[$I = 3\/2$], anchor: "west")
@@ -117,15 +135,21 @@
 + _Wieso liegen die Triplett-Zustände gegenüber den jeweiligen Singlett-Zuständen energetisch tiefer? Zum Beispiel ist $E(2^3 S_1) < E(2^1 S_0)$._ (2 Punkte)
 
   Bei der Konstruktion der Spinwellenfunktionen
-  $ chi_(0,0)(1, 2) = 1/sqrt(2) (chi_arrow.t (1) chi_arrow.b (2) - chi_arrow.b (1) chi_arrow.t (2)) $
   $
-     lambda_(1,1)(1, 2) & = lambda_arrow.t (1) lambda_arrow.t (2) \
-     lambda_(1,0)(1, 2) & = 1/sqrt(2) (lambda_arrow.t (1) lambda_arrow.b (2) + lambda_arrow.b (1) lambda_arrow.t (2)) \
+    chi_(0,0)(1, 2) = 1/sqrt(2) (chi_arrow.t (1) chi_arrow.b (2) - chi_arrow.b (1) chi_arrow.t (2))
+  $
+  $
+    lambda_(1,1)(1, 2) & = lambda_arrow.t (1) lambda_arrow.t (2) \
+    lambda_(1,0)(1, 2) & = 1/sqrt(2) (lambda_arrow.t (1) lambda_arrow.b (2) + lambda_arrow.b (1) lambda_arrow.t (2)) \
     lambda_(1,-1)(1, 2) & = lambda_arrow.b (1) lambda_arrow.b (2)
   $
   fällt auf, dass sich das Singlett antisymmetrisch und das Triplett symmetrisch unter Vertauschung der Spinkoordinaten 1 und 2 verhält. Man fordert, dass sich die Gesamtwellenfunktion, also das Produkt aus Orts- und Spinwellenfunktion, antisymmetrisch unter Vertauschung zweier Teilchen verhält. Zur symmetrischen Spinfunktion muss somit eine antisymmetrische Ortsfunktion multipliziert werden und umgekehrt:
-  $ phi.alt_"sym" (br_1, br_2) = 1/sqrt(2) (phi.alt_a (br_1) phi.alt_b (br_2) + phi.alt_b (br_1) phi.alt_a (br_2)) $
-  $ phi.alt_"asy" (br_1, br_2) = 1/sqrt(2) (phi.alt_a (br_1) phi.alt_b (br_2) - phi.alt_b (br_1) phi.alt_a (br_2)) $
+  $
+    phi.alt_"sym" (br_1, br_2) = 1/sqrt(2) (phi.alt_a (br_1) phi.alt_b (br_2) + phi.alt_b (br_1) phi.alt_a (br_2))
+  $
+  $
+    phi.alt_"asy" (br_1, br_2) = 1/sqrt(2) (phi.alt_a (br_1) phi.alt_b (br_2) - phi.alt_b (br_1) phi.alt_a (br_2))
+  $
   Im Fall $br_1 approx br_2 = br$, dass beide Hüllenelektronen sich stark annähern, gilt für die Ortswellenfunktionen
   $
     phi.alt_"sym" (br) approx sqrt(2) phi.alt_a (br) phi.alt_b (br) quad => quad |phi.alt_"sym" (br)|^2 approx 2 |phi.alt_a (br) phi.alt_b (br)|^2
@@ -157,7 +181,11 @@
   }
   line((0, 0), (x-fan, 0), stroke: 1pt)
   content((0.6, 0.45), small[$3p_1$])
-  line((x-fan, 0), (if zeeman { x-axis } else { x-level + 3.4 }, 0), stroke: (paint: gray, dash: "dotted", thickness: 0.5pt))
+  line((x-fan, 0), (if zeeman { x-axis } else { x-level + 3.4 }, 0), stroke: (
+    paint: gray,
+    dash: "dotted",
+    thickness: 0.5pt,
+  ))
   content(if zeeman { (x-level + 2.4, 0.75) } else { (x-level + 1.6, 0.75) }, small[$V_"HFS"$])
   let x-end = if zeeman { x-axis } else { x-level + 3.4 }
   for (f, energy, _) in levels {
@@ -168,7 +196,12 @@
   }
   // energy shifts of the three F levels relative to the unsplit one
   let x-arrow = x-end - 0.35
-  let arrow(y0, y1, x: x-arrow) = line((x, y0), (x, y1), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.6), stroke: 0.5pt)
+  let arrow(y0, y1, x: x-arrow) = line(
+    (x, y0),
+    (x, y1),
+    mark: (start: "stealth", end: "stealth", fill: black, scale: 0.6),
+    stroke: 0.5pt,
+  )
   arrow(0, 2 * scale)
   arrow(0, -1 * scale)
   let anchor = if zeeman { "east" } else { "west" }
@@ -179,8 +212,18 @@
   arrow(0, -3 * scale, x: x-arrow - 1.6)
   content((x-arrow - 1.45, -2 * scale), small[$-3A planck^2$], anchor: "west")
   if zeeman {
-    line((x-axis, fan-bottom - 0.2), (x-axis, fan-top + 0.1), mark: (end: "stealth", fill: black), stroke: 0.7pt)
-    line((x-axis - 0.2, fan-bottom - 0.2), (x-axis + 4.8, fan-bottom - 0.2), mark: (end: "stealth", fill: black), stroke: 0.7pt)
+    line(
+      (x-axis, fan-bottom - 0.2),
+      (x-axis, fan-top + 0.1),
+      mark: (end: "stealth", fill: black),
+      stroke: 0.7pt,
+    )
+    line(
+      (x-axis - 0.2, fan-bottom - 0.2),
+      (x-axis + 4.8, fan-bottom - 0.2),
+      mark: (end: "stealth", fill: black),
+      stroke: 0.7pt,
+    )
     content((x-axis + 4.6, fan-bottom - 0.6), small[$B$])
     content((x-axis + 0.2, fan-top - 0.2), small[$Delta E_"Zeeman"$], anchor: "west")
     content((x-axis + 1.4, 0.4), small[$V_"mag"$])
@@ -256,7 +299,12 @@ Wir betrachten ein ideales Zwei-Niveausystem ohne spontanen Zerfall aus dem ange
             (2, rgb("#c0c080"), $Delta = 2 Omega$, (4.3, 0.3)),
           ) {
             let rabi = calc.sqrt(1 + detuning * detuning)
-            plot.add(t => calc.pow(calc.sin(rabi * t / 2), 2) / (rabi * rabi), domain: (0, 10), samples: 300, style: (stroke: color + 0.8pt))
+            plot.add(
+              t => calc.pow(calc.sin(rabi * t / 2), 2) / (rabi * rabi),
+              domain: (0, 10),
+              samples: 300,
+              style: (stroke: color + 0.8pt),
+            )
             // labels sit in the gaps between the curves
             plot.annotate(content(pos, text(size: 7pt, label)))
           }

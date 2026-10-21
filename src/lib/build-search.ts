@@ -21,7 +21,8 @@ export function typst_text(src: string): string {
   }
   // skip a balanced (...), {...} or [...] group starting at src[idx]
   const skip_group = () => {
-    const [open, close] = [src[idx], closing[src[idx]]]
+    const open = src.charAt(idx)
+    const close = closing[open]
     let depth = 0
     do {
       if (src[idx] === open) depth++
@@ -38,7 +39,7 @@ export function typst_text(src: string): string {
       if ([`import`, `include`, `let`, `set`, `show`].includes(name)) {
         // a rule runs to the end of its line, including groups that span lines
         while (idx < src.length && src[idx] !== `\n`) {
-          if (src[idx] in closing) skip_group()
+          if (src.charAt(idx) in closing) skip_group()
           else idx++
         }
       } else {
@@ -58,12 +59,12 @@ export function typst_text(src: string): string {
 }
 
 // Split a Typst note at its headings (`= Title` markup, `#heading(...)[Title]` calls or the
-// `#part[Title]` helper of atomic-physics/sheet.typ) into
-// the text before the first heading and one { title, text } per heading, in document order.
+// `#part[Title]` helper of atomic-physics/sheet.typ) into the text before the first heading
+// and one { title, text } per heading, in document order.
 export function typst_sections(src: string) {
-  const [intro, ...chunks] = src.split(/^(?==+\s|#heading\(|#part\[)/mu)
+  const [intro = ``, ...chunks] = src.split(/^(?==+\s|#heading\(|#part\[)/mu)
   const sections = chunks.map((chunk) => {
-    const [line, ...rest] = chunk.split(`\n`)
+    const [line = ``, ...rest] = chunk.split(`\n`)
     const title = /^=+\s+(?<eq>.+)$|^#(?:heading\([^)]*\)|part)\[(?<call>.+)\]/u.exec(
       line,
     )?.groups

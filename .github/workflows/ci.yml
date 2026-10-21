@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
 
       # use the project's pinned pnpm (packageManager field) via corepack
       - &install_dependencies
@@ -32,7 +32,52 @@ jobs:
         run: pnpm exec vp check
 
       - name: Svelte type check
-        run: pnpm exec svelte-kit sync && pnpm exec svelte-check --threshold error
+        run: pnpm exec svelte-kit sync && pnpm exec svelte-check --threshold warning
+
+      # nothing here benefits from uv's cache, and its post step fails on a cold one
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+
+      # typos has no CLI flag for allowed words, so they go in a throwaway config
+      - name: Check spelling
+        run: |
+          cat > "$RUNNER_TEMP/typos.toml" <<'EOF'
+          [default.extend-words]
+          # bra-ket notation, string theory and differential geometry
+          ket = "ket"
+          braket = "braket"
+          brane = "brane"
+          oint = "oint"
+          hom = "hom"
+          yau = "yau"
+          thm = "thm"
+          # Neumann (N) and Dirichlet (D) boundary conditions
+          nd = "nd"
+          # bold-vector shorthands (ba = bold a), subscripts like V_"ot" and abbreviations in cheat sheets
+          ba = "ba"
+          ot = "ot"
+          clos = "clos"
+          respons = "respons"
+          ths = "ths"
+          reparametrization = "reparametrization"
+          # variable names
+          iy = "iy"
+          anc = "anc"
+          ein = "ein"
+          gam = "gam"
+          # atomate (a materials workflow library), author names, the J. Comput. journal abbreviation
+          atomate = "atomate"
+          Falke = "Falke"
+          Leary = "Leary"
+          Comput = "Comput"
+          Tung = "Tung"
+          EOF
+          # skip SVGs, German coursework and third-party build config
+          uvx typos@1.53.0 --config "$RUNNER_TEMP/typos.toml" \
+            --exclude '*.svg' \
+            --exclude src/routes/physics/atomic-physics/ \
+            --exclude src/routes/posts/compiling-vasp-m1-mac/makefile.include
 
       - name: Unit tests
         run: pnpm exec vp test run
@@ -50,7 +95,7 @@ jobs:
           # roughly 200 live third-party links get hit per run, so one slow host used to fail the
           # whole merge. lychee defaults to 128 requests in flight, 20s timeout and 3 retries 1s
           # apart, which is enough load to time out small academic servers we do not control.
-          args: --exclude '%7B' --exclude '^file://' --exclude-path '(^|/)tests/' --exclude 'aspell\.net|physik\.uni-hamburg\.de|theorie\.physnet\.uni-hamburg\.de|qu\.uni-hamburg\.de|ita\.uni-heidelberg\.de|github\.com/janosh/thesis|camphysoc\.co\.uk|doi\.org/10\.17863|repository\.cam\.ac\.uk' --root-dir . --accept 100..=103,200..=299,403,429,502,503,999 --max-concurrency 16 --timeout 30 --max-retries 5 --retry-wait-time 2 -- ./**/*.{md,svelte,ts,yml,yaml}
+          args: --exclude '%7B' --exclude '^file://' --exclude-path '(^|/)tests/' --exclude 'aspell\.net|physik\.ruhr-uni-bochum\.de|h-its\.org|physik\.uni-hamburg\.de|theorie\.physnet\.uni-hamburg\.de|qu\.uni-hamburg\.de|ita\.uni-heidelberg\.de|github\.com/janosh/thesis|camphysoc\.co\.uk|doi\.org/10\.17863|repository\.cam\.ac\.uk' --root-dir . --accept 100..=103,200..=299,403,429,502,503,999 --max-concurrency 16 --timeout 30 --max-retries 5 --retry-wait-time 2 -- ./**/*.{md,svelte,ts,yml,yaml}
 
   build:
     runs-on: ubuntu-latest
@@ -59,9 +104,17 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
 
       - *install_dependencies
+
+      # Typst for the CV PDF typeset from src/routes/cv/cv.typ
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: 0.15.1
+
+      # cv.typ sets Inter, which Typst doesn't bundle
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-inter
 
       - run: pnpm run build
 

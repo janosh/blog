@@ -1,6 +1,6 @@
-#import "/notes.typ": dd, task, vb, unit, bra, ket, braket
-#import "/atomic-physics/sheet.typ": sheet, pts, up, dn
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "/notes.typ": bra, braket, dd, ket, task, unit, vb
+#import "/atomic-physics/sheet.typ": dn, pts, sheet, up
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: sheet.with([Übungsblatt 2], [29.~April 2014])
 
@@ -23,7 +23,7 @@
 + #task[
     Nehmen sie an, dass sich Eigenwerte und -funktionen entwickeln lassen als#footnote[Die Indizes $0, 1, 2, ...$ in Gleichung @eq:expansion signalisieren die Ordnung der Entwicklung und nicht etwa die Zugehörigkeit zu einem bestimmten Operator. Im Falle von $E_(0,n)$ und $ket(n_0)$ handelt es sich dennoch um Eigenfunktionen zu $H0$.]
     $
-      E_n & = E_(0,n) + lambda E_(1,n) + lambda^2 E_(2,n) + ... \
+         E_n & = E_(0,n) + lambda E_(1,n) + lambda^2 E_(2,n) + ... \
       ket(n) & = ket(n_0) + lambda ket(n_1) + lambda^2 ket(n_2) + ...
     $ <eq:expansion>
     Setzen sie die Entwicklungen von $Hh$, $E_n$ und $ket(n)$ in die stationäre Schrödingergleichung ein und führen sie einen Koeffizientenvergleich zu den Potenzen $lambda^0$, $lambda^1$ und $lambda^2$ durch.
@@ -32,8 +32,8 @@
   Unter Vernachlässigung von Termen der Ordnung 3 und höher in $lambda$ ergibt @eq:expansion eingesetzt in die Schrödinger-Gleichung des gestörten Operators $Hh ket(n) = E_n ket(n)$ auf der linken Seite
   $
     Hh ket(n) & = (H0 + lambda H1)(ket(n_0) + lambda ket(n_1) + lambda^2 ket(n_2)) \
-              & = H0 ket(n_0) + lambda H1 ket(n_0) + lambda H0 ket(n_1) + lambda^2 H1 ket(n_1) + lambda^2 H0 ket(n_2) + lambda^3 H1 ket(n_2) \
-              & approx H0 ket(n_0) + lambda (H0 ket(n_1) + H1 ket(n_0)) + lambda^2 (H0 ket(n_2) + H1 ket(n_1)).
+    & = H0 ket(n_0) + lambda H1 ket(n_0) + lambda H0 ket(n_1) + lambda^2 H1 ket(n_1) + lambda^2 H0 ket(n_2) + lambda^3 H1 ket(n_2) \
+    & approx H0 ket(n_0) + lambda (H0 ket(n_1) + H1 ket(n_0)) + lambda^2 (H0 ket(n_2) + H1 ket(n_1)).
   $ <eq:lhs>
   Ausmultiplizieren der Energie- und Zustandsentwicklung liefert
   $
@@ -50,7 +50,9 @@
 + #task[Wählen sie die Normierung $braket(n_0, n) = 1$, sodass $braket(n_0, n_1) = braket(n_0, n_2) = dots.c = 0$ gilt. Berechnen sie die Energiekorrektur 1. Ordnung $E_(1,n)$ durch Multiplikation der Koeffizientengleichung zu $lambda$ mit $bra(n_0)$.]
 
   Gleichung @eq:order1 multipliziert mit $bra(n_0)$ ergibt:
-  $ braket(n_0, H0, n_1) + braket(n_0, H1, n_0) = braket(n_0, E_(0,n), n_1) + braket(n_0, E_(1,n), n_0) $ <eq:proj1>
+  $
+    braket(n_0, H0, n_1) + braket(n_0, H1, n_0) = braket(n_0, E_(0,n), n_1) + braket(n_0, E_(1,n), n_0)
+  $ <eq:proj1>
   Die Energieentwicklungskoeffizienten können aus dem Skalarprodukt gezogen werden. Aufgrund der in der Aufgabenstellung bestimmten Orthogonalität des ungestörten Zustands zu allen Störungen verschwindet der erste Summand der rechten Seite von Gleichung @eq:proj1. Wegen der Selbstadjungiertheit von $H0$ gilt außerdem $braket(n_0, H0, n_1) = E_(0,n) braket(n_0, n_1) = 0$, sodass auch der erste Summand der linken Seite verschwindet und
   $ E_(1,n) = braket(n_0, H1, n_0) $
 
@@ -109,7 +111,7 @@
 
   Insgesamt hat daher die radiale Komponente $R_(n,l) (r')$ genau $(n + l) - (2 l + 1) = n - l - 1$ Knoten auf der positiven Halbachse $(0, infinity)$. Zählt man den Ursprung dazu, so haben wir die Fallunterscheidung:
   $
-    "s-Orbitale:" & quad n - 1 "Knoten" \
+            "s-Orbitale:" & quad n - 1 "Knoten" \
     "restliche Orbitale:" & quad n - l "Knoten"
   $
 
@@ -136,7 +138,9 @@
 + #task[Bestimmen sie die Eigenwerte $(Et_1, Et_2, Et_3)^T$ des gesamten Hamilton-Operators $Hh = H0 + hat(V)$ durch Diagonalisierung der Matrix. (Hinweis: Schrödingergleichung in Matrixform schreiben.) (3 Punkte)]
 
   Die Schrödinger-Gleichung in Matrixform lautet
-  $ Hh vb(Psi) = (H0 + hat(V)) vb(Psi) = mat(E_1, 0, V_(2 p); 0, E_2, 0; V_(1 s), 0, E_3) mat(Psi_(1 s); Psi_(2 s); Psi_(2 p)). $
+  $
+    Hh vb(Psi) = (H0 + hat(V)) vb(Psi) = mat(E_1, 0, V_(2 p); 0, E_2, 0; V_(1 s), 0, E_3) mat(Psi_(1 s); Psi_(2 s); Psi_(2 p)).
+  $
   In diagonalisierter Form hat $Hh$ folgende Gestalt
   $ Hh_"dia" = hat(S)^(-1) Hh hat(S) = mat(E_-, 0, 0; 0, E_2, 0; 0, 0, E_+), $ <eq:diag>
   mit $E_plus.minus = 1/2 (E_1 + E_3 plus.minus sqrt((E_1 - E_3)^2 + 4 V_(1 s) V_(2 p)))$ und der $3 times 3$-Matrix $hat(S)$, deren Spalten aus den Eigenvektoren des Gesamthamilton-Operators $Hh$ bestehen, d.h.
@@ -178,7 +182,11 @@
       content((1.5 * w, h - 0.8), $Hh$)
       // unperturbed levels on the left, coupled ones on the right
       // 2s and 2p are degenerate without fine structure (E_2 = E_3); only 2p couples to 1s
-      for (y-left, y-right, label, label-right) in ((3.2, 3.8, none, $Et_3$), (3.2, 3.2, $E_2 = E_3$, $Et_2$), (0.6, 0.3, $E_1$, $Et_1$)) {
+      for (y-left, y-right, label, label-right) in (
+        (3.2, 3.8, none, $Et_3$),
+        (3.2, 3.2, $E_2 = E_3$, $Et_2$),
+        (0.6, 0.3, $E_1$, $Et_1$),
+      ) {
         line((0, y-left), (w, y-left), (w + 0.3, y-right), (2 * w, y-right), stroke: 0.9pt)
         if label != none { content((-0.1, y-left), label, anchor: "east") }
         content((2 * w + 0.1, y-right), label-right, anchor: "west")
@@ -190,7 +198,9 @@
 + #task[Vergleichen sie das Ergebnis mit der Störungsrechnung zweiter Ordnung aus der Präsenzübung. (3 Punkte)]
 
   Ein direkter Vergleich der Ausdrücke zeigt Ähnlichkeiten in den Störtermen auf:
-  $ Et_1 approx E_1 + (|V|^2)/(E_1 - E_3) #h(3em) Et_3 approx E_3 - (|V|^2)/(E_1 - E_3). $ <eq:compare>
+  $
+    Et_1 approx E_1 + (|V|^2)/(E_1 - E_3) #h(3em) Et_3 approx E_3 - (|V|^2)/(E_1 - E_3).
+  $ <eq:compare>
   $ E_(2,n) = sum_(m != n) (|braket(m_0, H1, n_0)|^2)/(E_(0,n) - E_(0,m)) $ <eq:second-order>
   Der Störoperator $H1$ verursacht nun eine Kopplung und kann mit $hat(V)$ identifiziert werden. Es fällt auf, dass die Energiekorrektur in allen Fällen durch das Betragsquadrat des Matrixelements dieses Operators zwischen den beiden Zuständen gegeben ist, geteilt durch die Differenz der Energien der beiden zu koppelnden ungestörten Zustände.
 
@@ -202,7 +212,9 @@
 
 #task[
   Die Dirac-Gleichung für ein freies Teilchen lautet
-  $ i planck partial/(partial t) Psi(vb(r), t) = mat(m_0 c^2 one, -i c vb(sigma) nabla; -i c vb(sigma) nabla, -m_0 c^2 one) Psi(vb(r), t) $ <eq:dirac>
+  $
+    i planck partial/(partial t) Psi(vb(r), t) = mat(m_0 c^2 one, -i c vb(sigma) nabla; -i c vb(sigma) nabla, -m_0 c^2 one) Psi(vb(r), t)
+  $ <eq:dirac>
   und dient zur relativistischen Beschreibung von Spin-1/2-Teilchen. Die Wellenfunktion $Psi$ ist ein vierkomponentiger Vektor, $one$ ist die $2 times 2$-Einheitsmatrix und $sigma_i, i in {1, 2, 3}$ sind die Pauli-Matrizen.
 ]
 
@@ -212,7 +224,9 @@
   Die linke Seite der Dirac-Gleichung angewandt auf den zeitabhängigen Anteil der Wellenfunktion liefert die Energie $E$ des freien Teilchens
   $ i planck partial/(partial t) e^(-i E/planck t) = E thin e^(-i E/planck t) $ <eq:time>
   Auf der rechten Seite stehen keinerlei Operatoren, die auf die Zeitabhängigkeit $e^(-i E/planck t) != 0 quad forall t$ der Wellenfunktion wirken, sodass nach @eq:time durch diesen Faktor geteilt werden kann. Es folgt
-  $ E Psi_+ (vb(r)) = mat(m_0 c^2 one, -i c vb(sigma) nabla; -i c vb(sigma) nabla, -m_0 c^2 one) Psi_+ (vb(r)) $
+  $
+    E Psi_+ (vb(r)) = mat(m_0 c^2 one, -i c vb(sigma) nabla; -i c vb(sigma) nabla, -m_0 c^2 one) Psi_+ (vb(r))
+  $
   Die Zeitabhängigkeit der Dirac-Gleichung des freien Teilchens konnte also einfach durch einen Separationsansatz gelöst werden.
 
 + #task[Lösen sie die Dirac-Gleichung für positive Energien mit Hilfe des Ansatzes
@@ -220,10 +234,16 @@
     wobei $N$ eine Normierungskonstante ist und $phi.alt$, $chi$ konstante Zweiervektoren sind. Bestimmen sie die Eigenwerte $E_p$ der Dirac-Gleichung. Benutzen sie die Relation $(vb(sigma) vb(p))^2 = vb(p)^2$. (4 Punkte)]
 
   Einsetzen von @eq:ansatz in die Dirac-Gleichung @eq:dirac ergibt
-  $ E N e^(i (vb(p) vb(r) - E/planck t)) vec(phi.alt, chi) = N e^(i (vb(p) vb(r) - E/planck t)) mat(m_0 c^2 one, c vb(sigma) vb(p); c vb(sigma) vb(p), -m_0 c^2 one) vec(phi.alt, chi) $
+  $
+    E N e^(i (vb(p) vb(r) - E/planck t)) vec(phi.alt, chi) = N e^(i (vb(p) vb(r) - E/planck t)) mat(m_0 c^2 one, c vb(sigma) vb(p); c vb(sigma) vb(p), -m_0 c^2 one) vec(phi.alt, chi)
+  $
   Dies ist ein System aus vier gekoppelten Gleichungen. Zur Vereinfachung können die Normierungskonstante und die komplexe Exponentialfunktion direkt gekürzt werden.
-  $ E phi.alt = m_0 c^2 one phi.alt + c vb(sigma) vb(p) chi = m_0 c^2 phi.alt + c vb(sigma) vb(p) chi $ <eq:upper>
-  $ E chi = c vb(sigma) vb(p) phi.alt - m_0 c^2 one chi = c vb(sigma) vb(p) phi.alt - m_0 c^2 chi $ <eq:lower>
+  $
+    E phi.alt = m_0 c^2 one phi.alt + c vb(sigma) vb(p) chi = m_0 c^2 phi.alt + c vb(sigma) vb(p) chi
+  $ <eq:upper>
+  $
+    E chi = c vb(sigma) vb(p) phi.alt - m_0 c^2 one chi = c vb(sigma) vb(p) phi.alt - m_0 c^2 chi
+  $ <eq:lower>
   Gleichung @eq:lower aufgelöst nach $chi$ liefert den Ausdruck
   $ chi = (c vb(sigma) vb(p))/(E + m_0 c^2) phi.alt $
   Dies setzt man zurück in Gleichung @eq:upper ein und erhält die relativistisch invariante Energie-Impuls-Relation
@@ -250,4 +270,6 @@
 + #task[Berechnen sie das Verhältnis zwischen großen und kleinen Komponenten aus c) für den nicht-relativistischen Grenzfall $c p << m_0 c^2$. (1 Punkt)]
 
   Das Verhältnis $|chi| \/ |phi.alt|$ beträgt in beiden Fällen ($phi.alt_up$ und $phi.alt_dn$)
-  $ (|chi|)/(|phi.alt|) = (c p)/(E + m_0 c^2) = (c p)/(sqrt(m_0^2 c^4 + c^2 p^2) + m_0 c^2) approx p/(2 m_0 c) $
+  $
+    (|chi|)/(|phi.alt|) = (c p)/(E + m_0 c^2) = (c p)/(sqrt(m_0^2 c^4 + c^2 p^2) + m_0 c^2) approx p/(2 m_0 c)
+  $

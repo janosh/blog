@@ -1,5 +1,5 @@
 #import "/notes.typ": notes, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [Group Theory -- Problem Sheet 3],
@@ -32,7 +32,9 @@
 The hook length of a box in a Young tableau is the number of boxes beneath or to the right of the box in the diagram, counting the box itself.
 
 Let $rho^lambda$ be the irreducible repr. of $S_n$ associated with the partition $lambda$, then the hook rule states the dimension of $rho^lambda$ to be $n!$ over the hook lengths in the Young diagram of shape $lambda$, i.e. in this instance
-$ dim(rho^lambda) = (n!) / (n dot (n - k - 1)! dot k!) = binom(n - 1, k), quad "Young diagram:" #h(0.5em) #hook-diagram $
+$
+  dim(rho^lambda) = (n!) / (n dot (n - k - 1)! dot k!) = binom(n - 1, k), quad "Young diagram:" #h(0.5em) #hook-diagram
+$
 since the corner box has hook length $n$, the remaining boxes of the first row have hook lengths $n - k - 1, ..., 1$ and the remaining boxes of the first column $k, ..., 1$.
 
 #task(label: "b")[Construct the character table of $S_4$ by using the Frobenius formula.]
@@ -40,7 +42,9 @@ since the corner box has hook length $n$, the remaining boxes of the first row h
 According to the Frobenius formula, the characters of the irreducible repr. of $S_n$ associated with the partition $lambda = (lambda_1, ..., lambda_k)$ of $n$ are given by
 $ chi_lambda (C_i) = [Delta(x) product_(j=1)^n P_j (x)^(i_j)]_((l_1, ..., l_k)), $
 where $P_j$ is the power sum $P_j (x) = x_1^j + dots.c + x_k^j$, $k$ being the number of rows in the Young tableau of $lambda$, and $Delta(x)$ is the discriminant
-$ Delta(x) = product_(1 <= i < j <= k) (x_i - x_j) = det mat(1, x_k, dots.c, x_k^(k-1); dots.v, dots.v, dots.down, dots.v; 1, x_1, dots.c, x_1^(k-1)) $
+$
+  Delta(x) = product_(1 <= i < j <= k) (x_i - x_j) = det mat(1, x_k, dots.c, x_k^(k-1); dots.v, dots.v, dots.down, dots.v; 1, x_1, dots.c, x_1^(k-1))
+$
 of the set of $k$ independent variables ${x_1, ..., x_k}$. Furthermore, $i = (i_1, ..., i_n)$ is an $n$-tuple of non-negative integers s.t. $sum_r r i_r = n$ so that $C_i$ may denote the conjugacy class consisting of elements with cycle type $(i_1, ..., i_n)$, and $[f(x)]_((l_1, ..., l_k))$ is the coefficient of $x_1^(l_1) dots.c x_k^(l_k)$ in the power series $f(x) = f(x_1, ..., x_k)$, where $l = (l_1, ..., l_k)$ with $l_j = lambda_j + k - j$ is a strictly decreasing $k$-tuple of non-negative integers.
 
 Applying the Frobenius formula yields the following character table:
@@ -52,7 +56,13 @@ Applying the Frobenius formula yields the following character table:
     bottom: if y == 0 { 0.6pt },
   ),
   inset: (x: 8pt, y: 5pt),
-  $S_4$, $C_1 = [(1)]$, $C_2 = [(1 2)]$, $C_3 = [(1 2 3)]$, $C_4 = [(1 2 3 4)]$, $C_5 = [(1 2)(3 4)]$,
+  $S_4$,
+  $C_1 = [(1)]$,
+  $C_2 = [(1 2)]$,
+  $C_3 = [(1 2 3)]$,
+  $C_4 = [(1 2 3 4)]$,
+  $C_5 = [(1 2)(3 4)]$,
+
   $chi_"triv"$, $1$, $1$, $1$, $1$, $1$,
   $chi_"sgn"$, $1$, $-1$, $1$, $-1$, $1$,
   $chi$, $3$, $1$, $0$, $-1$, $-1$,
@@ -71,7 +81,9 @@ which fulfills all the requirements of a Lie algebra homomorphism, i.e. it is a 
 #task(label: "a")[What is a Lie group?]
 
 A Lie group is a group $G$ which is also a differentiable (also called smooth) manifold s.t. the group operations are compatible with the smooth structure, i.e. s.t.
-$ cases(reverse: #true, m\: G times G -> G & "(multiplication)", (dot)^(-1)\: G -> G & "(inversion)") quad "are smooth maps." $
+$
+  cases(reverse: #true, m\: G times G -> G & "(multiplication)", (dot)^(-1)\: G -> G & "(inversion)") quad "are smooth maps."
+$
 
 #task(label: "b")[What is a Lie algebra?]
 
@@ -83,7 +95,9 @@ A vector field $X_v$ on a Lie group $G$ is left-invariant if
 $ (dif L_g)(X_v (h)) = X_v (L_g (h)) = X_v (g h) quad forall g, h in G, $
 where $dif L_g$ is the derivative of the smooth map $L_g$, and $L_g$ denotes the group action of the Lie group $G$ defined by left multiplication, i.e. $L_g: G -> G$, $L_g (h) = g h$ $forall g, h in G$ ($L_e = "id"_G$).
 
-#task(label: "d")[How does one obtain the structure of a Lie algebra on the tangent space of a Lie group at the identity?]
+#task(
+  label: "d",
+)[How does one obtain the structure of a Lie algebra on the tangent space of a Lie group at the identity?]
 
 By finding the vector space of all left-invariant vector fields.
 
@@ -91,7 +105,9 @@ Reasoning: Since the vector space of all left-invariant vector fields is isomorp
 $ [v, w] = X_([v, w]) = [X_v, X_w] quad forall v, w in T_e G, $
 this yields the desired information.
 
-#task(label: "e")[Show that the Lie bracket on the tangent space of the identity of matrix groups satisfies the Jacobi identity.]
+#task(
+  label: "e",
+)[Show that the Lie bracket on the tangent space of the identity of matrix groups satisfies the Jacobi identity.]
 
 Every matrix (Lie) group is a subgroup of the general linear group $"GL"(n, KK)$,
 $ "GL"(n, KK) = {A in "Mat"(n, n, KK) | det(A) != 0}, $
@@ -103,8 +119,8 @@ i.e. the group of all invertible $n times n$ matrices over $KK$. Since the (stan
 #let c5(x) = text(fill: rgb("#7b3fa0"), x)
 $
   [A, [B, C]] + [B, [C, A]] + [C, [A, B]] & = A B C - c1(B C A) - c2(A C B) + c3(C B A) \
-  & quad + c1(B C A) - c4(C A B) - c5(B A C) + c2(A C B) \
-  & quad + c4(C A B) - A B C - c3(C B A) + c5(B A C) = 0,
+                                          & quad + c1(B C A) - c4(C A B) - c5(B A C) + c2(A C B) \
+                                          & quad + c4(C A B) - A B C - c3(C B A) + c5(B A C) = 0,
 $
 which holds for all $A, B, C in "Mat"(n, n, KK)$ and therefore for all possible elements of matrix groups.
 
@@ -117,9 +133,13 @@ which holds for all $A, B, C in "Mat"(n, n, KK)$ and therefore for all possible 
 ]
 
 We write an element $A in "SU"(2)$ as $A = mat(a, c; b, d)$ with $a, b, c, d in CC$. Then
-$ A^dagger A = mat(overline(a), overline(b); overline(c), overline(d)) mat(a, c; b, d) = mat(|a|^2 + |b|^2, overline(a) c + overline(b) d; a overline(c) + b overline(d), |c|^2 + |d|^2) = mat(1, 0; 0, 1). $
+$
+  A^dagger A = mat(overline(a), overline(b); overline(c), overline(d)) mat(a, c; b, d) = mat(|a|^2 + |b|^2, overline(a) c + overline(b) d; a overline(c) + b overline(d), |c|^2 + |d|^2) = mat(1, 0; 0, 1).
+$
 The above property of $A$ as an element of $"SU"(2)$ yields the following three constraints on $a, b, c, d in CC$:
-$ "i)" |a|^2 + |b|^2 = 1, quad "ii)" |c|^2 + |d|^2 = 1, quad "iii)" a overline(c) + b overline(d) = 0. $
+$
+  "i)" |a|^2 + |b|^2 = 1, quad "ii)" |c|^2 + |d|^2 = 1, quad "iii)" a overline(c) + b overline(d) = 0.
+$
 The condition $det(A) = 1$ further supplies
 $ "iv)" a d - b c = 1. $
 For $b != 0$ we also have $c != 0$ (if $c = 0$, ii) gives $|d| = 1$ and iii) then $b = 0$), so from iii), $a = -(b overline(d)) / overline(c)$ follows. Inserting into i), we obtain
@@ -130,35 +150,51 @@ $ |a|^2 + underbrace(|b|^2 - |c|^2, 0) - |d|^2 = |a|^2 - |d|^2 = 0. $
 _Remark:_ We assumed above that $b != 0$. If $b = 0$, it becomes very simple. By iv), we know $a d = 1$ and by iii), $a overline(c) = 0$. The latter implies $c = 0$, since $a != 0$, and $A$ becomes diagonal with $a = overline(d)$ because $a d = 1$.
 
 Now, returning to the case $b != 0$, we discover that our findings are captured by the ansatz
-$ a = e^(i alpha) cos theta, quad b = e^(i beta) sin theta, quad c = -e^(i gamma) sin theta, quad d = e^(i delta) cos theta, $
+$
+  a = e^(i alpha) cos theta, quad b = e^(i beta) sin theta, quad c = -e^(i gamma) sin theta, quad d = e^(i delta) cos theta,
+$
 where $alpha, beta, gamma, delta, theta in RR$. Applying iv) to this ansatz,
-$ a d - b c = e^(i (alpha + delta)) cos^2 theta + e^(i (beta + gamma)) sin^2 theta = 1 quad <==> quad alpha = -delta, quad beta = -gamma, $
+$
+  a d - b c = e^(i (alpha + delta)) cos^2 theta + e^(i (beta + gamma)) sin^2 theta = 1 quad <==> quad alpha = -delta, quad beta = -gamma,
+$
 we finally arrive at
-$ a = e^(i alpha) cos theta = e^(-i delta) cos theta = overline(d), quad b = e^(i beta) sin theta = e^(-i gamma) sin theta = -overline(c). $
+$
+  a = e^(i alpha) cos theta = e^(-i delta) cos theta = overline(d), quad b = e^(i beta) sin theta = e^(-i gamma) sin theta = -overline(c).
+$
 Thus, $"SU"(2)$ may be parametrized by
-$ "SU"(2) = {mat(a, c; b, d) = mat(a, -overline(b); b, overline(a)) | a, b in CC, |a|^2 + |b|^2 = 1}. $
+$
+  "SU"(2) = {mat(a, c; b, d) = mat(a, -overline(b); b, overline(a)) | a, b in CC, |a|^2 + |b|^2 = 1}.
+$
 
 = Exercise 4 ($"SU"(2)$ versus $"SO"(3)$)
 
-#task(label: "a")[Determine the Lie algebras of $"SU"(2)$ and $"SO"(3)$ and show that they are isomorphic.]
+#task(
+  label: "a",
+)[Determine the Lie algebras of $"SU"(2)$ and $"SO"(3)$ and show that they are isomorphic.]
 
 The $"SU"(2)$ Lie algebra is
 $
   frak(s u)(2) & = {A in "Mat"(2, 2, CC) | tr(A) = 0, A^dagger = -A} \
-  & = {mat(i a, -overline(z); z, -i a) | a in RR, z in CC},
+               & = {mat(i a, -overline(z); z, -i a) | a in RR, z in CC},
 $
 which amounts to the vector space of all traceless, antihermitian $2 times 2$ matrices over $CC$. It is $n^2 - 1 = 3$-dimensional and generated by the following matrices
 $ u_1 = mat(0, i; i, 0), quad u_2 = mat(0, -1; 1, 0), quad u_3 = mat(i, 0; 0, -i). $
 The Lie algebra of $"SO"(3)$,
-$ frak(s o)(3) = {A in "Mat"(3, 3, RR) | A^T = -A} = {mat(0, -omega_z, omega_y; omega_z, 0, -omega_x; -omega_y, omega_x, 0) | omega_x, omega_y, omega_z in RR}, $
+$
+  frak(s o)(3) = {A in "Mat"(3, 3, RR) | A^T = -A} = {mat(0, -omega_z, omega_y; omega_z, 0, -omega_x; -omega_y, omega_x, 0) | omega_x, omega_y, omega_z in RR},
+$
 is the vector space of all antisymmetric $3 times 3$ matrices over $RR$. $frak(s o)(3)$ is $n/2 (n - 1) = 3$-dimensional with a generating basis formed by the following three matrices
-$ o_1 = mat(0, 0, 0; 0, 0, -1; 0, 1, 0), quad o_2 = mat(0, 0, 1; 0, 0, 0; -1, 0, 0), quad o_3 = mat(0, -1, 0; 1, 0, 0; 0, 0, 0). $
+$
+  o_1 = mat(0, 0, 0; 0, 0, -1; 0, 1, 0), quad o_2 = mat(0, 0, 1; 0, 0, 0; -1, 0, 0), quad o_3 = mat(0, -1, 0; 1, 0, 0; 0, 0, 0).
+$
 Both assertions concerning the structure of the Lie algebras $frak(s u)(2)$ and $frak(s o)(3)$ can be seen by selecting and differentiating smooth curves from their corresponding Lie groups:
 
 - Let $U(t) in "SU"(2)$ be a smooth curve with $U(0) = bb(1)_2$. Then $U(t)$ satisfies
   $ U^dagger (t) U(t) = bb(1)_2, quad det(U(t)) = 1. $
   Differentiation yields
-  $ (dif U^dagger (t)) / (dif t) U(t) + U^dagger (t) (dif U(t)) / (dif t) = 0, quad tr(U^(-1) (t) (dif U(t)) / (dif t)) = 0, $
+  $
+    (dif U^dagger (t)) / (dif t) U(t) + U^dagger (t) (dif U(t)) / (dif t) = 0, quad tr(U^(-1) (t) (dif U(t)) / (dif t)) = 0,
+  $
   which, for $t = 0$ and writing $lr((dif U(t)) / (dif t) |)_(t=0)$ as $u in frak(s u)(2)$, demonstrates the above claims:
   $ u^dagger + u = 0, quad tr(u) = 0. $
 

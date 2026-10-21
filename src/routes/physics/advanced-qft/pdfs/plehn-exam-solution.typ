@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, task
-#import "@preview/cetz:0.5.2": canvas, decorations, draw
+#import "@preview/cetz:0.5.3": canvas, decorations, draw
 
 #show: notes.with(
   title: [Quantum Field Theory II -- Final Exam],
@@ -19,7 +19,14 @@
 #let ph(a, b) = decorations.wave(draw.line(a, b), amplitude: 0.13, segment-length: 0.3)
 // fermion line with its arrowhead centred on the midpoint (tip half a head length past it), so
 // it stays clear of blobs and counterterm insertions at either end
-#let fe(a, b) = draw.line(a, b, mark: (end: "stealth", fill: black, scale: 0.6, pos: 50%, anchor: "center", shorten-to: none))
+#let fe(a, b) = draw.line(a, b, mark: (
+  end: "stealth",
+  fill: black,
+  scale: 0.6,
+  pos: 50%,
+  anchor: "center",
+  shorten-to: none,
+))
 #let blob(pt, r: 0.32) = {
   // white underlay: the hatching alone is see-through and lets the lines ending at pt show inside
   draw.circle(pt, radius: r, fill: white, stroke: none)
@@ -48,7 +55,11 @@
   fe((0, 0), (0.9, 0))
   fe((0.9, 0), (2.5, 0))
   fe((2.5, 0), (3.4, 0))
-  decorations.wave(draw.arc((2.5, 0), start: 0deg, stop: 180deg, radius: 0.8), amplitude: 0.12, segment-length: 0.3)
+  decorations.wave(
+    draw.arc((2.5, 0), start: 0deg, stop: 180deg, radius: 0.8),
+    amplitude: 0.12,
+    segment-length: 0.3,
+  )
   mom((0.15, -0.35), (0.75, -0.35), $p$, dy: -0.35)
   mom((1.4, -0.35), (2, -0.35), $q$, dy: -0.35)
   mom((2.65, -0.35), (3.25, -0.35), $p$, dy: -0.35)
@@ -74,11 +85,15 @@
 
 #task(label: "1")[
   QED with massless fermion field $Psi(x)$ and massless gauge field $A_mu (x)$:
-  $ cal(L) = -1/4 F_(0, mu nu) F_0^(mu nu) + i overline(Psi)_0 fsl(D)_0 Psi_0, quad D_0^mu = partial^mu + i e_0 A_0^mu. $
+  $
+    cal(L) = -1/4 F_(0, mu nu) F_0^(mu nu) + i overline(Psi)_0 fsl(D)_0 Psi_0, quad D_0^mu = partial^mu + i e_0 A_0^mu.
+  $
 ]
 
 We use the Feynman rules to derive the one-loop corrections to the fermion propagator $i cal(M)[f(p) -> f(p)]$ of a fermion $f$ with momentum $p$. To apply renormalized perturbation theory, we split the bare Lagrangian into renormalized quantities, e.g. $Psi = Z_Psi^(-1\/2) Psi_0$ and $A^mu = Z_A^(-1\/2) A_0^mu$, and counterterms as follows
-$ cal(L) = -1/4 F_(mu nu) F^(mu nu) + i overline(Psi) fsl(partial) Psi - e A_mu overline(Psi) gamma^mu Psi - 1/4 delta_A F_(mu nu) F^(mu nu) + i delta_Psi overline(Psi) fsl(partial) Psi - delta_e A_mu overline(Psi) gamma^mu Psi, $
+$
+  cal(L) = -1/4 F_(mu nu) F^(mu nu) + i overline(Psi) fsl(partial) Psi - e A_mu overline(Psi) gamma^mu Psi - 1/4 delta_A F_(mu nu) F^(mu nu) + i delta_Psi overline(Psi) fsl(partial) Psi - delta_e A_mu overline(Psi) gamma^mu Psi,
+$
 where $delta_A = Z_A - 1$, $delta_Psi = Z_Psi - 1$ and $delta_e = e_0 Z_A^(1\/2) Z_Psi - e$. Integrating by parts, the photonic counterterm yields
 $
   delta_gamma & = integral dd(4, x) (-1/4 delta_A F_(mu nu) F^(mu nu)) = -1/4 delta_A integral dd(4, x) (partial_mu A_nu partial^mu A^nu - partial_mu A_nu partial^nu A^mu - partial_nu A_mu partial^mu A^nu + partial_nu A_mu partial^nu A^mu) \
@@ -92,21 +107,73 @@ So our complete set of Feynman rules yields
   column-gutter: 1.2em,
   row-gutter: 1em,
   align: horizon,
-  [#fd({ ph((0, 0), (2.4, 0)); mom((0.8, 0.4), (1.6, 0.4), $k$); lab((-0.3, 0), $mu$); lab((2.7, 0), $nu$) }) $= (-i g_(mu nu))/k^2$],
-  [#fd({ fe((0, 0), (2.4, 0)); mom((0.8, 0.4), (1.6, 0.4), $p$) }) $= i/fsl(p)$],
-  [#fd({ fe((-1.2, -0.8), (0, 0)); fe((0, 0), (-1.2, 0.8)); ph((0, 0), (1.4, 0)); lab((1.7, 0.1), $mu$) }) $= -i e gamma^mu$],
-  [#fd({ ph((0, 0), (2.4, 0)); cross((1.2, 0)); mom((0.8, 0.45), (1.6, 0.45), $k$); lab((-0.3, 0), $mu$); lab((2.7, 0), $nu$) }) $= -i (k^2 g_(mu nu) - k_mu k_nu) delta_A$],
-  [#fd({ fe((0, 0), (1.2, 0)); fe((1.2, 0), (2.4, 0)); cross((1.2, 0)); mom((0.8, 0.45), (1.6, 0.45), $p$) }) $= i (fsl(p) delta_Psi - delta_m)$#footnote[The $delta_m$ term needs to be added even in massless theories.]],
-  [#fd({ fe((-1.2, -0.8), (0, 0)); fe((0, 0), (-1.2, 0.8)); ph((0, 0), (1.4, 0)); otimes((0, 0)); lab((1.7, 0.1), $mu$) }) $= -i delta_e gamma^mu$],
+  [#fd({
+      ph((0, 0), (2.4, 0))
+      mom((0.8, 0.4), (1.6, 0.4), $k$)
+      lab((-0.3, 0), $mu$)
+      lab((2.7, 0), $nu$)
+    }) $= (-i g_(mu nu))/k^2$],
+  [#fd({
+      fe((0, 0), (2.4, 0))
+      mom((0.8, 0.4), (1.6, 0.4), $p$)
+    }) $= i/fsl(p)$],
+  [#fd({
+      fe((-1.2, -0.8), (0, 0))
+      fe((0, 0), (-1.2, 0.8))
+      ph((0, 0), (1.4, 0))
+      lab((1.7, 0.1), $mu$)
+    }) $= -i e gamma^mu$],
+
+  [#fd({
+      ph((0, 0), (2.4, 0))
+      cross((1.2, 0))
+      mom((0.8, 0.45), (1.6, 0.45), $k$)
+      lab((-0.3, 0), $mu$)
+      lab((2.7, 0), $nu$)
+    }) $= -i (k^2 g_(mu nu) - k_mu k_nu) delta_A$],
+  [#fd({
+      fe((0, 0), (1.2, 0))
+      fe((1.2, 0), (2.4, 0))
+      cross((1.2, 0))
+      mom((0.8, 0.45), (1.6, 0.45), $p$)
+    }) $= i (fsl(p) delta_Psi - delta_m)$#footnote[The $delta_m$ term needs to be added even in massless theories.]],
+  [#fd({
+      fe((-1.2, -0.8), (0, 0))
+      fe((0, 0), (-1.2, 0.8))
+      ph((0, 0), (1.4, 0))
+      otimes((0, 0))
+      lab((1.7, 0.1), $mu$)
+    }) $= -i delta_e gamma^mu$],
 )
 
 At one loop, the fermion propagator receives the following contributions
 $
-  lr(#fd({ fe((0, 0), (0.68, 0)); fe((1.32, 0), (2, 0)); blob((1, 0)); mom((0.1, 0.4), (0.6, 0.4), $p$); mom((1.4, 0.4), (1.9, 0.4), $p$) }) |)_"1-loop" = #fd({ fe((0, 0), (2, 0)); mom((0.7, 0.4), (1.3, 0.4), $p$) }) + #rainbow + #fd({ fe((0, 0), (1.2, 0)); fe((1.2, 0), (2.4, 0)); cross((1.2, 0)); mom((0.2, 0.4), (0.8, 0.4), $p$); mom((1.6, 0.4), (2.2, 0.4), $p$) }),
+  lr(#fd({
+    fe((0, 0), (0.68, 0))
+    fe((1.32, 0), (2, 0))
+    blob((1, 0))
+    mom((0.1, 0.4), (0.6, 0.4), $p$)
+    mom((1.4, 0.4), (1.9, 0.4), $p$)
+  }) |)_"1-loop" = #fd({
+    fe((0, 0), (2, 0))
+    mom((0.7, 0.4), (1.3, 0.4), $p$)
+  }) + #rainbow + #fd({
+    fe((0, 0), (1.2, 0))
+    fe((1.2, 0), (2.4, 0))
+    cross((1.2, 0))
+    mom((0.2, 0.4), (0.8, 0.4), $p$)
+    mom((1.6, 0.4), (2.2, 0.4), $p$)
+  }),
 $
 of which only the latter two are corrections. We compute
 $
-  #fd({ fe((0, 0), (1.2, 0)); fe((1.2, 0), (2.4, 0)); cross((1.2, 0)); mom((0.2, 0.4), (0.8, 0.4), $p$); mom((1.6, 0.4), (2.2, 0.4), $p$) }) & = i (fsl(p) delta_Psi - delta_m), \
+  #fd({
+    fe((0, 0), (1.2, 0))
+    fe((1.2, 0), (2.4, 0))
+    cross((1.2, 0))
+    mom((0.2, 0.4), (0.8, 0.4), $p$)
+    mom((1.6, 0.4), (2.2, 0.4), $p$)
+  }) & = i (fsl(p) delta_Psi - delta_m), \
   underbrace(#rainbow, i cal(M)[f(p) -> f(p)]) & = overline(u)(p) (-i e gamma^nu) integral (dd(d, q))/(2 pi)^d (i fsl(q))/q^2 (-i g_(mu nu))/k^2 (-i e gamma^mu) u(p) \
   & = -e^2 overline(u)(p) integral (dd(d, q))/(2 pi)^d (gamma_mu fsl(q) gamma^mu)/(q^2 (p - q)^2) u(p), quad gamma_mu fsl(q) gamma^mu = gamma_mu (-gamma^mu fsl(q) + 2 q^mu) = -2 fsl(q) \
   & = -e^2 overline(u)(p) Gamma(1 + 1)/(Gamma(1) Gamma(1)) integral_0^1 dd(x) integral (dd(d, q))/(2 pi)^d (-2 fsl(q))/(underbrace(x (p - q)^2 + (1 - x) q^2, x p^2 - 2 x p q + x q^2 + q^2 - x q^2))^2 u(p) \
@@ -127,28 +194,56 @@ $
   & = 1/2 - epsilon/2 integral_0^1 dd(x) x ln(-x (1 - x) p^2) + cal(O)(epsilon^2).
 $
 We can also expand the prefactors $Gamma(epsilon/2) = 2/epsilon - gamma + cal(O)(epsilon)$ and
-$ 1/(4 pi)^(d\/2) = 1/(4 pi)^(2 - epsilon\/2) = (4 pi)^(epsilon\/2)/(16 pi^2) = 1/(16 pi^2) (1 + epsilon/2 ln(4 pi) + cal(O)(epsilon^2)). $
+$
+  1/(4 pi)^(d\/2) = 1/(4 pi)^(2 - epsilon\/2) = (4 pi)^(epsilon\/2)/(16 pi^2) = 1/(16 pi^2) (1 + epsilon/2 ln(4 pi) + cal(O)(epsilon^2)).
+$
 #block(sticky: true)[Assembling everything, we get]
 $
   F(p^2) & = -i/(16 pi^2) (1 + epsilon/2 ln(4 pi) + cal(O)(epsilon^2)) (2/epsilon - gamma + cal(O)(epsilon)) (1/2 - epsilon/2 integral_0^1 dd(x) x ln(-x (1 - x) p^2) + cal(O)(epsilon^2)) \
   & = -i/(32 pi^2) (2/epsilon - gamma + ln(4 pi) - 2 J(p^2)) + cal(O)(epsilon), quad J(p^2) := integral_0^1 dd(x) x ln(-x (1 - x) p^2).
 $
 Including the counterterm, the amputated 1PI two-point function at one loop, $-8 pi alpha_"em" fsl(p) F(p^2) + i (fsl(p) delta_Psi - delta_m)$, is thus
-$ Sigma(fsl(p)) = i fsl(p) [delta_Psi + e^2/(16 pi^2) (2/epsilon - gamma + ln(4 pi) - 2 J(p^2))] - i delta_m. $
+$
+  Sigma(fsl(p)) = i fsl(p) [delta_Psi + e^2/(16 pi^2) (2/epsilon - gamma + ln(4 pi) - 2 J(p^2))] - i delta_m.
+$
 If we choose our renormalization conditions as
-$ Sigma(fsl(p))|_(fsl(p) = mu) = 0 quad "and" quad lr(dif/(dif fsl(p)) Sigma(fsl(p)) |)_(fsl(p) = mu) = 0, $
+$
+  Sigma(fsl(p))|_(fsl(p) = mu) = 0 quad "and" quad lr(dif/(dif fsl(p)) Sigma(fsl(p)) |)_(fsl(p) = mu) = 0,
+$
 we obtain, using $dif J \/ dif fsl(p) = integral_0^1 dd(x) x (2 fsl(p))/p^2 = 1/fsl(p)$ and the product rule, a counterterm $delta_Psi$ of
 $
   lr(dif/(dif fsl(p)) Sigma(fsl(p)) |)_(fsl(p) = mu) & = i [delta_Psi + e^2/(16 pi^2) (2/epsilon - gamma + ln(4 pi) - 2 J(mu^2) - 2)] = 0 \
   ==> delta_Psi & = -e^2/(16 pi^2) (2/epsilon - gamma + ln(4 pi) - 2 J(mu^2) - 2)
 $
 and for $delta_m$
-$ Sigma(fsl(p))|_(fsl(p) = mu) = (2 i e^2 mu)/(16 pi^2) - i delta_m = 0 quad ==> quad delta_m = (e^2 mu)/(8 pi^2). $
+$
+  Sigma(fsl(p))|_(fsl(p) = mu) = (2 i e^2 mu)/(16 pi^2) - i delta_m = 0 quad ==> quad delta_m = (e^2 mu)/(8 pi^2).
+$
 
 *2.* We calculate the one-loop corrections to the photon propagator, again using the Feynman rules of renormalized perturbation theory.
 $
-  i cal(M)[gamma(p) -> gamma(p)]|_"1-loop" & = lr(#fd({ ph((0, 0), (1.2, 0)); ph((1.2, 0), (2.4, 0)); blob((1.2, 0)); mom((0.2, 0.4), (0.7, 0.4), $p$); mom((1.7, 0.4), (2.2, 0.4), $p$); lab((-0.3, 0), $mu$); lab((2.7, 0), $nu$) }) |)_"1-loop" = #fd({ ph((0, 0), (2.4, 0)); mom((0.8, 0.4), (1.6, 0.4), $p$); lab((-0.3, 0), $mu$); lab((2.7, 0), $nu$) }) + #bubble() \
-  & quad + #fd({ ph((0, 0), (2.4, 0)); cross((1.2, 0)); mom((0.2, 0.4), (0.8, 0.4), $p$); mom((1.6, 0.4), (2.2, 0.4), $p$); lab((-0.3, 0), $mu$); lab((2.7, 0), $nu$) })
+  i cal(M)[gamma(p) -> gamma(p)]|_"1-loop" & = lr(#fd({
+                                               ph((0, 0), (1.2, 0))
+                                               ph((1.2, 0), (2.4, 0))
+                                               blob((1.2, 0))
+                                               mom((0.2, 0.4), (0.7, 0.4), $p$)
+                                               mom((1.7, 0.4), (2.2, 0.4), $p$)
+                                               lab((-0.3, 0), $mu$)
+                                               lab((2.7, 0), $nu$)
+                                             }) |)_"1-loop" = #fd({
+                                               ph((0, 0), (2.4, 0))
+                                               mom((0.8, 0.4), (1.6, 0.4), $p$)
+                                               lab((-0.3, 0), $mu$)
+                                               lab((2.7, 0), $nu$)
+                                             }) + #bubble() \
+                                           & quad + #fd({
+                                               ph((0, 0), (2.4, 0))
+                                               cross((1.2, 0))
+                                               mom((0.2, 0.4), (0.8, 0.4), $p$)
+                                               mom((1.6, 0.4), (2.2, 0.4), $p$)
+                                               lab((-0.3, 0), $mu$)
+                                               lab((2.7, 0), $nu$)
+                                             })
 $
 The first correction gives
 $
@@ -162,10 +257,12 @@ $
   & = 4 (p^mu k^nu - p dot k eta^(mu nu) + p^nu k^mu) + 8 k^mu k^nu - 4 k^2 eta^(mu nu)
 $
 #block(sticky: true)[Using a Feynman parametrization to simplify the denominator,]
-$ i cal(M)[gamma(p) -> gamma(p)] = -e^2 epsilon_mu^* (p) integral (dd(d, k))/(2 pi)^d integral_0^1 dd(x) tr(gamma^mu (fsl(p) + fsl(k)) gamma^nu fsl(k))/[x (p + k)^2 + (1 - x) k^2]^2 epsilon_nu (p), $
+$
+  i cal(M)[gamma(p) -> gamma(p)] = -e^2 epsilon_mu^* (p) integral (dd(d, k))/(2 pi)^d integral_0^1 dd(x) tr(gamma^mu (fsl(p) + fsl(k)) gamma^nu fsl(k))/[x (p + k)^2 + (1 - x) k^2]^2 epsilon_nu (p),
+$
 $
   x (p + k)^2 + (1 - x) k^2 & = x p^2 + 2 x p k + x k^2 + k^2 - x k^2 \
-  & = (k + x p)^2 + x (1 - x) p^2 =: l^2 + x (1 - x) p^2 = l^2 - Delta,
+                            & = (k + x p)^2 + x (1 - x) p^2 =: l^2 + x (1 - x) p^2 = l^2 - Delta,
 $
 where $l = k + x p$, $dif l = dif k$.
 $

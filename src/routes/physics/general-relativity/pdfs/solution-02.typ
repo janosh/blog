@@ -1,5 +1,5 @@
 #import "/notes.typ": notes, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #show: notes.with(
   title: [General Relativity -- Exercise Sheet 2],
@@ -34,7 +34,9 @@
   $ x'^mu = Lambda^mu_nu x^nu. $
 ]
 
-#task(label: "a")[By requiring that $|x'|^2 attach(=, t: !) |x|^2$, how does $eta_(mu nu)$ transform?]
+#task(
+  label: "a",
+)[By requiring that $|x'|^2 attach(=, t: !) |x|^2$, how does $eta_(mu nu)$ transform?]
 
 $
   |x'|^2 & = x' dot x' = x'_mu x'^mu = eta_(mu nu) x'^mu x'^nu = eta_(mu nu) Lambda^mu_rho x^rho Lambda^nu_sigma x^sigma \
@@ -71,14 +73,20 @@ The identity element is obviously unity, i.e. $Lambda(0)$. This follows from our
 
 *4. inverse element* \
 Again, from the proof of closure it follows that the inverse of an element $Lambda(psi)$ of $"SO"(1, 3)$ is given by $Lambda(-psi)$,
-$ Lambda(psi) Lambda(-psi) = Lambda(psi - psi) = Lambda(0), quad "with" quad Lambda(0) = #blk($cosh 0$, $-sinh 0$, $-sinh 0$, $cosh 0$) = bb(1)_4. $
+$
+  Lambda(psi) Lambda(-psi) = Lambda(psi - psi) = Lambda(0), quad "with" quad Lambda(0) = #blk($cosh 0$, $-sinh 0$, $-sinh 0$, $cosh 0$) = bb(1)_4.
+$
 
-#task(label: "c")[A group is called abelian if $chevron.l a, b chevron.r = chevron.l b, a chevron.r$. Is the group of Lorentz boosts abelian? Extra question: Is the group of rotations in $RR^3$ abelian? (Think Euler angles.)]
+#task(
+  label: "c",
+)[A group is called abelian if $chevron.l a, b chevron.r = chevron.l b, a chevron.r$. Is the group of Lorentz boosts abelian? Extra question: Is the group of rotations in $RR^3$ abelian? (Think Euler angles.)]
 
 Yes, the group of Lorentz boosts is abelian, simply because every one-dimensional exponentiation of a generator $G$ forms an abelian group since $e^(a G) e^(b G) = e^((a + b) G) = e^((b + a) G) = e^(b G) e^(a G)$.
 
 One may also argue more specifically by yet again resorting to our proof of closure,
-$ Lambda(psi_1) Lambda(psi_2) = Lambda(psi_1 + psi_2) = Lambda(psi_2 + psi_1) = Lambda(psi_2) Lambda(psi_1). $
+$
+  Lambda(psi_1) Lambda(psi_2) = Lambda(psi_1 + psi_2) = Lambda(psi_2 + psi_1) = Lambda(psi_2) Lambda(psi_1).
+$
 
 Extra answer: The group of rotations in $RR^3$ is not abelian. It cannot be created by one-dimensional exponentiation of a generator. A visual proof would be to imagine a cylinder and rotate it twice around different axes; the order of the axes makes a difference.
 
@@ -120,12 +128,14 @@ Extra answer: The group of rotations in $RR^3$ is not abelian. It cannot be crea
   standing(6.6, -0.5)
 }))
 
-#task(label: "d")[Write down $Lambda$ in the form $Lambda = exp(psi L)$. $L$ is called the generator of the group. What is $L$ for the Lorentz transform along the $x$-axis?]
+#task(
+  label: "d",
+)[Write down $Lambda$ in the form $Lambda = exp(psi L)$. $L$ is called the generator of the group. What is $L$ for the Lorentz transform along the $x$-axis?]
 
 The $x$-axis boost generator can be derived by calculating an infinitesimal boost.
 $
   Lambda(psi) & = #blk($cosh psi$, $-sinh psi$, $-sinh psi$, $cosh psi$) = mat(1, -psi, , ; -psi, 1, , ; , , 1, ; , , , 1) + cal(O)(psi^2) \
-  & = mat(1, , , ; , 1, , ; , , 1, ; , , , 1) - psi mat(, 1, , ; 1, , , ; , , , ; , , , ) + cal(O)(psi^2) = bb(1)_4 - psi mat(, 1, , ; 1, , , ; , , , ; , , , ) + cal(O)(psi^2).
+  & = mat(1, , , ; , 1, , ; , , 1, ; , , , 1) - psi mat(, 1, , ; 1, , , ; , , , ; , , ,) + cal(O)(psi^2) = bb(1)_4 - psi mat(, 1, , ; 1, , , ; , , , ; , , ,) + cal(O)(psi^2).
 $
 Comparing this result with an expansion of $Lambda(psi) = exp(psi L)$,
 $ Lambda(psi) = 1 + psi L + cal(O)(psi^2), $
@@ -136,34 +146,46 @@ $ L = -mat(0, 1, 0, 0; 1, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0). $
 
 #task[Kepler-438b is the catchy name astronomers chose for one of the most Earth-like exoplanets found to date. Its host star lies in the constellation of Lyra, about $d approx 145 "pc" approx 470 "ly"$ from Earth.]
 
-#task(label: "a")[If we had a spaceship that could do the journey there, at what speed would it need to travel in order to arrive in 470 years, as the crew experience it (i.e. in their proper time)? How about 47 years?]
+#task(
+  label: "a",
+)[If we had a spaceship that could do the journey there, at what speed would it need to travel in order to arrive in 470 years, as the crew experience it (i.e. in their proper time)? How about 47 years?]
 
 $
   v_470 & = s/tau_470 = (1/gamma d)/tau_470 = sqrt(1 - v_470^2/c^2) underbrace(d/tau_470, c) = sqrt(c^2 - v_470^2) & quad ==> quad v_470 & = c/sqrt(2) approx 0.7071 c, \
   v_47 & = s/tau_47 = (1/gamma d)/tau_47 = sqrt(1 - v_47^2/c^2) underbrace(d/tau_47, 10 c) = 10 sqrt(c^2 - v_47^2) & quad ==> quad v_47 & = c/sqrt(1 + 1/100) approx 0.9950 c.
 $
 
-#task(label: "b")[Imagine the ship was travelling at $v = 0.9 c$. What speed $w$ would the ship travel at if the captain ordered the ship to increase its velocity by $u = 0.1 c$?]
+#task(
+  label: "b",
+)[Imagine the ship was travelling at $v = 0.9 c$. What speed $w$ would the ship travel at if the captain ordered the ship to increase its velocity by $u = 0.1 c$?]
 
 $ w = (u + v)/(1 + (u v)/c^2) = c/(1 + (0.09 c^2)/c^2) approx 0.9174 c. $
 
-#task(label: "c")[If the ship was of length $L$ in its comoving frame, what length $L'$ would a resting observer measure?]
+#task(
+  label: "c",
+)[If the ship was of length $L$ in its comoving frame, what length $L'$ would a resting observer measure?]
 
 The resting observer would perceive the moving spaceship as contracted, i.e. $L' < L$. More precisely, depending on the spaceship's velocity $v$, it would shrink in length by a factor of $1/gamma$:
 $ L' = 1/gamma L = sqrt(1 - v^2/c^2) L. $
 
-#task(label: "d")[The crew's communication with home was decided to be on a specific electromagnetic frequency $f$. What frequency $f'$ do they need to tune into in order to receive signals from a (resting) sender on Earth?]
+#task(
+  label: "d",
+)[The crew's communication with home was decided to be on a specific electromagnetic frequency $f$. What frequency $f'$ do they need to tune into in order to receive signals from a (resting) sender on Earth?]
 
 Source and receiver are moving away from each other with (positive) velocity $v$. Occupying the source's reference frame, we know that every time a wavefront arrives at the receiver, the subsequent wavefront is at a distance equal to the wavelength $lambda = c/f$. To reach the receiver, however, it needs to travel a distance of $lambda + v t = c t$. Solving for $t$, we get
 $ t = lambda/(c - v) = c/((c - v) f) = 1/((1 - beta) f). $
 Due to time dilation, the receiver will measure the time $t$ between two wavefronts as $t' = t/gamma$. Simplifying this expression, we get
-$ f' = 1/t' = gamma/t = ((1 - beta) f)/sqrt(1 - v^2/c^2) = (1 - beta)/sqrt((1 - beta)(1 + beta)) f = sqrt((1 - beta)/(1 + beta)) f. $
+$
+  f' = 1/t' = gamma/t = ((1 - beta) f)/sqrt(1 - v^2/c^2) = (1 - beta)/sqrt((1 - beta)(1 + beta)) f = sqrt((1 - beta)/(1 + beta)) f.
+$
 
 = Problem 3 (Boosting the field tensor) [10 points]
 
 #task[
   The electromagnetic field tensor $F^(mu nu)$ can be written as
-  $ F^(mu nu) = mat(0, -E_1\/c, -E_2\/c, -E_3\/c; E_1\/c, 0, -B_3, B_2; E_2\/c, B_3, 0, -B_1; E_3\/c, -B_2, B_1, 0), $
+  $
+    F^(mu nu) = mat(0, -E_1\/c, -E_2\/c, -E_3\/c; E_1\/c, 0, -B_3, B_2; E_2\/c, B_3, 0, -B_1; E_3\/c, -B_2, B_1, 0),
+  $
   with the electromagnetic field components $E_i$ and $B_i$, $i in {1, 2, 3}$.
 ]
 
@@ -171,13 +193,15 @@ $ f' = 1/t' = gamma/t = ((1 - beta) f)/sqrt(1 - v^2/c^2) = (1 - beta)/sqrt((1 - 
 
 #wide[
   $
-    {F_(mu nu)}_(#idx($mu$, $nu$)) & = {eta_(mu rho)}_(#idx($mu$, $rho$)) underbrace({eta_(nu sigma)}_(#idx($nu$, $sigma$)) {F^(rho sigma)}_(#idx($rho$, $sigma$)), ) \
-    & = mat(1, , , ; , -1, , ; , , -1, ; , , , -1)_(mu rho) underbrace(mat(1, , , ; , -1, , ; , , -1, ; , , , -1)_(nu sigma) mat(0, -E_1\/c, -E_2\/c, -E_3\/c; E_1\/c, 0, -B_3, B_2; E_2\/c, B_3, 0, -B_1; E_3\/c, -B_2, B_1, 0)_(rho sigma), ) \
+    {F_(mu nu)}_(#idx($mu$, $nu$)) & = {eta_(mu rho)}_(#idx($mu$, $rho$)) underbrace({eta_(nu sigma)}_(#idx($nu$, $sigma$)) {F^(rho sigma)}_(#idx($rho$, $sigma$)),) \
+    & = mat(1, , , ; , -1, , ; , , -1, ; , , , -1)_(mu rho) underbrace(mat(1, , , ; , -1, , ; , , -1, ; , , , -1)_(nu sigma) mat(0, -E_1\/c, -E_2\/c, -E_3\/c; E_1\/c, 0, -B_3, B_2; E_2\/c, B_3, 0, -B_1; E_3\/c, -B_2, B_1, 0)_(rho sigma),) \
     & = mat(1, , , ; , -1, , ; , , -1, ; , , , -1)_(mu rho) mat(0, E_1\/c, E_2\/c, E_3\/c; E_1\/c, 0, B_3, -B_2; E_2\/c, -B_3, 0, B_1; E_3\/c, B_2, -B_1, 0)_(rho nu) = mat(0, E_1\/c, E_2\/c, E_3\/c; -E_1\/c, 0, -B_3, B_2; -E_2\/c, B_3, 0, -B_1; -E_3\/c, -B_2, B_1, 0)_(mu nu).
   $
 ]
 
-#task(label: "b")[Boost $F^(mu nu)$ with the Lorentz transform $Lambda_mu^nu$ from exercise 1 to get $F'^(rho sigma) = Lambda^rho_mu Lambda^sigma_nu F^(mu nu)$.]
+#task(
+  label: "b",
+)[Boost $F^(mu nu)$ with the Lorentz transform $Lambda_mu^nu$ from exercise 1 to get $F'^(rho sigma) = Lambda^rho_mu Lambda^sigma_nu F^(mu nu)$.]
 
 #wide[
   $
@@ -204,21 +228,23 @@ $ f' = 1/t' = gamma/t = ((1 - beta) f)/sqrt(1 - v^2/c^2) = (1 - beta)/sqrt((1 - 
 #tiny[
   $
     & = mat(
-      E_1\/c sinh(psi_1 - psi_2), -E_1\/c cosh(psi_1 - psi_2), -E_2\/c cosh psi_2 + B_3 sinh psi_2, -E_3\/c cosh psi_2 - B_2 sinh psi_2;
-      E_1\/c cosh(psi_1 - psi_2), -E_1\/c sinh(psi_1 - psi_2), E_2\/c sinh psi_2 - B_3 cosh psi_2, E_3\/c sinh psi_2 + B_2 cosh psi_2;
-      E_2\/c cosh psi_1 - B_3 sinh psi_1, -E_2\/c sinh psi_1 + B_3 cosh psi_1, 0, -B_1;
-      E_3\/c cosh psi_1 + B_2 sinh psi_1, -E_3\/c sinh psi_1 - B_2 cosh psi_1, B_1, 0
-    )_(rho sigma) \
+        E_1\/c sinh(psi_1 - psi_2), -E_1\/c cosh(psi_1 - psi_2), -E_2\/c cosh psi_2 + B_3 sinh psi_2, -E_3\/c cosh psi_2 - B_2 sinh psi_2;
+        E_1\/c cosh(psi_1 - psi_2), -E_1\/c sinh(psi_1 - psi_2), E_2\/c sinh psi_2 - B_3 cosh psi_2, E_3\/c sinh psi_2 + B_2 cosh psi_2;
+        E_2\/c cosh psi_1 - B_3 sinh psi_1, -E_2\/c sinh psi_1 + B_3 cosh psi_1, 0, -B_1;
+        E_3\/c cosh psi_1 + B_2 sinh psi_1, -E_3\/c sinh psi_1 - B_2 cosh psi_1, B_1, 0
+      )_(rho sigma) \
     & attach(=, t: psi_1 = psi_2 = psi) mat(
-      0, -E_1\/c, -E_2\/c cosh psi + B_3 sinh psi, -E_3\/c cosh psi - B_2 sinh psi;
-      E_1\/c, 0, E_2\/c sinh psi - B_3 cosh psi, E_3\/c sinh psi + B_2 cosh psi;
-      E_2\/c cosh psi - B_3 sinh psi, -E_2\/c sinh psi + B_3 cosh psi, 0, -B_1;
-      E_3\/c cosh psi + B_2 sinh psi, -E_3\/c sinh psi - B_2 cosh psi, B_1, 0
-    )_(rho sigma).
+        0, -E_1\/c, -E_2\/c cosh psi + B_3 sinh psi, -E_3\/c cosh psi - B_2 sinh psi;
+        E_1\/c, 0, E_2\/c sinh psi - B_3 cosh psi, E_3\/c sinh psi + B_2 cosh psi;
+        E_2\/c cosh psi - B_3 sinh psi, -E_2\/c sinh psi + B_3 cosh psi, 0, -B_1;
+        E_3\/c cosh psi + B_2 sinh psi, -E_3\/c sinh psi - B_2 cosh psi, B_1, 0
+      )_(rho sigma).
   $
 ]
 
-#task(label: "c")[What are the new electric and magnetic fields $E'_i$ and $B'_i$, $i in {1, 2, 3}$?]
+#task(
+  label: "c",
+)[What are the new electric and magnetic fields $E'_i$ and $B'_i$, $i in {1, 2, 3}$?]
 
 By inspecting the field tensor, we find that
 $
@@ -226,7 +252,9 @@ $
   B'_1 & = B_1, & quad B'_2 & = B_2 cosh psi + E_3/c sinh psi, & quad B'_3 & = B_3 cosh psi - E_2/c sinh psi.
 $
 
-#task(label: "d")[Calculate $F_(mu nu) F^(mu nu)$ and $F'_(rho sigma) F'^(rho sigma)$. By how much do they differ?]
+#task(
+  label: "d",
+)[Calculate $F_(mu nu) F^(mu nu)$ and $F'_(rho sigma) F'^(rho sigma)$. By how much do they differ?]
 
 #wide[
   $
@@ -287,14 +315,18 @@ The charge $Q$ is Lorentz invariant, but in the moving frame it is spread over t
 $ E' = sigma'/(epsilon_0 epsilon_r) = gamma Q/(epsilon_0 epsilon_r A) = gamma E. $
 This agrees with the transformation law of a field component perpendicular to the boost, $E'_perp = gamma E_perp$ for $arrow(B) = 0$ in the rest frame. Since $d$ is unchanged, the voltage grows by the same factor, $U' = E' d = gamma U$.
 
-#task(label: "c")[Write down the Lorentz force $arrow(F) = q(arrow(E) + arrow(v) times arrow(B))$ of a resting particle between the plates at $d/2$ with charge $q$ with respect to both the resting capacitor and the moving one. How could you reconcile the two forces?]
+#task(
+  label: "c",
+)[Write down the Lorentz force $arrow(F) = q(arrow(E) + arrow(v) times arrow(B))$ of a resting particle between the plates at $d/2$ with charge $q$ with respect to both the resting capacitor and the moving one. How could you reconcile the two forces?]
 
 We take the particle to rest relative to the capacitor and, for simplicity, vacuum between the plates ($epsilon_r = 1$). In the rest frame there is no magnetic field, so
 $ arrow(F) = q(arrow(E) + underbrace(arrow(v), 0) times underbrace(arrow(B), 0)) = q arrow(E). $
 In the frame where the capacitor moves, the charged plates form surface currents $plus.minus sigma' v$ in opposite directions, whose magnetic fields add up between the plates (Ampère's law) to
 $ arrow(B)' = (arrow(v) times arrow(E)')/c^2, quad |arrow(B)'| = (gamma v E)/c^2, $
 in accordance with the field transformation $arrow(B)'_perp = gamma (arrow(v) times arrow(E))\/c^2$. The particle now moves with $arrow(v) perp arrow(E)'$, so
-$ arrow(F)' = q(arrow(E)' + arrow(v) times arrow(B)') = q(arrow(E)' + (arrow(v) times (arrow(v) times arrow(E)'))/c^2) = q arrow(E)' (1 - v^2/c^2) = (q arrow(E))/gamma. $
+$
+  arrow(F)' = q(arrow(E)' + arrow(v) times arrow(B)') = q(arrow(E)' + (arrow(v) times (arrow(v) times arrow(E)'))/c^2) = q arrow(E)' (1 - v^2/c^2) = (q arrow(E))/gamma.
+$
 The two forces are reconciled by the transformation behaviour of a force perpendicular to the relative velocity, $arrow(F)'_perp = arrow(F)_perp \/ gamma$: the transverse momentum $Delta p_perp$ transferred to the particle is the same in both frames, but in the moving frame it takes the dilated time $Delta t' = gamma Delta tau$. The stronger electric field $gamma arrow(E)$ and the magnetic force $-gamma (v^2\/c^2) q arrow(E)$ combine to produce exactly this factor. (If instead the particle rests in the frame where the capacitor moves, the roles swap: $arrow(F)' = q arrow(E)' = gamma q arrow(E) = gamma arrow(F)$, again the transverse-force rule.)
 
 = Problem 5 (Extra question: Synchronicity) [5 points]

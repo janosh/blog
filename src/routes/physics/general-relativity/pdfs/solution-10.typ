@@ -1,5 +1,5 @@
 #import "/notes.typ": dd, notes, task
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 #import "/curve-arrow.typ": arc-pts, curve-arrow
 
 #show: notes.with(
@@ -22,7 +22,9 @@
 
 #task(label: "a")[
   Consider a solid body dumbbell rotating around the $x_3$-axis. The coordinate system $S'$ was chosen such that the dumbbell is resting and the quadrupole tensor is diagonal,
-  $ Theta'^(i j) = integral dd(3, x') x'^i x'^j rho'(vx'), quad "diag"(underline(Theta)') = (J_1, J_2, J_3). $
+  $
+    Theta'^(i j) = integral dd(3, x') x'^i x'^j rho'(vx'), quad "diag"(underline(Theta)') = (J_1, J_2, J_3).
+  $
   Find a linear transformation $al(t)$ such that $x^k = alpha^k_(space l) x'^l$, where the unprimed system $S$ is such that objects surrounding the dumbbell are resting in space, and such that $x_3 = x'_3$.
 ]
 
@@ -32,7 +34,9 @@
   align: horizon,
   [
     We need $al(t)$ to be a time-dependent rotation matrix, i.e. $al(t) in "SO"(3) med forall t$. Preserving the $x_3$-coordinate, we may write $al(t)$ as
-    $ vx = vec(x_1, x_2, x_3) = mat(cos(wt t), -sin(wt t), 0; sin(wt t), cos(wt t), 0; 0, 0, 1) vec(x'_1, x'_2, x'_3) = al(t) vx'. $
+    $
+      vx = vec(x_1, x_2, x_3) = mat(cos(wt t), -sin(wt t), 0; sin(wt t), cos(wt t), 0; 0, 0, 1) vec(x'_1, x'_2, x'_3) = al(t) vx'.
+    $
   ],
   canvas(length: 1cm, {
     import draw: *
@@ -62,7 +66,9 @@
 #task(label: "b")[Show that $Th(t) = al(t) underline(Theta)' al^T (t)$.]
 
 Since $al(t) in "SO"(3)$ is an orthogonal transformation, the integral measure remains invariant under a change of coordinate system, i.e. $dif^3 x = dif^3 x'$. Thus
-$ al(t) underline(Theta)' al^T (t) = integral dd(3, x') underbrace(al(t) vx', vx(t)) underbrace(vx'^T al^T (t), (al(t) vx')^T = vx^T (t)) rho'(vx') = integral dd(3, x) vx(t) vx^T (t) rho(vx(t)) = Th(t), $
+$
+  al(t) underline(Theta)' al^T (t) = integral dd(3, x') underbrace(al(t) vx', vx(t)) underbrace(vx'^T al^T (t), (al(t) vx')^T = vx^T (t)) rho'(vx') = integral dd(3, x) vx(t) vx^T (t) rho(vx(t)) = Th(t),
+$
 where $rho(vx)$ can be thought of as a scalar field, its transformation behavior hence given by $rho(vx) -> rho'(vx') = rho(vx)$.
 
 #task(label: "c")[Explicitly calculate the components of $Th(t)$.]
@@ -78,14 +84,16 @@ $
 
 #task(label: "d")[
   Show that the components are of the form
-  $ Theta^(i j) = c^(i j) + Q^(i j) e^(-2 i wt t) + overline(Q)^(i j) e^(2 i wt t), quad c^(i j) in RR "constant", $
+  $
+    Theta^(i j) = c^(i j) + Q^(i j) e^(-2 i wt t) + overline(Q)^(i j) e^(2 i wt t), quad c^(i j) in RR "constant",
+  $
   where $Q^(i j) = 1/4 (J_1 - J_2) (i sigma_1 + sigma_3)$ and $sigma_i$ are the Pauli matrices with added third row and column filled up by zeros.
 ]
 
 Using the trigonometric identities
 $
-  cos^2(wt t) & = 1/2 cos(2 wt t) + 1/2 = 1/4 e^(-2 i wt t) + 1/4 e^(2 i wt t) + 1/2, \
-  sin^2(wt t) & = 1/2 - 1/2 cos(2 wt t) = 1/2 - 1/4 e^(-2 i wt t) - 1/4 e^(2 i wt t), \
+          cos^2(wt t) & = 1/2 cos(2 wt t) + 1/2 = 1/4 e^(-2 i wt t) + 1/4 e^(2 i wt t) + 1/2, \
+          sin^2(wt t) & = 1/2 - 1/2 cos(2 wt t) = 1/2 - 1/4 e^(-2 i wt t) - 1/4 e^(2 i wt t), \
   sin(wt t) cos(wt t) & = 1/2 sin(2 wt t) = i/4 e^(-2 i wt t) - i/4 e^(2 i wt t),
 $
 we find
@@ -133,52 +141,64 @@ since $"tr"(underline(Q)) = 0$. In the last step we used $omega = 2 wt$: express
   $ J_2 = 0, quad J = J_1 = mu r^2, quad epsilon = 1, quad "where" mu = (m_1 m_2)/(m_1 + m_2). $
 ]
 
-#task(label: "a")[Determine the angular frequency $omega$ by requiring that the centrifugal force cancels the gravitational force.]
+#task(
+  label: "a",
+)[Determine the angular frequency $omega$ by requiring that the centrifugal force cancels the gravitational force.]
 
-$ F_c = (mu v^2)/r = mu omega^2 r attach(=, t: !) G (overbrace(mu (m_1 + m_2), m_1 m_2))/r^2 = -F_g quad ==> quad omega = sqrt(G/r^3 (m_1 + m_2)) $
+$
+  F_c = (mu v^2)/r = mu omega^2 r attach(=, t: !) G (overbrace(mu (m_1 + m_2), m_1 m_2))/r^2 = -F_g quad ==> quad omega = sqrt(G/r^3 (m_1 + m_2))
+$
 
 #align(center, canvas(length: 1cm, {
-    import draw: *
-    set-style(stroke: 0.6pt)
-    let cross(pt) = {
-      let (x, y) = pt
-      line((x - 0.07, y - 0.07), (x + 0.07, y + 0.07))
-      line((x - 0.07, y + 0.07), (x + 0.07, y - 0.07))
-    }
-    circle((0, 0), radius: 0.35)
-    circle((0, 0), radius: 0.6)
-    cross((0, 0))
-    // lighter m_1 on the outer orbit, heavier m_2 on the inner one
-    circle((-0.6, 0), radius: 0.06, fill: black)
-    circle((0.35, 0), radius: 0.09, fill: black)
-    content((-0.68, 0), $m_1$, anchor: "east")
-    line((0.42, 0.08), (0.62, 0.42), stroke: 0.4pt)
-    content((0.6, 0.42), $m_2$, anchor: "south-west")
-    content((1.4, 0), $hat(=)$)
-    circle((2.75, 0), radius: 0.8)
-    cross((2.75, 0))
-    circle((3.55, 0), radius: 0.06, fill: black)
-    content((3.65, 0), $mu$, anchor: "west")
-    content((2.75, -0.15), text(size: 7pt, $m_1 + m_2$), anchor: "north")
+  import draw: *
+  set-style(stroke: 0.6pt)
+  let cross(pt) = {
+    let (x, y) = pt
+    line((x - 0.07, y - 0.07), (x + 0.07, y + 0.07))
+    line((x - 0.07, y + 0.07), (x + 0.07, y - 0.07))
+  }
+  circle((0, 0), radius: 0.35)
+  circle((0, 0), radius: 0.6)
+  cross((0, 0))
+  // lighter m_1 on the outer orbit, heavier m_2 on the inner one
+  circle((-0.6, 0), radius: 0.06, fill: black)
+  circle((0.35, 0), radius: 0.09, fill: black)
+  content((-0.68, 0), $m_1$, anchor: "east")
+  line((0.42, 0.08), (0.62, 0.42), stroke: 0.4pt)
+  content((0.6, 0.42), $m_2$, anchor: "south-west")
+  content((1.4, 0), $hat(=)$)
+  circle((2.75, 0), radius: 0.8)
+  cross((2.75, 0))
+  circle((3.55, 0), radius: 0.06, fill: black)
+  content((3.65, 0), $mu$, anchor: "west")
+  content((2.75, -0.15), text(size: 7pt, $m_1 + m_2$), anchor: "north")
 }))
 
 #task(label: "b")[Express $P$ in terms of $m_i$ and $r$.]
 
-$ P = (32 G omega^6)/(5 c^5) epsilon^2 J^2 = underbrace((32 G^4)/(5 c^5), beta) (m_1 + m_2)^3/r^9 mu^2 r^4 = beta (m_1 + m_2) m_1^2 m_2^2 1/r^5. $
+$
+  P = (32 G omega^6)/(5 c^5) epsilon^2 J^2 = underbrace((32 G^4)/(5 c^5), beta) (m_1 + m_2)^3/r^9 mu^2 r^4 = beta (m_1 + m_2) m_1^2 m_2^2 1/r^5.
+$
 
 #task(label: "c")[What is the total energy $E$ of the system?]
 
 The potential in this system is given by
 $ V_g = -integral F_g dif r = integral (G m_1 m_2)/r^2 dif r = -(G m_1 m_2)/r prop r^(-1). $
 Applying the virial theorem $2 chevron.l T_t chevron.r = n chevron.l V_t chevron.r$, where $chevron.l T_t chevron.r$ and $chevron.l V_t chevron.r$ are the time-averaged total kinetic and potential energy, and $n$ gives the radial power law of the potential $V$ acting between particles of the system, in this case $V_g$ with $n = -1$, we find
-$ E = chevron.l T_t chevron.r + chevron.l V_t chevron.r = -chevron.l T_t chevron.r = -1/2 mu v^2 = -1/2 mu omega^2 r^2. $
+$
+  E = chevron.l T_t chevron.r + chevron.l V_t chevron.r = -chevron.l T_t chevron.r = -1/2 mu v^2 = -1/2 mu omega^2 r^2.
+$
 
 #task(label: "d")[What is the energy loss per orbit in terms of $v$ and $c$?]
 
 The energy loss per orbit $L$ is the product of power radiated out by gravitational waves $P$ and orbital period $T = (2 pi)/omega$.
-$ L = P dot T = (32 G omega^6)/(5 c^5) epsilon^2 J^2 (2 pi)/omega = (64 pi G)/(5 c^5) omega^5 mu^2 r^4 attach(=, t: omega = v\/r) (64 pi G)/5 mu^2/r v^5/c^5. $
+$
+  L = P dot T = (32 G omega^6)/(5 c^5) epsilon^2 J^2 (2 pi)/omega = (64 pi G)/(5 c^5) omega^5 mu^2 r^4 attach(=, t: omega = v\/r) (64 pi G)/5 mu^2/r v^5/c^5.
+$
 
-#task(label: "e")[_Extra:_ Since $P = -(dif E)/(dif t)$, write down the differential equation for $r$.]
+#task(
+  label: "e",
+)[_Extra:_ Since $P = -(dif E)/(dif t)$, write down the differential equation for $r$.]
 
 $
   (dif E)/(dif t) & = dif/(dif t) (-1/2 mu omega^2 r^2) = dif/(dif t) (-1/2 mu G/r^3 (m_1 + m_2) r^2) = -1/2 G m_1 m_2 dif/(dif t) 1/r \
@@ -193,7 +213,9 @@ $
   -r(0)/(4 tau) x^(-3\/4) = (-gamma)/(r^3 (0)) x^(-3\/4) quad ==> quad tau = (r^4 (0))/(4 gamma), quad "where" gamma = (64 G^3)/(5 c^5) m_1 m_2 (m_1 + m_2).
 $
 
-#task(label: "g")[_Extra:_ What is the solution for $x$ if you require that $x(0) = 1$? Retrieve $r(t)$.]
+#task(
+  label: "g",
+)[_Extra:_ What is the solution for $x$ if you require that $x(0) = 1$? Retrieve $r(t)$.]
 
 $
   x(t) - 1 & = x(t) - x(0) = integral_0^t (dif x)/(dif t') dif t' = integral_0^t (-tau^(-1)) dif t' = -integral_0^t (4 gamma)/(r^4 (0)) dif t' = -(4 gamma)/(r^4 (0)) t, \
