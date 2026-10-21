@@ -21,7 +21,7 @@ tags:
   const structs = import.meta.glob(`./*.json`, { eager: true, import: 'default' })
 </script>
 
-[We just published data on two materials]({diel_paper.URL}), Zr<sub>2</sub>Bi<sub>2</sub>O<sub>7</sub> and CsTaTeO<sub>6</sub>, which were the result of a workflow to discover new dielectric materials. Dielectrics are used in CPUs and SSDs among many other electronic devices. We managed to experimentally synthesize both these materials and measure their dielectric properties (thanks [Wes](https://scholar.google.com/citations?user=uqutLTYAAAAJ)!), so I wanted to take the opportunity of having two crystal structures that are special to me to write a short tutorial on how to render 3D crystal structures in a browser using one of my side-projects called [`matterviz`]({matterviz.repo}).
+[We published data on two materials]({diel_paper.URL}), Zr<sub>2</sub>Bi<sub>2</sub>O<sub>7</sub> and CsTaTeO<sub>6</sub>, which were the result of a workflow to discover new dielectric materials. Dielectrics are used in CPUs and SSDs among many other electronic devices. We managed to experimentally synthesize both of these materials and measure their dielectric properties (thanks [Wes](https://scholar.google.com/citations?user=uqutLTYAAAAJ)!), so I wanted to take the opportunity of having two crystal structures that are special to me to write a short tutorial on how to render 3D crystal structures in a browser using one of my side projects called [`matterviz`]({matterviz.repo}).
 
 ```svelte
 <script>
@@ -37,7 +37,7 @@ tags:
 {/each}
 ```
 
-Here's what this code renders:
+Here's roughly what this code renders:
 
 <div style="display: grid; gap: 3em; margin-top: 2em;">
   {#each Object.entries(structs) as [name, structure]}

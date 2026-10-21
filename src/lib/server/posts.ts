@@ -10,5 +10,9 @@ const modules = import.meta.glob<Omit<PostMeta, `slug`>>(`/src/routes/posts/*/+p
 })
 
 export const posts: PostMeta[] = Object.entries(modules)
-  .map(([file, metadata]) => ({ ...metadata, slug: file.split(`/`)[4] }))
+  .map(([file, metadata]) => {
+    const slug = file.split(`/`)[4]
+    if (!slug) throw new Error(`no post slug in ${file}`)
+    return { ...metadata, slug }
+  })
   .toSorted((post_1, post_2) => post_2.date.localeCompare(post_1.date))
